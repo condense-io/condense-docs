@@ -1,0 +1,54 @@
+---
+title: "Performance and scale"
+description: "How much data Condense Runtime handled in our published 24-hour benchmark: about 40,000 MQTT messages a second with no loss, and how it was measured."
+---
+
+We benchmarked Condense Runtime on a production-grade cluster for 24 hours, streaming MQTT messages from simulated IoT devices into Kafka. This page summarizes what was tested and what the report found.
+
+## What was tested
+
+- **Workload:** simulated MQTT IoT devices publishing to 8 MQTT topics, carried into Kafka by the MQTT input connector, for 24 hours without a break.
+- **Cluster:** a production-grade Azure Kubernetes Service (AKS) cluster, with Kafka and MQTT as StatefulSets on Azure premium SSD volumes.
+- **Measurement:** throughput at the Kafka broker's ingress and egress, consumer lag per consumer group, connections from broker metrics, and CPU and memory from Kubernetes node metrics, read through Prometheus and Grafana.
+
+## What the report found
+
+<Columns cols={3}>
+  <Card title="40,598 a second" className="cds-stat">
+    MQTT messages in, sustained for 24 hours.
+  </Card>
+  <Card title="None" className="cds-stat">
+    Message loss recorded.
+  </Card>
+  <Card title="Below 55%" className="cds-stat">
+    Average CPU, as a share of capacity.
+  </Card>
+</Columns>
+
+| Measure | Result |
+| --- | --- |
+| MQTT messages in | 40,598 a second, sustained |
+| MQTT messages out | 40,596 a second, sustained |
+| Live MQTT connections | about 40,000 (40,060 at peak) |
+| Topics and subscriptions | 8 topics, 60 subscriptions, all active throughout |
+| Message loss | none recorded |
+| Kafka ingestion | 40,000 to 45,000 messages a second on average |
+| Kafka consumption bursts | up to 150,000 messages a second, without loss |
+| Average CPU | below 55% of capacity |
+
+## What this means for you
+
+The test shows the platform sustaining a steady, high-volume MQTT workload for a full day with headroom left on CPU and memory. Treat it as evidence of what the platform can sustain, not as a promise for your workload. Your results depend on your message size, number of topics and partitions, and the processing you add.
+
+Read the full [benchmark report](https://mcp-zeliot-bucket.s3.ap-south-1.amazonaws.com/Zeliot+Website/Condense+Benchmark+Report.pdf).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Reliability, uptime and recovery" icon="shield-check" href="/runtime/reference/reliability-and-recovery">
+    See the uptime target and how recovery works.
+  </Card>
+  <Card title="Autoscaling" icon="activity" href="/runtime/build/autoscaling/overview">
+    See how Condense scales custom connectors and right-sizes what they reserve.
+  </Card>
+</Columns>

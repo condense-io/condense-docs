@@ -1,0 +1,30 @@
+---
+title: "Test your application"
+description: "Prove the application works end to end, without leaving the chat."
+---
+
+Once the application is deployed, Vapr offers the test: *Do you want to test it end to end?* You agree, and the **Testing Agent** takes over. It:
+
+- simulates messages through the whole pipeline,
+- inspects what comes out at the other end,
+- checks the behavior against the results you expected,
+- and reports the findings in the same conversation, with the functional results attached.
+
+In the temperature example, alerts fire for readings above the threshold and stay quiet for the rest.
+
+<Note>
+The Coding Agent has already run test cases inside the dev container while it built the application. The end-to-end test is different: it runs against the deployed pipeline.
+</Note>
+
+When the findings are back, Vapr is still in the conversation. Ask about the results, or move on to [monitoring the running application](/runtime/ai/vapr/monitor).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Monitor a running application" icon="activity" href="/runtime/ai/vapr/monitor">
+    Ask the Monitoring Agent about logs and health.
+  </Card>
+  <Card title="Stay in control" icon="shield-check" href="/runtime/ai/vapr/stay-in-control">
+    The gates and checks that keep you in charge.
+  </Card>
+</Columns>

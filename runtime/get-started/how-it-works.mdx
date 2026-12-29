@@ -1,0 +1,86 @@
+---
+title: "How Condense Runtime works"
+sidebarTitle: "How it works"
+description: "How Condense Runtime turns a source into a running pipeline, step by step, and which part of the product does each step."
+keywords: ["how Condense Runtime works", "pipeline", "connectors", "transforms", "applications", "Broker Registry"]
+---
+
+You build a [pipeline](/runtime/reference/glossary) in a workspace from three kinds of building blocks: connectors, transforms and applications. They pass [events](/runtime/get-started/streaming-basics) to each other through [topics](/runtime/reference/glossary) on the broker you choose. Condense Runtime deploys each block as its own service, runs it, and shows you how each one is doing.
+
+<Tip>
+New to streaming? [Real-time streaming in plain words](/runtime/get-started/streaming-basics) explains events, topics and brokers. Read it first, then come back here.
+</Tip>
+
+## The flow at a glance
+
+<div className="cds-flow">
+
+1. Source: a device, a vehicle cloud, a broker or a database
+2. Input connector
+3. Topic on your broker
+4. Transform or application
+5. Topic on your broker
+6. Output connector
+7. Destination: a database, a warehouse, storage or an API
+
+</div>
+
+The connectors, transforms and applications in the middle are the services in your pipeline. An input connector writes to a topic, a transform or application reads from one topic and writes to another, and an output connector reads from a topic. Each service has its own status, logs and alerts.
+
+## Step by step
+
+<Steps>
+  <Step title="Choose the broker">
+    Save a connection to your broker once in **Broker Registry**: Kafka managed by Condense, Apache Kafka you run yourself, Confluent Cloud, a NATS and JetStream broker, or the embedded NATS JetStream broker. When you deploy a connector, you copy the saved details into its settings and type the topic. See [Broker Registry](/runtime/build/brokers/overview) and [Broker types](/runtime/build/brokers/broker-types).
+  </Step>
+  <Step title="Bring data in">
+    Add an input connector from the Library, for example Scania for vehicle data or Apache Kafka to NATS for events already in Kafka. For any other source, build your own connector. See the [Library](/runtime/connectors/overview).
+  </Step>
+  <Step title="Process it">
+    Add a transform to filter, route, combine or enrich events. A transform is code that you write, or that Vapr writes for you.
+  </Step>
+  <Step title="Add your own logic">
+    Write an application in the browser IDE and keep it in GitHub or your own version control. Build and test it, then publish it as a transform, an input connector or an output connector. The Developer role can create and build applications. See [Applications](/runtime/build/applications/overview).
+  </Step>
+  <Step title="Deploy into the pipeline">
+    Add the pieces to your workspace's pipeline on the canvas, or ask Vapr to do it while you approve each step. Environment Admins and Maintainers deploy, change and delete what runs in a pipeline. See [Build your first pipeline](/runtime/get-started/build-your-first-pipeline) and [Pipelines](/runtime/build/pipelines).
+  </Step>
+  <Step title="Send it out">
+    Add an output connector from the Library, for example NATS to MongoDB or NATS to Apache Kafka. For any other destination, build your own connector. See the [Library](/runtime/connectors/overview).
+  </Step>
+  <Step title="Watch it and keep it right-sized">
+    The pipeline shows status, logs and resource use for every service. Set alerts on CPU, memory or consumer lag, and get them by email once you connect your own mail server. Use Insights to see how much CPU and memory each service should reserve (every service except prebuilt connectors). See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline), [Set runtime alerts](/runtime/build/monitor/runtime-alerts) and [Autoscaling](/runtime/build/autoscaling/overview).
+  </Step>
+</Steps>
+
+## Where you work
+
+An organization holds environments. An environment holds workspaces. A workspace holds a pipeline.
+
+```mermaid
+flowchart LR
+  O[Organization] --> E[Environment]
+  E --> W[Workspace]
+  W --> P[Pipeline]
+```
+
+You work in two web apps. In the **Console** you manage your organization: its environments, members and billing. In **Core** you build, inside one environment: workspaces, pipelines and applications. Each environment runs in your own cloud account or in ours. See [Key concepts](/runtime/get-started/key-concepts) and [Architecture](/runtime/reference/architecture).
+
+## Three ways to drive it
+
+| Interface | Best for |
+| --- | --- |
+| Core, the web app | Building on the canvas, watching the live pipeline, setting alerts |
+| [Vapr](/runtime/ai/vapr/application-lifecycle) | Describing what you want and approving each step |
+| [Condense MCP](/runtime/ai/mcp/overview) | Working from AI tools such as Claude, Cursor or GitHub Copilot |
+
+## Next
+
+<Columns cols={2}>
+  <Card title="4. Pricing" icon="receipt" href="/runtime/get-started/pricing">
+    Free to start, Hobby for solo developers, Team for growing teams, Enterprise priced for you.
+  </Card>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    From a new account to a running pipeline, in six steps.
+  </Card>
+</Columns>

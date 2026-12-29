@@ -1,0 +1,52 @@
+---
+title: "Condense Runtime compared with AWS IoT Core"
+sidebarTitle: "AWS IoT Core"
+description: "How Condense Runtime and AWS IoT Core divide device data work: AWS IoT Core connects and manages devices, Condense Runtime processes and delivers their data."
+---
+
+AWS IoT Core connects devices to AWS: devices publish over MQTT, MQTT over WebSockets, HTTPS or LoRaWAN, and rules route their messages to other AWS services. Condense Runtime processes and delivers that data as real-time pipelines, and connects many telematics devices and vehicle clouds directly.
+
+## The short answer
+
+| Use Condense Runtime for | Use AWS IoT Core for |
+| --- | --- |
+| Processing device and vehicle data as it arrives, and delivering it anywhere. | Registering devices, managing certificates and running device jobs on AWS. |
+| Telematics devices and vehicle clouds through ready connectors. | LoRaWAN devices and AWS-only device fleets. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="Open-source connectors you can change" icon="plug">
+    Ready-made connectors in the [Library](/runtime/connectors/overview), with their code on GitHub. Deploy one as it is, or open its code and change it.
+  </Card>
+  <Card title="A full pipeline after ingestion" icon="stack-2">
+    Transforms, your own code and output connectors to warehouses, databases and storage.
+  </Card>
+  <Card title="Not tied to one cloud" icon="cloud">
+    The same platform runs on AWS, Azure, Google Cloud and OpenShift.
+  </Card>
+</Columns>
+
+## Where AWS IoT Core fits better
+
+- Device identity, certificates and fleet jobs on AWS.
+- LoRaWAN support without running your own network server.
+
+## How they work together
+
+Read device messages into Condense Runtime with a connector you build in the [browser IDE](/runtime/build/applications/browser-ide), then process and deliver them in a pipeline.
+
+## Sources
+
+- What is AWS IoT, AWS IoT Core developer guide, docs.aws.amazon.com, read 8 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Library" icon="plug-connected" href="/runtime/connectors/overview">
+    Ready-made connectors you deploy or change.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

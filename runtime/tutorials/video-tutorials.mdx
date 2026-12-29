@@ -1,0 +1,72 @@
+---
+title: "Video tutorials"
+description: "25 short videos on Condense Runtime: connect a broker, set up a connector, build and deploy an application, work with Vapr, and get alerts by email."
+---
+
+Each video shows one task from start to finish, and most take under three minutes. The page beside each one has the full steps and settings. To play them in order, open the [Condense Runtime playlist](https://www.youtube.com/playlist?list=PLAmtH1RppRPM) on YouTube.
+
+## Start and manage access
+
+| Video | What it shows | Full steps |
+| --- | --- | --- |
+| [Create, clone and delete workspaces](https://www.youtube.com/watch?v=2lXgnxZ-bAk) (2 min) | Set up a workspace, copy one, and manage it from Settings. | [Create a workspace](/runtime/build/create-a-workspace) |
+| [Manage members and roles](https://www.youtube.com/watch?v=-MguOVsNhRE) (1 min) | See who has access, change a role and remove a member. | [Understand and assign roles](/runtime/admin/assign-roles) |
+| [Read the audit log](https://www.youtube.com/watch?v=XDoeyg7wiDw) (2 min) | Search and filter who did what with the Activity Auditor. | [Activity Auditor](/runtime/admin/security/activity-auditor) |
+
+## Connect a broker
+
+| Video | What it shows | Full steps |
+| --- | --- | --- |
+| [Connect a message broker](https://www.youtube.com/watch?v=RI4_PtKQmDM) (2 min) | The two-step connection, and the brokers you can choose. | [Broker Registry](/runtime/build/brokers/overview) |
+| [Connect a managed NATS JetStream broker](https://www.youtube.com/watch?v=KtLpszFK70o) (3 min) | Server URLs, sign-in options, TLS and the connection test. | [Broker types and authentication](/runtime/build/brokers/broker-types) |
+| [Connect Confluent Cloud](https://www.youtube.com/watch?v=3kt3DV_R0Ns) (2 min) | Bootstrap server, SASL_SSL, and an API key or OAuth. | [Broker types and authentication](/runtime/build/brokers/broker-types) |
+| [Connect your own Apache Kafka](https://www.youtube.com/watch?v=Z3Et03UO7YE) (3 min) | A self-managed cluster, with TLS and SASL sign-in. | [Use your existing Kafka with Condense Runtime](/runtime/build/brokers/use-your-existing-kafka) |
+| [Connect your own NATS JetStream](https://www.youtube.com/watch?v=ci-GWnMS4fw) (3 min) | A self-managed cluster, with mutual TLS and user credentials. | [Broker types and authentication](/runtime/build/brokers/broker-types) |
+
+## Use a connector
+
+| Video | What it shows | Full steps |
+| --- | --- | --- |
+| [Find and configure a connector](https://www.youtube.com/watch?v=xYQu6edvjr0) (1 min) | Browse the Library and set up a ready-made connector. | [Library](/runtime/connectors/overview) |
+| [Set up the Scania connector](https://www.youtube.com/watch?v=-0-lpWyJdf4) (2 min) | Sign in with a Scania Client ID, choose data and set the polling interval. | [Scania connector](/runtime/connectors/scania) |
+| [NATS to MongoDB](https://www.youtube.com/watch?v=6i7XwwJ55Q8) (3 min) | Configure the NATS source and the MongoDB destination. | [NATS to MongoDB connector](/runtime/connectors/nats-to-mongodb) |
+| [NATS to Apache Kafka](https://www.youtube.com/watch?v=Q4bX8FP_tfQ) (3 min) | Configure the NATS source and the Kafka destination. | [NATS to Apache Kafka connector](/runtime/connectors/nats-to-apache-kafka) |
+| [Apache Kafka to NATS](https://www.youtube.com/watch?v=8r9VTD2onJc) (3 min) | Configure the Kafka source and the NATS destination. | [Apache Kafka to NATS connector](/runtime/connectors/apache-kafka-to-nats) |
+
+## Build and deploy applications
+
+| Video | What it shows | Full steps |
+| --- | --- | --- |
+| [Connect GitHub and clone a repository](https://www.youtube.com/watch?v=QGPzZNlCKvg) (3 min) | Sign in to GitHub from the browser IDE and work on your own code. | [Connect GitHub or GitLab](/runtime/build/applications/connect-github-or-gitlab) |
+| [Publish and deploy a new version](https://www.youtube.com/watch?v=ohAm1__rNWc) (3 min) | Change a running application without disrupting the current version. | [Build, test and publish an application](/runtime/build/applications/build-test-and-publish) |
+| [Deploy and manage a service](https://www.youtube.com/watch?v=aKHw9QLrUto) (4 min) | Deploy a published application, set alerts, clone it and turn on autoscaling. | [Deploy a published application](/runtime/build/applications/deploy-an-application) |
+
+## Work with Vapr
+
+| Video | What it shows | Full steps |
+| --- | --- | --- |
+| [How Vapr and its agents work together](https://www.youtube.com/watch?v=lJYKvUxmkRo) (1 min) | What the Coding, Pipeline and Monitoring agents each do. | [Meet the agents](/runtime/ai/vapr/meet-the-agents) |
+| [Build an application with Vapr](https://www.youtube.com/watch?v=C7xteD-thLY) (5 min) | Describe a service, let the Coding Agent write it, then build, publish and deploy it. | [Build a draft application](/runtime/ai/vapr/build-a-draft-application) |
+| [See your Vapr usage](https://www.youtube.com/watch?v=IO86urTl3jM) (1 min) | Your token balance, the usage chart and the transaction history. | [Coding Agent](/runtime/ai/agents/coding-agent) |
+| [Export your Vapr usage history](https://www.youtube.com/watch?v=7VJt8Zg7s-Y) (1 min) | Read the transaction ledger and download it as a CSV file. | [Coding Agent](/runtime/ai/agents/coding-agent) |
+
+## Monitor and get alerts
+
+| Video | What it shows | Full steps |
+| --- | --- | --- |
+| [Watch a running service](https://www.youtube.com/watch?v=WONAYj9gWdo) (1 min) | Status, uptime, CPU and memory in the Observability tab. | [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline) |
+| [Read your health alerts](https://www.youtube.com/watch?v=ojuTwH8Cy44) (1 min) | Filter alerts by time, type and delivery status. | [Runtime alerts for connectors and transforms](/runtime/build/monitor/runtime-alerts) |
+| [Connect your own mail server](https://www.youtube.com/watch?v=QmcSMBGmSTs) (1 min) | Enter your SMTP details and send a test email. | [Send alert emails from your own mail server](/runtime/build/monitor/email-alerts) |
+| [Fix SMTP connection errors](https://www.youtube.com/watch?v=rEpgitRqQ7c) (1 min) | The usual causes, and how to test each one. | [Send alert emails from your own mail server](/runtime/build/monitor/email-alerts) |
+| [Find your SMTP credentials](https://www.youtube.com/watch?v=0C4bAKWT-Hg) (1 min) | Use them to send email from your own applications. | Video only |
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Project showcase" icon="trophy" href="/runtime/tutorials/showcase">
+    21 community projects built on Condense Runtime, with demos and code.
+  </Card>
+  <Card title="Watch the video guides" icon="player-play" href="/runtime/get-started/video-guides">
+    Longer walkthroughs, webinars and talks.
+  </Card>
+</Columns>

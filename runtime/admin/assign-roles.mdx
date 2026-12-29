@@ -1,0 +1,56 @@
+---
+title: "Understand and assign roles"
+description: "Change what a member can do in Condense Runtime: edit their organization and environment roles in the Console, and give workspace roles in Core."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=-MguOVsNhRE" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/-MguOVsNhRE/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Manage members and roles</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Roles are set in two places: the Console for organization and environment roles, and Core for workspace roles. To invite someone new, see [Invite members](/runtime/admin/invite-members). You can set their roles in the same step.
+
+## Change organization and environment roles
+
+Organization Admins and Account Admins do this in the Console.
+
+1. Open **Members** and find the person.
+2. Select the pencil icon.
+3. Each row is one role and the environments it applies to. Change a role or its environments, select **+ Add** for another role, or the trash icon to remove one.
+4. Select **Save**.
+
+In one environment, a person is either an Environment Admin or an Environment User, not both. The last Account Admin in an organization cannot be removed, so give the role to someone else first.
+
+To change roles in one environment only, open **Environments**, select **Edit** on its card, and use the pencil next to the person.
+
+## Give a workspace role
+
+Environment Admins do this in Core, for Environment Users.
+
+1. Open **Settings**, then **Members**.
+2. Find the person under **Active Members** or **Pending Invites**, and select the pencil icon.
+3. In **Assign Role and Workspaces**, choose a role (Maintainer, Developer or Viewer) and one or more workspaces.
+4. Select **Save Changes**.
+
+The role applies to every workspace you select. Environment roles cannot be set here: they are managed only in the Console.
+
+To add people to one workspace, open the workspace card's menu on Core Home and select **Add Members**.
+
+## Remove access
+
+- **From one environment:** select **Remove Member** on the environment's page. Their other roles stay.
+- **From the organization:** on **Members** in the Console, select the red icon next to the person. They lose every environment and workspace in the organization.
+- **Bring someone back:** find them under **Revoked Access** and restore them. They come back with no roles, so assign their roles again.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Roles and permissions" icon="arrow-right" href="/runtime/admin/roles-and-permissions">
+    What each role can do.
+  </Card>
+  <Card title="Plans and upgrading" icon="arrow-right" href="/runtime/admin/plans/overview">
+    See your plan and ask to move up.
+  </Card>
+</Columns>

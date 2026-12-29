@@ -1,0 +1,49 @@
+---
+title: "Monitor a running pipeline"
+description: "See the status, logs, resource use, alerts and environment variables of each connector and transform in a running pipeline, and start, stop or edit it."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=WONAYj9gWdo" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/WONAYj9gWdo/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Watch a running service</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Every connector and transform on a pipeline has a details panel that shows how it is doing right now. This page shows where to find it and what each part tells you.
+
+## Open a connector's details
+
+<Steps>
+  <Step title="Open the pipeline">
+    In Core, open the workspace and go to **Pipelines**. Each connector and transform appears as a node, and topics appear between them.
+  </Step>
+  <Step title="Select a node">
+    Select a connector or transform. The **Connector Details** panel opens on the right, with its status at the top.
+  </Step>
+</Steps>
+
+## What the panel shows
+
+| Part | What it tells you |
+| --- | --- |
+| Status | Running or Stopped. Use the control next to it to start or stop the connector, after a confirmation. |
+| Observability | Tiles for Replicas, Memory Utilization and CPU Utilization, each with a bell to set an alert. Below them: the status, restart count and a link to the logs, then the consumer group with its lag and health. |
+| Alerts | The alerts set on this connector and whether they fired. |
+| Logs | The connector's logs, to find out why it stopped or what it is doing. |
+| Environment Variables | The settings the connector runs with. |
+| Insights | For every service except prebuilt connectors: advice on the CPU and memory it reserves. See [Autoscaling](/runtime/build/autoscaling/overview). |
+
+Select a topic instead to see its details.
+
+## Change a running connector
+
+- **Edit** changes its environment variables, broker, resources and autoscaling settings.
+- **Clone** makes a copy with a new name and version.
+- **Delete** removes it from the pipeline after a confirmation. Data stops flowing through it.
+
+## Next
+
+- [Set runtime alerts](/runtime/build/monitor/runtime-alerts) and [send them by email](/runtime/build/monitor/email-alerts)
+- [Autoscaling Insights](/runtime/build/autoscaling/overview) for CPU and memory advice
+- [Troubleshoot a pipeline](/runtime/build/monitor/troubleshoot-a-pipeline)

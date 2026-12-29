@@ -1,0 +1,60 @@
+---
+title: "Additional services"
+sidebarTitle: "Supporting services"
+description: "Services that run alongside Condense in every deployment: MinIO object storage, metering, output connectors, configuration dashboards and release management."
+---
+
+Alongside the components that ingest and process your data, every Condense deployment runs these supporting services.
+
+<Columns cols={2}>
+  <Card title="MinIO" icon="database">
+    An object storage service similar to Amazon S3. Condense uses it for file-based operations:
+
+    - Handling bulk data upload operations.
+    - Managing configuration files required by Condense modules.
+  </Card>
+  <Card title="Metering service" icon="gauge">
+    Calculates and stores data ingestion charges based on user-configured dimensions. It:
+
+    - Tracks the data volume ingested from mobility devices.
+    - Applies user-defined billing dimensions to calculate costs.
+    - Reports metering data to the Zeliot Central Tower daily, for billing.
+  </Card>
+  <Card title="Output connector services" icon="database-export">
+    You define where processed data goes. This can be:
+
+    - A message queue, for further processing in other systems.
+    - A database, for long-term storage and analysis.
+
+    Condense provides client libraries for various output connectors, so data moves to the destination you prefer.
+  </Card>
+  <Card title="Configuration dashboards" icon="adjustments">
+    A web interface for managing configurations. You can:
+
+    - Register and configure one or more data sources for data ingestion.
+    - Select and configure data transformation modules, for example parsing and filtering.
+    - Define output connectors for processed data.
+    - Monitor data ingestion progress and view key metrics such as data volume and throughput.
+  </Card>
+</Columns>
+
+## Release management and health probes
+
+A dedicated service manages deployments and monitors system health. It:
+
+- Deploys and manages Condense services based on user configurations and device types.
+- Manages service upgrades as new releases become available.
+- Runs health probes to monitor the performance and stability of Condense services.
+- Reports service health metrics to the Zeliot Central Tower for centralized monitoring and anomaly detection.
+- Triggers alerts with the relevant details when it detects an anomaly, so stakeholders can act promptly.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Reliability, uptime and recovery" icon="shield-check" href="/runtime/reference/reliability-and-recovery">
+    See the uptime target and how recovery works.
+  </Card>
+  <Card title="Bring your own cloud" icon="cloud" href="/runtime/admin/your-cloud/bring-your-own-cloud">
+    See what you own and what Condense manages.
+  </Card>
+</Columns>

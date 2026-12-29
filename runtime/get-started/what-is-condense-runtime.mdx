@@ -1,0 +1,87 @@
+---
+title: "What is Condense Runtime"
+sidebarTitle: "What is Condense Runtime"
+description: "A managed platform for real-time data pipelines: you bring the data and the logic, and Condense Runtime runs everything else."
+keywords: ["Condense Runtime", "real-time data pipeline", "stream processing", "managed platform", "connectors", "Vapr", "bring your own cloud"]
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=MBSxW8ipuqc" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/MBSxW8ipuqc/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Meet Condense Runtime</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Your data comes from vehicles, devices, message brokers or databases. Your logic is the code that acts on each [event](/runtime/get-started/streaming-basics) as it arrives, in [real time](/runtime/get-started/streaming-basics). **Condense Runtime deploys every part of the pipeline, runs it, scales it and tells you when something goes wrong**, in your own cloud account or in ours.
+
+## One pipeline, end to end
+
+<div className="cds-flow">
+
+1. Your sources: vehicles, devices, brokers, databases
+2. Input connectors
+3. Your logic: transforms and your own code
+4. Output connectors
+5. Your destinations: databases, warehouses, storage, APIs
+
+</div>
+
+Condense Runtime runs each step in the middle as its own service and shows you the status, logs and alerts of each one.
+
+**For example:** a fleet of Scania trucks sends location and ignition events. The Scania connector from the Library brings them in. A transform that you write, or that Vapr writes for you, turns them into trips and geofence alerts. An output connector, such as NATS to MongoDB, stores the result for your fleet app. The only code is the transform.
+
+## At a glance
+
+| Area | What Condense Runtime gives you |
+| :-- | :-- |
+| Build | A visual canvas, your own code in a browser IDE with Git, or a prompt to Vapr, the AI agent that builds, deploys and tests while you approve each step |
+| Connect | Ready-made connectors in the Library, such as Scania, NATS to MongoDB, NATS to Apache Kafka and Apache Kafka to NATS, or your own |
+| Runs on | The message broker you choose: Apache Kafka, NATS, Solace, RabbitMQ or another broker or queue |
+| Runs where | Your own AWS, Microsoft Azure or Google Cloud account, with your data kept there, or hosted by us |
+| Work from | The web app, or AI tools such as Claude, Cursor and GitHub Copilot through Condense MCP |
+| Costs | Free to start, Hobby for solo developers, Team for growing teams, Enterprise priced for you |
+| In production | VECV runs more than 250,000 connected vehicles on Condense |
+
+New to events, topics and brokers? [Real-time streaming in plain words](/runtime/get-started/streaming-basics) explains them without assuming you have run Kafka before.
+
+## Who it is for
+
+Developers and data teams who need to act on events the moment they arrive, without building and running the streaming platform underneath. It comes with connectors for vehicle and device data, and teams use it in automotive, connected mobility, electric vehicles and airports. See [Use cases](/runtime/why-condense/use-cases).
+
+## What it is not
+
+- **Not a message broker.** A broker, such as Kafka, moves and stores events. Condense Runtime runs everything around the broker: the connectors, your processing, deployment, scaling and monitoring.
+- **Not a batch analytics tool.** It acts on each event as it arrives. For analytics over months of history, it feeds a [lakehouse](/runtime/reference/glossary). See [Condense Runtime and Databricks](/runtime/why-condense/compare/databricks).
+
+## Read on: the next three questions
+
+<Columns cols={3}>
+  <Card title="2. What does Condense Runtime solve for you?" icon="bulb" href="/runtime/why-condense/what-it-solves">
+    The five problems it takes off your hands, and what you still own.
+  </Card>
+  <Card title="3. Features" icon="list-details" href="/runtime/why-condense/features">
+    Every feature, in the order you use them, from connecting a source to running in your own cloud.
+  </Card>
+  <Card title="4. Pricing and customers" icon="receipt" href="/runtime/get-started/pricing">
+    Free to start, Hobby for solo developers, Team for growing teams, and who runs it in production.
+  </Card>
+</Columns>
+
+Rather see it first? Open the [product tour](/runtime/get-started/product-tour) with no account, or follow [Your first hour](/runtime/get-started/first-hour) from sign-up to a running pipeline.
+
+## Questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to replace the Kafka I already run?">
+    No. Save its connection details once in [Broker Registry](/runtime/build/brokers/overview), then copy them into a connector's settings when you deploy. Your topics, schemas and access control lists stay where they are. See [Use your existing Kafka](/runtime/build/brokers/use-your-existing-kafka).
+  </Accordion>
+  <Accordion title="Does it run in my own cloud?">
+    Yes. With [bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud), every part of Condense Runtime runs inside your own AWS, Microsoft Azure or Google Cloud account, and your data stays there. Condense manages the platform. You can buy it through your cloud's marketplace. A hosted option is also available.
+  </Accordion>
+  <Accordion title="Can AI build the pipeline for me?">
+    Yes. Describe what the pipeline should do. Vapr's Coding Agent writes and tests the code, the Pipeline Agent deploys it after you approve, and the Testing Agent checks it end to end. Vapr asks you before anything changes. See [Vapr](/runtime/ai/vapr/application-lifecycle).
+  </Accordion>
+  <Accordion title="What do I need to start?">
+    An email address, or a Google or Microsoft account. Sign-up creates your organization on the Free plan with a Sandbox environment. See [Sign up and sign in](/runtime/get-started/sign-up-and-sign-in).
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,47 @@
+---
+title: "What is Vapr"
+description: "Vapr is the AI agent in Condense Runtime. Specialist agents build, deploy, test and monitor your pipelines, and Vapr asks you before anything changes."
+---
+
+Vapr is the AI agent built into Condense Runtime. You tell it what you want; it hands the work to the right specialist agents, keeps the context between them, and asks for your approval before anything changes.
+
+<video src="/videos/vapr-in-action.mp4" controls />
+
+## What you can do with Vapr
+
+<AccordionGroup>
+  <Accordion title="Go from a prompt to a deployed pipeline">
+    Describe the application. The Coding Agent writes and tests the code, the Pipeline Agent deploys it after you approve, and the Testing Agent runs functional and load tests on the deployed pipeline. See [Vapr across your application's lifecycle](/runtime/ai/vapr/application-lifecycle).
+  </Accordion>
+  <Accordion title="Look into your data">
+    Check Kafka topics, schemas, consumer groups and recent messages without leaving the conversation.
+  </Accordion>
+  <Accordion title="Build and ship code">
+    Plan and generate applications, connectors and transforms, with tests, and work with GitHub or GitLab up to a pull request.
+  </Accordion>
+</AccordionGroup>
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=S4XCwre2-DY" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/S4XCwre2-DY/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Vapr builds and deploys a real-time pipeline from scratch</span><span className="cds-video-meta">15 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+## The agents behind Vapr
+
+| Agent | What it does |
+| --- | --- |
+| Coding Agent | Writes applications, connectors and transforms with tests, and works with GitHub and GitLab. |
+| Pipeline Agent | Deploys an application to your pipeline after you approve, asking for the values it needs. |
+| Testing Agent | Sends messages through the deployed pipeline, including load, and checks the results. |
+| Monitoring Agent | Watches a running application and answers with its logs and observability data. |
+
+## You stay in control
+
+Each agent works only on its own step, with only the tools that step needs, and hands back to Vapr when it finishes. Vapr asks before it deploys or changes anything, and it can only do what your role allows. See [Stay in control](/runtime/ai/vapr/stay-in-control).
+
+## Next
+
+- [Open Vapr](/runtime/ai/vapr/open-vapr)
+- [Build a draft application](/runtime/ai/vapr/build-a-draft-application)

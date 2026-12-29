@@ -1,0 +1,80 @@
+---
+title: "AI agents in Condense Runtime"
+description: "The AI agents built into Condense Runtime: what each one does, how to pick the right agent for a task, and the permissions they respect."
+sidebarTitle: "Get started"
+---
+
+The AI agents are built into Condense Runtime. They help you operate the platform, monitor infrastructure and build applications.
+
+Each agent covers one area and uses a set of tools to retrieve information, analyze resources or perform supported tasks.
+
+You do not install anything. Once the AI agents are enabled for your organization, they are available in Condense Runtime.
+
+## Before you begin
+
+Before you use the AI agents, make sure that:
+
+- You have access to a Condense organization.
+- AI Agents have been enabled for your organization.
+- You have the necessary permissions to access the resources you want to query.
+- The required platform components (such as Kafka, Kubernetes, Grafana, or Version Control integrations) are configured and accessible.
+
+## Available AI agents
+
+Condense Runtime provides these AI agents:
+
+| AI Agent | Primary Responsibility |
+| --- | --- |
+| Coding Agent | Generates applications, connectors, transforms, project structure, and test cases with optional GitHub or GitLab integration. |
+| Pipeline Agent | Deploys an application or connector to your pipeline, after you approve, and collects the values it needs. |
+| Testing Agent | Simulates messages through your pipeline and checks the results against what you expect. |
+| Monitoring Agent | Watches a running application and answers with its logs and observability data. |
+
+## Using an AI agent
+
+Each agent accepts requests about its own area.
+
+Depending on the agent, you can:
+
+- Retrieve operational information.
+- Analyze platform resources.
+- Diagnose infrastructure issues.
+- Access monitoring data.
+- Generate application code.
+- Manage project files.
+- Integrate with Git repositories.
+
+The agent picks the tool it needs for your request.
+
+## Agent selection
+
+Pick the agent that fits your task. In a Vapr conversation, Vapr hands your request to the right agent for you.
+
+| If you want to... | Use |
+| --- | --- |
+| Generate code, create projects, or integrate with Git repositories | Coding Agent |
+| Deploy an application or connector to your pipeline | Pipeline Agent |
+| Test an application end to end | Testing Agent |
+| Ask about a running application's logs and health | Monitoring Agent |
+
+## Permissions
+
+The AI agents follow the Condense Role-Based Access Control (RBAC) model. See [Roles and permissions](/runtime/admin/roles-and-permissions).
+
+You can only retrieve information for resources you are authorized to access within the active organization and environment.
+
+## Best practices
+
+- Select the AI Agent that matches the task you want to perform.
+- Ensure the required platform services are available before submitting requests.
+- Review AI-generated responses before applying operational or development changes.
+- Continue using existing monitoring and governance practices alongside AI Agents.
+
+## Next steps
+
+Continue with:
+
+<Columns cols={2}>
+  <Card title="Coding Agent" icon="file-text" href="/runtime/ai/agents/coding-agent" horizontal />
+  <Card title="Meet the agents" icon="file-text" href="/runtime/ai/vapr/meet-the-agents" horizontal />
+</Columns>

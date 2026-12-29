@@ -1,0 +1,67 @@
+---
+title: "Broker Registry"
+description: "Save the connection details for your message brokers once, test them, and copy them into a connector's settings when you deploy."
+sidebarTitle: "Overview"
+---
+
+<p className="cds-added">Added 29 October 2026. See the [changelog](/changelog).</p>
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=RI4_PtKQmDM" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/RI4_PtKQmDM/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Connect a message broker</span><span className="cds-video-meta">2 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+A **message broker** is the system that carries your events between services, such as Apache Kafka or NATS JetStream. Many teams already run their own. Broker Registry keeps the connection details for them, and for the brokers Condense Runtime provides, in one place: save each connection once, test it, and copy its details whenever you deploy a connector that needs them.
+
+## What you get
+
+- Store a connection **once**, with a name you choose, and copy its details into a connector's settings whenever you deploy. Your saved connections are one hover away in the top navigation bar of Core.
+- **Test** a connection before it is saved, so a typo or a closed firewall shows up at once and not after a deployment.
+- Keep **several** connections for the same type of broker, for example one for development and one for production.
+- Keep them **private**. Every user has their own registry and sees only their own connections, whatever their role.
+
+## Supported brokers
+
+Brokers are grouped by who runs them.
+
+- **Managed cloud brokers**:
+  - **Embedded NATS JetStream Broker**: a fully managed broker packaged with Condense.
+  - **Confluent Cloud**: fully managed Apache Kafka with Schema Registry support.
+- **Self managed brokers**: your own clusters, whether self-hosted, VPC-peered or external.
+  - **NATS & JetStream Broker**
+  - **Apache Kafka**
+
+Broker Registry is in **Settings** in Core, under **Manage**, next to Workspaces and Members.
+
+<Frame caption="Settings, Broker Registry. Managed cloud brokers above, self managed brokers below. Each card has a Connect button.">
+![Settings, Broker Registry. Managed cloud brokers above, self managed brokers below. Each card has a Connect button.](/images/overview/settings-broker-registry-managed-cloud-brokers-above-self-ma.png)
+</Frame>
+
+## How it works
+
+```mermaid
+flowchart LR
+A["Add a<br/>connection"] --> B["Test<br/>it"]
+B --> C["Save<br/>it"]
+C --> D["Copy it into<br/>a deployment"]
+```
+
+<CardGroup cols={2}>
+<Card title="Add a connection" href="/runtime/build/brokers/add-a-connection">
+  Name it, tag it, enter the details.
+</Card>
+<Card title="Broker types and authentication" href="/runtime/build/brokers/broker-types">
+  The fields for each broker.
+</Card>
+<Card title="Test your connection" href="/runtime/build/brokers/test-a-connection">
+  What the test checks.
+</Card>
+<Card title="Manage your connections" href="/runtime/build/brokers/manage-connections">
+  Re-configure and disconnect.
+</Card>
+<Card title="Use a connection when you deploy" href="/runtime/connectors/deploy-a-connector">
+  Copy a saved connection into a connector's settings.
+</Card>
+</CardGroup>

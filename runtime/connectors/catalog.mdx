@@ -1,0 +1,20 @@
+---
+title: "Connector catalogue"
+sidebarTitle: "All connectors"
+description: "Every ready-made connector in the Condense Runtime Library, whether it brings data in or sends it out, and a link to its settings."
+---
+
+These are the ready-made connectors in the Library. Each page lists the settings the connector asks for when you deploy it. The Library page in Core always shows the full, current list.
+
+| Connector | Type | What it does |
+| --- | --- | --- |
+| [Scania](/runtime/connectors/scania) | Input | Ingests Scania data to designated Apache Kafka for real-time processing. |
+| [NATS to MongoDB](/runtime/connectors/nats-to-mongodb) | Output | Streams messages from NATS into MongoDB collections for storage and downstream processing. |
+| [NATS to Apache Kafka](/runtime/connectors/nats-to-apache-kafka) | Output | Streams messages from NATS into external Apache Kafka topics for downstream processing. |
+| [Apache Kafka to NATS](/runtime/connectors/apache-kafka-to-nats) | Input | Streams messages from external Apache Kafka topics into NATS for real-time processing and distribution. |
+
+## If yours is not listed
+
+- **Start from a similar one.** Open a Library connector as code and change it. See [Change a connector's code](/runtime/connectors/change-the-code).
+- **Write your own.** Build an application and publish it as an input or output connector. See [Applications](/runtime/build/applications/overview).
+- **Ask Vapr.** Describe the source or destination, and the Coding Agent writes a draft. See [Build a draft application](/runtime/ai/vapr/build-a-draft-application).

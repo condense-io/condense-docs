@@ -1,0 +1,89 @@
+---
+title: "What does Condense Runtime solve for you?"
+sidebarTitle: "What does Condense Runtime solve for you?"
+description: "It takes away the platform work around your code: getting data in and out, processing it, shipping it, running it and keeping it secure."
+keywords: ["why Condense Runtime", "what Condense Runtime solves", "build it yourself", "stream processing", "real-time data platform", "developer"]
+---
+
+**The short answer:** you write the logic that acts on your data. Condense Runtime handles everything around that logic, which is usually most of the work in a [real-time](/runtime/get-started/streaming-basics) system.
+
+It solves five problems you would otherwise solve yourself.
+
+## 1. Getting data in and out
+
+**Without it:** you write and maintain a connector for every device protocol, message broker and database, usually in Java or Scala, and update it whenever a format changes.
+
+**With Condense Runtime:** you pick a ready-made connector from the Library and fill in a form in the web app, or open its code and change it. Connectors scale with the load, with fault tolerance and high availability. See the [Library](/runtime/connectors/overview).
+
+## 2. Processing events as they arrive
+
+**Without it:** you set up a stream processing framework and run the cluster underneath it.
+
+**With Condense Runtime:** you filter, reshape, split and merge [events](/runtime/get-started/streaming-basics) with a transform that you write, or that Vapr writes for you. It runs as a service in the same pipeline. There is no separate processing engine to run.
+
+## 3. Shipping your own code
+
+**Without it:** you join up an IDE, Git, a build system, CI/CD and a cloud console, and handle versions and rollbacks by hand.
+
+**With Condense Runtime:** you write and test code in the browser IDE, with AI agents to help, keep it in GitHub or GitLab, and publish, deploy and roll back versions from one place. Or describe what the pipeline should do, and Vapr's agents write it, deploy it after you approve and test it end to end. See [Applications](/runtime/build/applications/overview) and [Vapr](/runtime/ai/vapr/application-lifecycle).
+
+## 4. Running it in production
+
+**Without it:** you piece together monitoring, logs and alerting, size every service by hand, and patch and upgrade the platform yourself.
+
+**With Condense Runtime:** you see every pipeline live, with the status, logs and settings of each service. Alerts on CPU, memory and consumer lag reach you in the app and by email, and the observability tools you already use can plug in. Insights tells you when a connector reserves too much or too little CPU and memory. Upgrades, patches and recovery are handled by the Condense team, with a 99.95% availability target. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline) and [Autoscaling](/runtime/build/autoscaling/overview).
+
+## 5. Meeting security and data rules
+
+**Without it:** you set up cloud resources and networking, then build roles, audit trails and compliance evidence yourself.
+
+**With Condense Runtime:** it can run inside your own AWS, Microsoft Azure or Google Cloud account, deployed for you, so your data stays there. It comes with roles at every level, an audit trail of who did what, and ISO/IEC 27001 and SOC 2 certification. See [Bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud) and [Security model](/runtime/admin/security/security-model).
+
+## An example: geofence alerts for a truck fleet
+
+Your fleet runs Scania trucks, and the fleet team wants an alert when a truck leaves its route.
+
+**Without Condense Runtime,** you would run a message broker, write a parser for the tracker protocol, build and host a service for the geofence logic, write the alerts to a database, add monitoring, and keep all of it patched.
+
+**With Condense Runtime:**
+
+1. Add the Scania connector from the Library.
+2. Add a transform with your geofence logic. Write it yourself, or ask Vapr to write it.
+3. Add an output connector, such as NATS to MongoDB.
+
+Condense Runtime runs and monitors all three. The only code is the geofence logic.
+
+## What you still own
+
+- **The logic for your business:** what to detect, calculate or send.
+- **The choices:** which sources and destinations to connect, and when an alert should fire.
+
+## AI agents for the routine work
+
+Vapr is the AI agent in Condense Runtime. It hands each task to a specialist agent and asks you before anything changes.
+
+| What you did by hand | The agent that does it now |
+| :-- | :-- |
+| Write and debug the processing code | **Coding Agent** writes the code and runs its tests |
+| Deploy and configure through DevOps | **Pipeline Agent** deploys it, asking you for connection details and topic names |
+| Test the pipeline by hand | **Testing Agent** sends messages through the pipeline and checks what comes out |
+| Dig through logs and dashboards | **Monitoring Agent** brings logs and observability data into the chat |
+
+The result: from a prompt to a deployed, tested pipeline in one conversation, with fewer hand-offs between development and operations. See [Meet the agents](/runtime/ai/vapr/meet-the-agents).
+
+## When you need something else
+
+- **You only need to move messages between systems.** A message broker on its own may be enough.
+- **You need analytics over months of history.** That is a lakehouse's job. See how [Condense Runtime and Databricks split the work](/runtime/why-condense/compare/databricks).
+- **You need to provision and control devices.** AWS IoT Core and Azure IoT Hub connect and manage devices, and Condense Runtime processes their data. See [AWS IoT Core](/runtime/why-condense/compare/aws-iot-core) and [Azure IoT Hub](/runtime/why-condense/compare/azure-iot-hub).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Use cases" icon="car" href="/runtime/why-condense/use-cases">
+    What teams build with Condense Runtime, industry by industry.
+  </Card>
+  <Card title="3. Features" icon="list-details" href="/runtime/why-condense/features">
+    Every feature, in the order you use them.
+  </Card>
+</Columns>

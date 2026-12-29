@@ -1,0 +1,116 @@
+---
+title: "Condense MCP"
+description: "Connect the AI tool you already use to Condense and ask about your pipelines, connectors, logs and metrics in plain language, with your own permissions."
+sidebarTitle: "Overview"
+---
+
+<p className="cds-added">Added 29 October 2026. See the [changelog](/changelog).</p>
+
+Condense MCP connects the AI tool you already use, such as Claude, Cursor or GitHub Copilot, to your Condense environment. You ask in plain language. The AI tool inspects your pipelines, reads connector configurations and logs, checks metrics and the latest alert, searches the Condense documentation for you, and can deploy a connector. It works as you, so it can only do what your Condense permissions already allow.
+
+<Note>
+  Condense MCP is in beta.
+</Note>
+
+<Info>
+  **Model Context Protocol (MCP)** is a standard way for an AI tool to discover and use the tools that another service offers. Condense MCP is the Condense side of that standard. You may also see an AI tool called an AI assistant or an MCP client.
+</Info>
+
+## At a glance
+
+| | |
+| :-- | :-- |
+| **Server URL** | `https://app.condense.io/api/mcp_servers/mcp` |
+| **Tools** | 17 in total. You choose which of the 15 in three permission groups to allow when you connect. The other two are internal and always on |
+| **Availability** | Every Condense deployment and plan, at no extra cost. Use the same server URL everywhere |
+| **Connection** | A remote server over HTTP. There is nothing to install on your machine |
+| **Sign-in** | OAuth, with your Condense account, in your browser |
+| **Environment** | You pick one environment when you approve the connection |
+| **Where you manage it** | Console, under **Condense MCP** |
+
+## What you can do
+
+<CardGroup cols={2}>
+  <Card title="See what is running">
+    Get the pipeline in a workspace: its connectors, the connections between them and their resource usage.
+  </Card>
+  <Card title="Read connector configurations">
+    See how a deployed connector is configured.
+  </Card>
+  <Card title="Read connector logs">
+    Collect the logs of a deployed connector for a time window you choose.
+  </Card>
+  <Card title="Deploy connectors">
+    Find out which fields a prebuilt or custom connector needs, then deploy it with the configuration you give.
+  </Card>
+  <Card title="Check utilization and workloads">
+    Read CPU and node utilization, the status and resource metrics of a deployment, and the details of a job.
+  </Card>
+  <Card title="Read metrics and alerts">
+    List the metrics available in Prometheus, run a PromQL query, and get the latest Grafana alert.
+  </Card>
+  <Card title="Ask the documentation">
+    Ask how something works in Condense and get the answer from the Condense documentation.
+  </Card>
+  <Card title="Find your environments and workspaces">
+    List the environments you connected and the workspaces you can reach in one.
+  </Card>
+</CardGroup>
+
+## What it does not do
+
+- **It cannot change much.** Deploying a connector is the only change it can make. It has no tools to restart, scale or delete anything, so do those in Core or Console.
+- **It has no tools for Kafka topics.** Ask about the pipeline, its connectors and their logs instead.
+- **One connection reads one environment.** To use another environment, connect again and choose it.
+- **It cannot give you more access than you have.** Your Condense permissions still apply to everything it does.
+
+## Before you connect
+
+You need:
+
+- An active Condense account in the organization you want to use.
+- Membership of the environment and workspace you want to work with, with the permissions you need there.
+- An AI tool that supports remote MCP servers and the OAuth sign-in that Condense uses.
+- A browser that can complete the sign-in and the approval.
+- To deploy a connector, the connector's configuration values and a role that lets you deploy in that workspace.
+
+## How access is decided
+
+Three things decide what your AI tool can do, and the narrowest one wins.
+
+```mermaid
+flowchart LR
+    A["What you approve<br/>when you connect"] --> D(["What your AI tool can do"])
+    B["What your administrator<br/>allows in the environment"] --> D
+    C["What your Condense role<br/>already allows"] --> D
+```
+
+- **What you approve.** When you connect, you choose one environment and which tools the AI tool may use. You can change this later from the AI Tools page.
+- **What your administrator allows.** An Organization Admin sets the allowed permissions and the operational mode for each environment in [AI Governance](/runtime/ai/mcp/ai-governance).
+- **What your Condense role allows.** The AI tool inherits your permissions. It can do nothing in Condense that you could not do yourself.
+
+Access also follows the way Condense is organized.
+
+| Level | What it means for Condense MCP |
+| :-- | :-- |
+| **Organization** | The organization you sign in to. It is shown on the approval page. |
+| **Environment** | The one environment you choose on the approval page. The AI tool reads this environment. |
+| **Workspace** | Every tool works inside a workspace. You name one, or the AI tool asks you to pick one. You only see workspaces you are authorized for. |
+
+<Tip>
+  Approving a connection never gives you anything new. If your AI tool cannot read something, the fix is a role from your administrator, not a change to a setting on your side.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Quickstart" href="/runtime/ai/mcp/quickstart">
+    Connect and ask your first question in a few minutes.
+  </Card>
+  <Card title="Connect your AI tool" href="/runtime/ai/mcp/connect-your-ai-tool">
+    Setup for Claude, ChatGPT, Cursor, GitHub Copilot, Gemini CLI, Codex and more.
+  </Card>
+  <Card title="Tool reference" href="/runtime/ai/mcp/tool-reference">
+    The 17 tools and what each one needs.
+  </Card>
+</CardGroup>

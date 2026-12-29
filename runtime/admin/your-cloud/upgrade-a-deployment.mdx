@@ -1,0 +1,48 @@
+---
+title: "Upgrade a BYOC deployment"
+description: "How a Condense Runtime deployment in your own cloud moves to a new version: who runs the upgrade, how you approve it, what changes, and how to roll back."
+---
+
+When Condense Runtime runs in your own cloud, our team runs the upgrades and you decide when each one happens. You do not operate the streaming platform yourself: upgrades, maintenance, monitoring and lifecycle management are handled by Condense.
+
+## What gets upgraded
+
+Upgrades cover the platform services, the managed broker (Kafka or NATS) and the components that run your pipelines, as new releases become available.
+
+## How an upgrade happens
+
+<Steps>
+  <Step title="We tell you in advance">
+    Our team lets you know about the new version and what it changes.
+  </Step>
+  <Step title="You approve it">
+    Nothing is upgraded until you approve. You agree a time for a short planned window with our team.
+  </Step>
+  <Step title="We run the upgrade">
+    Our team upgrades your deployment during the window.
+  </Step>
+  <Step title="You check your pipelines">
+    Open your pipelines and check that every connector, transform and application is running. Read the [changelog](/changelog) for changes that affect you.
+  </Step>
+</Steps>
+
+## If something goes wrong
+
+Our team can roll your deployment back to the version it ran before.
+
+## Which versions are supported
+
+Condense Runtime supports the current version and the one before it.
+
+Changing your plan is a different kind of upgrade. See [Plans and upgrading](/runtime/admin/plans/overview).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Security model" icon="arrow-right" href="/runtime/admin/security/security-model">
+    How a deployment is secured.
+  </Card>
+  <Card title="Get help" icon="arrow-right" href="/runtime/admin/support/get-help">
+    Ways to reach our team.
+  </Card>
+</Columns>

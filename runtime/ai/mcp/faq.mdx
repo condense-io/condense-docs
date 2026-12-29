@@ -1,0 +1,117 @@
+---
+title: "Condense MCP FAQ"
+sidebarTitle: "FAQ"
+description: "Answers to common questions about connecting, permissions, limits and administration of Condense MCP."
+---
+
+## Getting started
+
+<AccordionGroup>
+<Accordion title="Is Condense MCP available on my plan, and does it cost extra?">
+
+Condense MCP is available in every Condense deployment and plan, at no extra cost. Use the same server URL everywhere. It is in beta.
+
+</Accordion>
+<Accordion title="Do I need an API key?">
+
+No. You add the server URL to your AI tool and sign in once with your Condense account in your browser.
+
+</Accordion>
+<Accordion title="Is there anything to install?">
+
+No. Condense MCP is a remote server, so you point your AI tool at its URL. Your AI tool must support remote MCP servers and OAuth sign-in.
+
+</Accordion>
+<Accordion title="Which AI tools can I use?">
+
+Setup steps are on [Connect your AI tool](/runtime/ai/mcp/connect-your-ai-tool) for Claude Code, Claude Desktop and claude.ai, ChatGPT, Perplexity, Grok, Cursor, GitHub Copilot in VS Code and in the CLI, Gemini CLI, OpenAI Codex CLI, Warp, Windsurf, Antigravity and Kiro. Any other AI tool that supports remote MCP servers and OAuth can connect with the same URL.
+
+</Accordion>
+<Accordion title="How is Condense MCP different from Vapr?">
+
+Vapr is the AI agent built into Core. Condense MCP connects an AI tool you already use, such as Claude, Cursor or GitHub Copilot, to your environment. It works as you, with your permissions. See [AI tools for Condense Runtime](/runtime/ai/overview).
+
+</Accordion>
+</AccordionGroup>
+
+## What your AI tool can do
+
+<AccordionGroup>
+<Accordion title="Can it change things, or only read?">
+
+`Deploy-connector` can deploy a connector. The other tools read. Your Condense role must allow the deployment, and an administrator can block it by setting the environment to Strict read-only. You can also clear it when you approve a connection.
+
+</Accordion>
+<Accordion title="Can I connect more than one AI tool?">
+
+Yes. Each AI tool is its own connection, and you can edit or disconnect each one separately on the AI Tools page.
+
+</Accordion>
+<Accordion title="Can one connection read more than one environment?">
+
+No. You choose one environment on the approval page, and the connection reads that environment. To use another environment, connect again and choose it. If you have connected more than one environment, `Get-all-environments` lists all of them.
+
+</Accordion>
+<Accordion title="Why does my colleague's AI tool use different tools from mine?">
+
+What an AI tool can use depends on what that person approved, what the administrator allows in the environment, and that person's Condense role. Any of the three can differ.
+
+</Accordion>
+<Accordion title="What happens if my role changes?">
+
+Your AI tool inherits your Condense permissions, so what it can do follows your role.
+
+</Accordion>
+</AccordionGroup>
+
+## Managing connections
+
+<AccordionGroup>
+<Accordion title="Who can see my connections?">
+
+You see your own on the AI Tools page. Administrators see every connection in the organization in AI Access Management.
+
+</Accordion>
+<Accordion title="What happens when an administrator pauses or disconnects my AI tool?">
+
+A paused AI tool stays in your list and cannot be used until an administrator resumes it. A disconnected AI tool is removed, and you connect it again yourself. If your access was revoked or paused, you may need an administrator to restore it first.
+
+</Accordion>
+<Accordion title="How do I sign in again?">
+
+Run your AI tool's sign-in step again. During the beta a sign-in lasts 30 minutes, so you sign in again after that. In the next release the sign-in will refresh silently. See [Verify and reconnect](/runtime/ai/mcp/verify-and-reconnect).
+
+</Accordion>
+<Accordion title="Why are Get-all-environments and Get-all-workspaces always on?">
+
+`Get-all-environments` and `Get-all-workspaces` are internal tools. Your AI tool calls them on its own to find your environment and workspace. They cannot be disabled or paused, and you do not need to call them yourself.
+
+</Accordion>
+<Accordion title="Where do I manage Condense MCP in the Console?">
+
+Under **Condense MCP** in the navigation: **AI Tools** for your own connections, and **AI Access Management** and **AI Governance** for administrators.
+
+</Accordion>
+</AccordionGroup>
+
+## Usage
+
+<AccordionGroup>
+<Accordion title="What are the usage limits?">
+
+Usage is limited per organization, so everyone in the organization shares the same limits. There is a 5-hour limit that resets every 5 hours, and a daily limit that resets every day. The limits are set by Condense and can change during the beta. Your administrator can tell you the current figures. See [Usage and limits](/runtime/ai/mcp/your-connected-tools#usage-and-limits).
+
+</Accordion>
+<Accordion title="Where can I see how much has been used?">
+
+The AI Tools page shows your organization's usage for the last 5 hours and for today.
+
+</Accordion>
+</AccordionGroup>
+
+## Related
+
+<Columns cols={2}>
+  <Card title="Condense MCP overview" icon="plug-connected" href="/runtime/ai/mcp/overview" horizontal />
+  <Card title="Errors and troubleshooting" icon="lifebuoy" href="/runtime/ai/mcp/errors-and-troubleshooting" horizontal />
+</Columns>

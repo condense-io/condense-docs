@@ -1,0 +1,282 @@
+---
+title: "Project showcase"
+description: "21 community projects built on Condense Runtime at the Configure 2026 mobility hackathon, with demo videos, architecture diagrams and code."
+---
+
+These projects were built on Condense Runtime at Configure 2026, the mobility hackathon by Condense and Bosch MPS. Use them to see how others split a problem into connectors and transforms, then open the code.
+
+They are hackathon demos, and many run on simulated data. Test the code before you use it in production. Each project page has the architecture diagram, the full stack and the team's notes on what was hard.
+
+## Winners of Configure 2026
+
+<Columns cols={2}>
+  <Card title="Golden Hour" img="https://i.ytimg.com/vi/C8iolj0vhAA/mqdefault.jpg">
+    Confirms a two-wheeler crash, then sends an ambulance, alerts a trauma centre and tells the family, in about 12 seconds.
+
+    **How it runs:** Five applications: one input connector, three transforms and one output connector.
+
+    **Built with:** Python, JavaScript
+
+    First place, by team EliteCoders.
+
+    [Demo (4 min)](https://www.youtube.com/watch?v=C8iolj0vhAA) · [Project page](https://www.condense.io/showcase/golden-hour) · [Code](https://github.com/condense-io/golden-hour)
+  </Card>
+  <Card title="HazardMesh" img="https://i.ytimg.com/vi/nnZ1WCstcZw/mqdefault.jpg">
+    When one van hits a pothole, the vans behind it get a warning within seconds.
+
+    **How it runs:** Six Python applications, plus the data simulator from the Library.
+
+    **Built with:** Python, FastAPI, MongoDB, TypeScript
+
+    Second place, by team HazardMesh.
+
+    [Demo (4 min)](https://www.youtube.com/watch?v=nnZ1WCstcZw) · [Project page](https://www.condense.io/showcase/hazardmesh) · [Code](https://github.com/condense-io/hazard-mesh)
+  </Card>
+  <Card title="TripGuard" img="https://i.ytimg.com/vi/3TqJ8Zwm2_k/mqdefault.jpg">
+    Predicts whether a truck will finish its trip, picks the cheapest fix and sends it back to the truck.
+
+    **How it runs:** Seven pipeline blocks.
+
+    **Built with:** Node.js, JavaScript, Python
+
+    Third place, by team OwlCoders.
+
+    [Demo (4 min)](https://www.youtube.com/watch?v=3TqJ8Zwm2_k) · [Project page](https://www.condense.io/showcase/tripguard) · [Code](https://github.com/condense-io/trip-guard)
+  </Card>
+</Columns>
+
+## Road and driver safety
+
+<Columns cols={2}>
+  <Card title="Reachline" img="https://i.ytimg.com/vi/RwEhvsxK6zU/mqdefault.jpg">
+    Tells dispatchers when a truck should pull over or downshift, from its engine data and the slope of the road.
+
+    **How it runs:** The whole streaming backend runs on Condense.
+
+    **Built with:** Node.js, Next.js, TypeScript
+
+    By team Adelev8 Labs.
+
+    [Demo (4 min)](https://www.youtube.com/watch?v=RwEhvsxK6zU) · [Project page](https://www.condense.io/showcase/reachline) · [Code](https://github.com/condense-io/reachline)
+  </Card>
+  <Card title="Live Lane" img="https://i.ytimg.com/vi/CBCmwVnyOXY/mqdefault.jpg">
+    Geofences that move and update themselves: hazard zones, a bubble around an ambulance and learned fleet stops.
+
+    **How it runs:** Four applications: one input connector and three transforms.
+
+    **Built with:** Python, FastAPI
+
+    By team SherlockCodes.
+
+    [Demo (6 min)](https://www.youtube.com/watch?v=CBCmwVnyOXY) · [Project page](https://www.condense.io/showcase/livelane) · [Code](https://github.com/condense-io/livelane)
+  </Card>
+  <Card title="Fade Line" img="https://i.ytimg.com/vi/K--yGDWJxbE/mqdefault.jpg">
+    Works out how much brake heat a truck has left on a mountain descent, and a safe speed for it.
+
+    **How it runs:** Three applications in seven deployments.
+
+    **Built with:** JavaScript, Node.js
+
+    By team Aryan Gorde.
+
+    [Demo (3 min)](https://www.youtube.com/watch?v=K--yGDWJxbE) · [Project page](https://www.condense.io/showcase/fade-line) · [Code](https://github.com/condense-io/fade-line)
+  </Card>
+  <Card title="ROAD.GIT CI" img="https://i.ytimg.com/vi/pFSNGDaRpd4/mqdefault.jpg">
+    Treats road repairs like pull requests, and checks each repair against live vehicle data.
+
+    **How it runs:** Two streaming flows with three deployed connectors.
+
+    **Built with:** TypeScript, Node.js, React
+
+    By team FleetGuard Labs.
+
+    [Demo (5 min)](https://www.youtube.com/watch?v=pFSNGDaRpd4) · [Project page](https://www.condense.io/showcase/road-git-ci) · [Code](https://github.com/Anirudhkulkarni7/roadgit-ci)
+  </Card>
+  <Card title="Road QI">
+    Scores road quality on a route, to cut cost and delay and protect drivers from vibration.
+
+    **How it runs:** Five processing stages, from checking the data to the route decision.
+
+    **Built with:** Python, FastAPI, TypeScript
+
+    By team Batch-AO.
+
+    [Project page](https://www.condense.io/showcase/road-qi) · [Code](https://github.com/Pujith/batch-ao)
+  </Card>
+</Columns>
+
+## Electric vehicles and batteries
+
+<Columns cols={2}>
+  <Card title="AGI Digital Twin" img="https://i.ytimg.com/vi/3kLkUjb6C-o/mqdefault.jpg">
+    A digital twin that predicts the sensors of a connected EV and finds faults.
+
+    **How it runs:** A four-stage pipeline between the car and its cloud twin.
+
+    **Built with:** FastAPI, PostgreSQL, Redis, React
+
+    By team Quantara.
+
+    [Demo (6 min)](https://www.youtube.com/watch?v=3kLkUjb6C-o) · [Project page](https://www.condense.io/showcase/agi-digital-twin) · [Code](https://github.com/condense-io/agi-digital-twin)
+  </Card>
+  <Card title="PackTrace Prime" img="https://i.ytimg.com/vi/Gy1zMFan4k0/mqdefault.jpg">
+    A digital twin of each battery in a swapping fleet, which traces where the heat comes from.
+
+    **How it runs:** The streaming backbone runs on Condense.
+
+    **Built with:** TypeScript, Next.js, PostgreSQL
+
+    By team SwapState.
+
+    [Demo (2 min)](https://www.youtube.com/watch?v=Gy1zMFan4k0) · [Project page](https://www.condense.io/showcase/packtrace-prime) · [Code](https://github.com/condense-io/packtrace-prime)
+  </Card>
+  <Card title="Redline Rookie" img="https://i.ytimg.com/vi/o727W9ke7w0/mqdefault.jpg">
+    Checks every second whether the battery count a swap station shows is true.
+
+    **How it runs:** The EV battery data simulator, then a generator and a checker.
+
+    **Built with:** Python, JavaScript
+
+    By team Redline Rookie.
+
+    [Demo (3 min)](https://www.youtube.com/watch?v=o727W9ke7w0) · [Project page](https://www.condense.io/showcase/redline-rookie) · [Code](https://github.com/atulmohank/redline-rookie)
+  </Card>
+  <Card title="ChargeProof" img="https://i.ytimg.com/vi/6W873iBjjy8/mqdefault.jpg">
+    Uses vehicle data to find chargers that do not work, and reroutes EVs before they arrive.
+
+    **How it runs:** Condense is the real-time backbone.
+
+    **Built with:** Python, FastAPI, Next.js
+
+    By team ManeshDev.
+
+    [Demo (5 min)](https://www.youtube.com/watch?v=6W873iBjjy8) · [Project page](https://www.condense.io/showcase/chargeproof) · [Code](https://github.com/maneshdev-cloud/chargeproof)
+  </Card>
+  <Card title="Ohmen" img="https://i.ytimg.com/vi/hBgFUi8jPcE/mqdefault.jpg">
+    Runs a physics model for each battery pack, and warns minutes before one overheats.
+
+    **How it runs:** The model runs inside the stream.
+
+    **Built with:** Python, NumPy, SciPy
+
+    By team VoltStream.
+
+    [Demo (2 min)](https://www.youtube.com/watch?v=hBgFUi8jPcE) · [Project page](https://www.condense.io/showcase/ohmen) · [Code](https://github.com/oniondas/ohmen)
+  </Card>
+  <Card title="VoltPulse" img="https://i.ytimg.com/vi/yf_2uejTymY/mqdefault.jpg">
+    EV fleet telemetry with a forecast of how long each battery will last, and an Android app for drivers.
+
+    **How it runs:** A simulator sends live telemetry into the pipeline.
+
+    **Built with:** Node.js, React, Kotlin
+
+    By team Hilaro.
+
+    [Demo (5 min)](https://www.youtube.com/watch?v=yf_2uejTymY) · [Project page](https://www.condense.io/showcase/voltpulse) · [Code](https://github.com/hilaro-dev/voltpulse)
+  </Card>
+  <Card title="Battery Guardian" img="https://i.ytimg.com/vi/FLpWL5K5EKY/mqdefault.jpg">
+    Spots an overheating battery or a low range, and tells the operator what to do next.
+
+    **How it runs:** Three applications in five deployments: one input, three transforms and one output.
+
+    **Built with:** Python
+
+    By team Packet Loss.
+
+    [Demo (3 min)](https://www.youtube.com/watch?v=FLpWL5K5EKY) · [Project page](https://www.condense.io/showcase/battery-guardian) · [Code](https://github.com/garvitguptark/Configure)
+  </Card>
+</Columns>
+
+## Fleets and transport
+
+<Columns cols={2}>
+  <Card title="FleetPulse" img="https://i.ytimg.com/vi/708X-wSRJfI/mqdefault.jpg">
+    Gives each delivery one risk score with its reasons, and suggests fixes that are possible.
+
+    **How it runs:** Every decision is made inside the Condense stream.
+
+    **Built with:** Python, FastAPI, PostgreSQL, React
+
+    By team Outliers.
+
+    [Demo (5 min)](https://www.youtube.com/watch?v=708X-wSRJfI) · [Project page](https://www.condense.io/showcase/fleetpulse) · [Code](https://github.com/condense-io/fleetpulse)
+  </Card>
+  <Card title="Kalis" img="https://i.ytimg.com/vi/czdBQGu-DVE/mqdefault.jpg">
+    Keeps fleet alerts correct after a vehicle loses signal, by putting events back in time order first.
+
+    **How it runs:** Three applications in five deployments.
+
+    **Built with:** Python, FastAPI, JavaScript
+
+    By team Kalis.
+
+    [Demo (3 min)](https://www.youtube.com/watch?v=czdBQGu-DVE) · [Project page](https://www.condense.io/showcase/kalis) · [Code](https://github.com/aimanmalib/kalis)
+  </Card>
+  <Card title="Fleet Guardian AI" img="https://i.ytimg.com/vi/7FVbjSiSxnI/mqdefault.jpg">
+    A live control room for cab fleet owners: early risks, and what each cab earns.
+
+    **How it runs:** A three-step pipeline.
+
+    **Built with:** Python, FastAPI, PostgreSQL, React
+
+    By team SalesOcean.
+
+    [Demo (10 min)](https://www.youtube.com/watch?v=7FVbjSiSxnI) · [Project page](https://www.condense.io/showcase/fleet-guardian-ai) · [Code](https://github.com/Am121000/fleet-guardian-backend)
+  </Card>
+  <Card title="Prahari" img="https://i.ytimg.com/vi/qBLemhQnC_s/mqdefault.jpg">
+    Helps dispatchers investigate fuel loss, and filters out false alerts from fuel moving in the tank.
+
+    **How it runs:** Three applications: a fleet simulator, a normalizer and the investigation service.
+
+    **Built with:** Python, TypeScript, React
+
+    By team Prahari.
+
+    [Demo (4 min)](https://www.youtube.com/watch?v=qBLemhQnC_s) · [Project page](https://www.condense.io/showcase/prahari) · [Code](https://github.com/cs113062273-bot/Configure-2026-A-Mobility-Hackathon)
+  </Card>
+  <Card title="MetroBridge" img="https://i.ytimg.com/vi/BYX90Oi1I3c/mqdefault.jpg">
+    When a metro line stops, estimates how many people are stranded and plans replacement buses.
+
+    **How it runs:** Five Python connectors and 11 processing stages.
+
+    **Built with:** Python, FastAPI, TypeScript
+
+    By team Glitch.
+
+    [Demo (5 min)](https://www.youtube.com/watch?v=BYX90Oi1I3c) · [Project page](https://www.condense.io/showcase/metrobridge)
+  </Card>
+  <Card title="R3GE Integrity" img="https://i.ytimg.com/vi/tJVgfrpyKts/mqdefault.jpg">
+    Finds false GPS readings with physics and machine learning, and estimates where the vehicle really is.
+
+    **How it runs:** The full telemetry pipeline runs on Condense.
+
+    **Built with:** Python, FastAPI, scikit-learn, TypeScript
+
+    By team R3GE.
+
+    [Demo (2 min)](https://www.youtube.com/watch?v=tJVgfrpyKts) · [Project page](https://www.condense.io/showcase/r3ge-integrity) · [Code](https://github.com/condense-io/r3ge)
+  </Card>
+</Columns>
+
+## Find code in your language
+
+- **Python:** [Golden Hour](https://github.com/condense-io/golden-hour), [HazardMesh](https://github.com/condense-io/hazard-mesh), [TripGuard](https://github.com/condense-io/trip-guard), [Live Lane](https://github.com/condense-io/livelane), [Road QI](https://github.com/Pujith/batch-ao), [Redline Rookie](https://github.com/atulmohank/redline-rookie), [ChargeProof](https://github.com/maneshdev-cloud/chargeproof), [Ohmen](https://github.com/oniondas/ohmen), [Battery Guardian](https://github.com/garvitguptark/Configure), [FleetPulse](https://github.com/condense-io/fleetpulse), [Kalis](https://github.com/aimanmalib/kalis), [Fleet Guardian AI](https://github.com/Am121000/fleet-guardian-backend), [Prahari](https://github.com/cs113062273-bot/Configure-2026-A-Mobility-Hackathon), [R3GE Integrity](https://github.com/condense-io/r3ge)
+- **Node.js:** [TripGuard](https://github.com/condense-io/trip-guard), [Reachline](https://github.com/condense-io/reachline), [Fade Line](https://github.com/condense-io/fade-line), [ROAD.GIT CI](https://github.com/Anirudhkulkarni7/roadgit-ci), [VoltPulse](https://github.com/hilaro-dev/voltpulse)
+
+## Watch the event
+
+- [Winners announcement](https://www.youtube.com/watch?v=MmEEQDDdm5E) (19 min)
+- [Showreel](https://www.youtube.com/watch?v=bwRo1-bXEnA) (7 min)
+
+See every project on the [Condense showcase](https://www.condense.io/showcase).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    From a new account to a running pipeline, in six steps.
+  </Card>
+  <Card title="Build, test and publish an application" icon="code" href="/runtime/build/applications/build-test-and-publish">
+    Take your own code from the browser IDE to a running service.
+  </Card>
+</Columns>

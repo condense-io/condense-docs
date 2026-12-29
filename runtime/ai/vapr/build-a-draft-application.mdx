@@ -1,0 +1,57 @@
+---
+title: "Build a draft application"
+description: "Describe what you want. Vapr creates a draft application and the Coding Agent builds and tests it."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=C7xteD-thLY" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/C7xteD-thLY/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Build an application with Vapr</span><span className="cds-video-meta">5 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+<Steps>
+  <Step title="Describe your idea">
+    For example: *I want to build an app that reads vehicle temperature events, flags anything above a threshold and writes alerts to a separate topic.*
+  </Step>
+  <Step title="Vapr creates a draft">
+    The application starts in draft, in its own isolated dev container, with a dedicated Coding Agent. Nothing is deployed.
+  </Step>
+  <Step title="The Coding Agent asks questions">
+    It asks which technology to use, which input and output topics to use, what an event looks like and how the application should behave. For example: should an alert fire once per breach or on every reading?
+  </Step>
+  <Step title="It writes the code and runs the tests">
+    The Coding Agent writes the code and runs the test cases inside the dev container, then gives you a summary.
+  </Step>
+</Steps>
+
+## An example conversation
+
+- **You**: I want an app that reads vehicle temperature events, flags anything above a threshold and writes alerts to a separate topic.
+- **Vapr**: Sounds good. Let me spin up an application for it.
+- **Coding Agent**: I will develop this in Python. A few questions first: which input and output topics, what does an event look like, and should an alert fire once per breach or on every reading?
+- **You**: Input is the temperature topic, output is alerts. One alert per breach.
+- **Coding Agent**: The code is ready and the test cases pass. Here is the summary.
+
+This conversation is an illustration of the flow. Your own conversation will differ.
+
+## What stays with the application
+
+The agent records the decisions that matter: the technology stack, the input and output topics, the event structure and the expected behavior. Vapr aims to carry them with the application from phase to phase, so the next agent does not ask again.
+
+## Why a dev container for each application
+
+Each application lives in its own container with its own Coding Agent. Its code, its dependencies and its test runs stay separate from every other application, so one project cannot affect another.
+
+The draft waits until you approve the next step.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy with Vapr" icon="rocket" href="/runtime/ai/vapr/deploy">
+    Approve the deployment and let the Pipeline Agent collect what it needs.
+  </Card>
+  <Card title="Coding Agent" icon="code" href="/runtime/ai/agents/coding-agent">
+    How the Coding Agent works, including in the browser IDE.
+  </Card>
+</Columns>

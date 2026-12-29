@@ -1,0 +1,64 @@
+---
+title: "NATS to MongoDB connector"
+sidebarTitle: "NATS to MongoDB"
+description: "Write NATS messages into MongoDB collections: every setting for the NATS source and the MongoDB destination."
+keywords: ["NATS to MongoDB", "NATS to MongoDB connector", "Condense connector"]
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=6i7XwwJ55Q8" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/6i7XwwJ55Q8/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">NATS to MongoDB</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Streams messages from NATS into MongoDB collections for storage and downstream processing. This is an **output** connector: it sends data out of your pipeline.
+
+## Before you start
+
+- You need the Environment Admin or Maintainer role to deploy a connector. See [Deploy a connector](/runtime/connectors/deploy-a-connector).
+- If you saved your broker in [Broker Registry](/runtime/build/brokers/overview), you can copy its details from there.
+
+## Settings
+
+The connector asks for a **Title** first: the name it has in your pipeline. In the deployment panel, the info icon next to each field explains what it expects.
+
+### Where it reads from (NATS)
+
+| Setting | Required | Example shown in the field |
+| --- | --- | --- |
+| NATS URL | Yes | `nats://localhost:4222` |
+| NATS Client Name | No | |
+| Stream Name | Yes | |
+| Stream Subjects | Yes | `telemetry.>` |
+| Consumer Name | Yes | |
+| NATS Authentication Mechanism | Yes | a list to choose from |
+| NATS TLS Enabled | Yes | a list to choose from |
+| NATS TLS Insecure Skip Verify | No | a list to choose from |
+| Batch Max Messages | No | `1000` |
+| NATS Deliver Policy | No | a list to choose from |
+
+### Where it writes to (MongoDB)
+
+| Setting | Required | Example shown in the field |
+| --- | --- | --- |
+| MongoDB URI | Yes | `mongodb://localhost:27017` |
+| MongoDB Database | Yes | |
+| MongoDB Collection | Yes | |
+| MongoDB Max Pool Size | No | `100` |
+| MongoDB Connect Timeout | No | `10s` |
+| MongoDB Deployment Type | No | a list to choose from |
+| MongoDB TLS Enabled | Yes | a list to choose from |
+| MongoDB TLS Insecure Skip Verify | No | a list to choose from |
+| MongoDB Authentication Mode | Yes | a list to choose from |
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy a connector" icon="rocket" href="/runtime/connectors/deploy-a-connector">
+    Open its card, fill in the settings and run it in your pipeline.
+  </Card>
+  <Card title="Change a connector's code" icon="code" href="/runtime/connectors/change-the-code">
+    Open it as your own application, change it and publish it.
+  </Card>
+</Columns>

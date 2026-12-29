@@ -1,0 +1,82 @@
+---
+title: "Roles and permissions"
+description: "What each Condense Runtime role can do, layer by layer: organization and environment roles in the Console, and workspace roles in Core."
+---
+
+Access in Condense Runtime has three layers: your organization, each environment, and each workspace inside an environment. Every layer has its own roles, and one person can hold roles in several layers.
+
+| Layer | Roles | Managed in |
+| --- | --- | --- |
+| Organization | Organization Admin, Account Admin, Billing Admin | Console |
+| Environment | Environment Admin, Environment User | Console |
+| Workspace | Maintainer, Developer, Viewer | Core |
+
+## Organization roles
+
+- **Organization Admin** can view and manage Account Admins and Billing Admins. Whoever signs up first holds it.
+- **Account Admin** can view and manage Environment Admins and Environment Users, and invite people to environments.
+- **Billing Admin** can view and manage usage, plans and invoices.
+
+An organization role does not open an environment. An Organization Admin who wants to work in an environment also needs an environment role there.
+
+## Environment roles
+
+Each role applies to one or more environments.
+
+- **Environment Admin** can open every workspace in the environment, create and delete workspaces, and manage workspace members.
+- **Environment User** can open Core for the environment, but sees only the workspaces they hold a workspace role in.
+
+In one environment, a person is either an Environment Admin or an Environment User, not both. Environment roles are managed only in the Console.
+
+## Workspace roles
+
+An Environment Admin gives these in Core, to Environment Users.
+
+- **Maintainer** deploys and manages connectors and transforms, and builds and publishes applications.
+- **Developer** creates and builds applications. A Developer cannot deploy applications, connectors or transforms to the pipeline, and cannot delete them.
+- **Viewer** can see applications, connectors, logs and settings, and change nothing.
+
+A person has one workspace role for all the workspaces they are given in an environment. Workspaces added later get the same role.
+
+## What each role can do in a workspace
+
+| Task | Who can do it |
+| --- | --- |
+| Open every workspace | Environment Admin |
+| Create or delete workspaces | Environment Admin |
+| Manage workspace members | Environment Admin |
+| Deploy and change connectors and transforms | Environment Admin, Maintainer |
+| Delete connectors and transforms | Environment Admin, Maintainer |
+| Create and build applications | Environment Admin, Maintainer, Developer |
+| Publish applications | Environment Admin, Maintainer |
+| See pipelines, logs and settings | Everyone with a role in the workspace |
+
+Inside Kafka, a separate set of users and roles controls what each client can do with topics and consumer groups.
+
+## An example
+
+Two environments, Production and Testing. Three workspaces: FleetTracking, ColdChain and Sandbox.
+
+- **Anita** is Organization Admin, and Environment Admin in both environments. She sees and manages every workspace.
+- **Divya** is Environment Admin in Testing. She sees and manages every workspace in Testing, and nothing in Production.
+- **Eshan** is Environment User in Production, and Developer in FleetTracking and ColdChain. He sees those two workspaces and builds applications in them.
+- **Farah** is Environment User in Testing, and Viewer in Sandbox. She can look at Sandbox and change nothing.
+
+## Questions
+
+**Can someone have different workspace roles in one environment?** No. An Environment User has one workspace role across all of their workspaces in an environment.
+
+**Is access shared between organizations?** No. Each organization has its own members, environments, workspaces and roles. Someone can be Organization Admin in one and Environment User in another.
+
+**Where do I change someone's roles?** Organization and environment roles in the Console, workspace roles in Core. See [Understand and assign roles](/runtime/admin/assign-roles).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Understand and assign roles" icon="arrow-right" href="/runtime/admin/assign-roles">
+    Change roles in the Console and give workspace roles in Core.
+  </Card>
+  <Card title="Invite members" icon="arrow-right" href="/runtime/admin/invite-members">
+    Set roles in the same step as the invitation.
+  </Card>
+</Columns>

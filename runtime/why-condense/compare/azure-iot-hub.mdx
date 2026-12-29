@@ -1,0 +1,52 @@
+---
+title: "Condense Runtime compared with Azure IoT Hub"
+sidebarTitle: "Azure IoT Hub"
+description: "How Condense Runtime and Azure IoT Hub share device data work: IoT Hub connects and controls devices, Condense Runtime processes and delivers their data."
+---
+
+Azure IoT Hub is a managed service that acts as the central message hub between devices and the cloud, with device identities, device-to-cloud and cloud-to-device messaging, and routing to Azure services. Condense Runtime turns that data into real-time pipelines and connects many telematics devices and vehicle clouds directly.
+
+## The short answer
+
+| Use Condense Runtime for | Use Azure IoT Hub for |
+| --- | --- |
+| Processing device and vehicle data as it arrives, and delivering it anywhere. | Device identity, commands and twins on Azure. |
+| Telematics devices and vehicle clouds through ready connectors. | Fleets that need cloud-to-device commands managed in Azure. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="Open-source connectors you can change" icon="plug">
+    Ready-made connectors in the [Library](/runtime/connectors/overview), with their code on GitHub. Deploy one as it is, or open its code and change it.
+  </Card>
+  <Card title="A full pipeline after ingestion" icon="stack-2">
+    Transforms, your own code and output connectors.
+  </Card>
+  <Card title="Longer retention" icon="server">
+    Retention is managed for you. IoT Hub's built-in endpoint keeps data for up to seven days.
+  </Card>
+</Columns>
+
+## Where Azure IoT Hub fits better
+
+- Device identities with SAS tokens or X.509 certificates, device twins and direct methods.
+- Routing to Azure Storage, Event Hubs, Service Bus and Cosmos DB.
+
+## How they work together
+
+Route IoT Hub messages to Event Hubs and read them with a connector you build in the [browser IDE](/runtime/build/applications/browser-ide), then process and deliver them in a pipeline.
+
+## Sources
+
+- What is Azure IoT Hub, learn.microsoft.com, read 8 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Library" icon="plug-connected" href="/runtime/connectors/overview">
+    Ready-made connectors you deploy or change.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

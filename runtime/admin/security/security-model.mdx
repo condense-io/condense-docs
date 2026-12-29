@@ -1,0 +1,51 @@
+---
+title: "Security model"
+description: "The security controls built into a Condense Runtime deployment in your own cloud account, from a private cluster to role-based access."
+---
+
+When Condense Runtime runs in your own cloud account ([bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud)), the deployment includes the controls below. They support compliance with GDPR, HIPAA, SOC 2 and ISO 27001 requirements.
+
+<Columns cols={3}>
+  <Column>
+    <Card title="Private Kubernetes cluster" icon="lock">
+      No public exposure of the Kubernetes control plane
+    </Card>
+
+    <Card title="Data sovereignty" icon="database">
+      Business data never leaves your environment
+    </Card>
+
+    <Card title="Local image registry" icon="box">
+      Only approved container images are deployed
+    </Card>
+  </Column>
+  <Column>
+    <Card title="Role-based access control" icon="users">
+      Fine-grained permissions across users and services
+    </Card>
+
+    <Card title="Network isolation" icon="network">
+      Private networking with VPC/VNet segmentation
+    </Card>
+
+    <Card title="Customer-owned infrastructure" icon="cloud">
+      Infrastructure remains under your cloud account
+    </Card>
+  </Column>
+  <Column>
+    <Frame>
+      ![A Condense appliance protected by a security shield](/images/security-model/a-condense-appliance-protected-by-a-security-shield.png)
+    </Frame>
+  </Column>
+</Columns>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Activity Auditor" icon="arrow-right" href="/runtime/admin/security/activity-auditor">
+    See who did what in your account.
+  </Card>
+  <Card title="Certifications and data privacy" icon="arrow-right" href="/runtime/admin/security/certifications">
+    The certifications Zeliot holds.
+  </Card>
+</Columns>

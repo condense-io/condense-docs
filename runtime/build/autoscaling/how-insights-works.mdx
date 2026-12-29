@@ -1,0 +1,59 @@
+---
+title: "How Insights follows your connector"
+description: "Insights starts when your connector starts, compares what you reserved with what it uses, and shows a recommendation when a figure stops fitting."
+sidebarTitle: "How Insights works"
+---
+
+You do not switch Insights on, and you do not install anything. It starts when your connector starts, and it speaks up when what you reserved stops fitting what the connector uses.
+
+```mermaid
+flowchart LR
+    A["You deploy"] --> B["Insights<br/>watches"]
+    B --> C["A figure stops<br/>fitting"]
+    C --> D["A<br/>recommendation"]
+    D --> E["You accept<br/>or dismiss"]
+    E --> F["Applied,<br/>one restart"]
+```
+
+## Before you deploy
+
+Nothing is measured yet, so the four figures (Requests and Limits for CPU and for RAM) are your best guess. A guess is fine. The first recommendation exists to correct it.
+
+If you do not know what to enter, enter something sensible. A generous placeholder is safe, but you keep paying for it until you act on the recommendation to lower it. See [Choose what your connector reserves](/runtime/build/autoscaling/choose-what-it-reserves).
+
+## When your connector starts
+
+Watching begins on its own. What you will not have straight away is a recommendation. Insights needs about 8 minutes of your connector's activity first, so until then the Insights tab says it is still gathering, shows when you deployed, and says when to expect recommendations.
+
+<Frame caption="The Insights tab at the start: still gathering, with the time to expect recommendations.">
+  ![The Insights tab showing Still Gathering Insights, the deployment time and the time recommendations are expected](/images/how-insights-works/the-insights-tab-showing-still-gathering-insights-the-deploy.png)
+</Frame>
+
+A connector you stop and deploy again starts this period again, because what counts is what it did while it was working. So does a clone: a cloned connector starts gathering as a new one, and it is measured on its own, apart from the connector it was cloned from.
+
+## While it runs
+
+Insights compares two things: the figures you entered, and the figures Condense recommends from what your connector has actually used. The Insights tab keeps up as either side changes, so you do not need to refresh it.
+
+You can read both figures on the Insights tab whenever you like, even when nothing is being recommended.
+
+## When something is worth changing
+
+A recommendation appears on the Insights tab, a count shows on the tab, a lightbulb shows on the connector's card, and you are told once. You are not told again because the same thing is still true.
+
+A recommendation is a state, not an alert: it appears when one of the situations is true, stays while it is true, and goes away by itself when it is not. See [What Insights can tell you](/runtime/build/autoscaling/what-insights-can-tell-you).
+
+## After you accept
+
+Your connector is updated and restarts once. The deployment form shows the figures you accepted, and the recommendation is withdrawn once your figures fit again. If the same situation comes back later, you get a new recommendation, not a queue of them. See [Accept, dismiss or set your own](/runtime/build/autoscaling/accept-or-dismiss).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Choose what your connector reserves" href="/runtime/build/autoscaling/choose-what-it-reserves">
+    Set the four figures well from the start.
+  </Card>
+  <Card title="When Insights has nothing to say" href="/runtime/build/autoscaling/nothing-to-recommend">
+    Why a quiet Insights tab is usually good news.
+  </Card>
+</CardGroup>

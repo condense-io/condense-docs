@@ -1,0 +1,58 @@
+---
+title: "Apache Kafka to NATS connector"
+sidebarTitle: "Apache Kafka to NATS"
+description: "Stream Apache Kafka topics into NATS: every setting for the Kafka source and the NATS destination."
+keywords: ["Apache Kafka to NATS", "Apache Kafka to NATS connector", "Condense connector"]
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=8r9VTD2onJc" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/8r9VTD2onJc/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Apache Kafka to NATS</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Streams messages from external Apache Kafka topics into NATS for real-time processing and distribution. This is an **input** connector: it brings data into your pipeline.
+
+## Before you start
+
+- You need the Environment Admin or Maintainer role to deploy a connector. See [Deploy a connector](/runtime/connectors/deploy-a-connector).
+- If you saved your broker in [Broker Registry](/runtime/build/brokers/overview), you can copy its details from there.
+
+## Settings
+
+The connector asks for a **Title** first: the name it has in your pipeline. In the deployment panel, the info icon next to each field explains what it expects.
+
+### Where it writes to (NATS)
+
+| Setting | Required | Example shown in the field |
+| --- | --- | --- |
+| NATS URL | Yes | `nats://localhost:4222` |
+| NATS Client Name | No | |
+| Stream Name | Yes | |
+| NATS Subject Prefix | Yes | `kafka` |
+| NATS Authentication Mechanism | Yes | a list to choose from |
+| NATS TLS Enabled | Yes | a list to choose from |
+
+### Where it reads from (Apache Kafka)
+
+| Setting | Required | Example shown in the field |
+| --- | --- | --- |
+| Kafka Bootstrap Servers | Yes | `broker1:9092,broker2:9092` |
+| Kafka Topic | Yes | |
+| Kafka Consumer Group | Yes | |
+| Kafka Consumer Client ID | No | |
+| Kafka Consume From Offset | No | a list to choose from |
+| Kafka TLS Enabled | Yes | a list to choose from |
+| Kafka Security Protocol | Yes | a list to choose from |
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy a connector" icon="rocket" href="/runtime/connectors/deploy-a-connector">
+    Open its card, fill in the settings and run it in your pipeline.
+  </Card>
+  <Card title="Change a connector's code" icon="code" href="/runtime/connectors/change-the-code">
+    Open it as your own application, change it and publish it.
+  </Card>
+</Columns>

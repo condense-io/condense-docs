@@ -1,0 +1,59 @@
+---
+title: "Condense Runtime compared with Estuary"
+sidebarTitle: "Estuary"
+description: "Condense Runtime compared with Estuary: real-time pipelines on the broker you choose, against a data movement platform built on change data capture."
+---
+
+Estuary describes itself as a right-time data platform for moving and transforming data, with change data capture from databases and SaaS tools into warehouses and lakes. Condense Runtime runs connectors, transforms and your own code for operational, real-time pipelines, on the broker you already run.
+
+## The short answer
+
+| Choose Condense Runtime if | Choose Estuary if |
+| --- | --- |
+| You act on events as they arrive, from devices, vehicles or systems. | You mainly replicate databases and SaaS data into a warehouse or lake. |
+| You want Kafka and your own processing code in your cloud account. | You want managed change data capture with many SaaS connectors. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="Operational processing" icon="circle-check">
+    Route, enrich and alert on each event, with your own code. See [Applications](/runtime/build/applications/overview).
+  </Card>
+  <Card title="Open-source connectors you can change" icon="plug">
+    Ready-made connectors in the [Library](/runtime/connectors/overview), with their code on GitHub. Deploy one as it is, or open its code and change it.
+  </Card>
+  <Card title="Kafka managed in your account" icon="cloud">
+    Use its topics from any Kafka client.
+  </Card>
+  <Card title="Vapr" icon="sparkles">
+    Drafts, deploys and load tests pipelines with your approval. See [Vapr](/runtime/ai/vapr/application-lifecycle).
+  </Card>
+</Columns>
+
+## Where Estuary fits better
+
+- Change data capture from databases into PostgreSQL, Snowflake, Databricks or Apache Iceberg.
+- A large set of SaaS source connectors.
+
+## How they differ
+
+| | Condense Runtime | Estuary |
+| --- | --- | --- |
+| Core job | Real-time operational pipelines | Moving and syncing data between systems |
+| Processing | Your own code | Its own transformation runtime |
+| Deployment | Your cloud account, or hosted | Cloud service, private and bring your own cloud options |
+
+## Sources
+
+- Estuary documentation, docs.estuary.dev, read 8 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Use your existing Kafka" icon="server" href="/runtime/build/brokers/use-your-existing-kafka">
+    Keep your Kafka and connect it to Condense Runtime through Broker Registry.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

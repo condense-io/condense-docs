@@ -1,0 +1,218 @@
+---
+title: "Bring your own cloud"
+sidebarTitle: "Bring your own cloud"
+description: "Run every Condense component in your own AWS, Microsoft Azure or Google Cloud account. You keep control of your data while Condense manages the platform."
+---
+
+This page covers why teams choose bring your own cloud (BYOC), how it works, which clouds it supports and what Condense manages for you.
+
+<Frame>
+  <video src="/videos/run-in-your-own-cloud.mp4" controls className="w-full aspect-video rounded-xl" />
+</Frame>
+
+With BYOC, you deploy Condense entirely within your own cloud environment and keep ownership of your infrastructure and data.
+
+Unlike multi-tenant SaaS deployments, every Condense component runs inside your AWS, Microsoft Azure or Google Cloud account. Your streaming applications, Kafka clusters, connectors, data pipelines, storage and networking remain under your control while Condense manages the platform lifecycle.
+
+BYOC gives you a fully managed streaming platform that runs under your own security, governance and compliance controls.
+
+## Why teams choose BYOC
+
+Many organizations cannot move operational data outside their cloud environment, because of security, regulatory or internal governance requirements. BYOC lets them use a fully managed streaming platform and still keep data ownership and cloud security.
+
+Key advantages include:
+
+- Complete ownership of cloud infrastructure.
+- Data remains inside your cloud account.
+- Integration with existing networking and security policies.
+- Native support for enterprise governance and compliance.
+- No shared application infrastructure.
+
+## How BYOC works
+
+Condense is deployed directly into your cloud subscription as a private deployment. The platform provisions and manages the infrastructure it needs: Kafka, Kubernetes, connectors, observability services, platform services and development components. All compute, storage and networking resources stay within your cloud environment.
+
+Condense handles platform upgrades, maintenance, monitoring and lifecycle management, so you do not operate the underlying streaming infrastructure.
+
+<Columns cols={2}>
+  <Card title="You own" icon="building">
+    - Cloud subscription
+    - Kubernetes cluster
+    - Virtual network
+    - Storage
+    - Compute
+    - Databases
+    - Networking
+    - Data
+    - IAM policies
+  </Card>
+  <Card title="Zeliot manages" icon="shield-check">
+    - Condense platform
+    - Apache Kafka
+    - Platform services
+    - Updates and patches
+    - Monitoring
+    - Health checks
+    - Scaling
+    - Release management
+    - Security updates
+    - Support
+  </Card>
+</Columns>
+
+## Supported cloud providers
+
+Condense supports Bring Your Own Cloud deployments on:
+
+<Columns cols={3}>
+  <Card title="Amazon Web Services (AWS)" icon="brand-aws">
+    Using Amazon EKS.
+  </Card>
+  <Card title="Microsoft Azure" icon="brand-azure">
+    Using Azure Kubernetes Service (AKS).
+  </Card>
+  <Card title="Google Cloud Platform (GCP)" icon="brand-google">
+    Using Google Kubernetes Engine (GKE).
+  </Card>
+</Columns>
+
+Each deployment follows the same Condense architecture while using native cloud networking, storage, container registry and Kubernetes services.
+
+## How Condense enables BYOC
+
+<Steps>
+  <Step title="Deploy inside your private cloud" icon="cloud-lock">
+    Condense is deployed inside a private Kubernetes cluster within your existing cloud environment. Everything from Kafka to platform services runs within your private network.
+
+    **Supported platforms:**
+
+    - Microsoft Azure (AKS)
+    - Amazon Web Services (EKS)
+    - Google Cloud Platform (GKE)
+    - Red Hat OpenShift
+  </Step>
+  <Step title="Local container registry" icon="package">
+    Instead of downloading containers from external registries every time, Condense synchronizes only approved platform images into your local container registry.
+
+    **Benefits:**
+
+    - Faster deployments
+    - No unnecessary internet dependency
+    - Image version control
+    - Air-gapped friendly deployments
+  </Step>
+  <Step title="Secure private networking" icon="lock">
+    All platform communication happens inside your private virtual network. No production data traverses public infrastructure.
+
+    **The deployment includes:**
+
+    - Private Kubernetes cluster
+    - Cluster and management subnet
+    - VPC / VNet peering
+    - Internal service communication
+  </Step>
+  <Step title="Built-in streaming platform" icon="stack-2">
+    Every deployment includes all required platform components. Everything is deployed as cloud-native Kubernetes workloads.
+
+    **Platform services included:**
+
+    - Apache Kafka
+    - I/O connectors
+    - Observability
+    - Release management
+    - Metering services
+    - Redis, PostgreSQL and MQTT
+    - Command services
+    - Development containers
+  </Step>
+  <Step title="Centralized operations" icon="device-analytics">
+    Although every customer has an isolated deployment, Zeliot securely manages all deployments from a centralized ops platform. Customer workloads remain completely isolated.
+
+    - Health monitoring
+    - Version management
+    - Platform upgrades
+    - Security patches
+    - Diagnostics
+    - Configuration dashboard
+    - Incident management
+    - Release automation
+  </Step>
+</Steps>
+
+## Benefits
+
+The main benefits of BYOC are:
+
+<Columns cols={2}>
+  <Column>
+    - Complete data ownership
+    - Your own security policies
+    - Cloud-native deployment
+    - Automated platform upgrades
+    - Fully managed Kafka
+  </Column>
+  <Column>
+    - Integrated observability
+    - Elastic scaling
+    - Native cloud networking
+    - Faster production deployments
+    - Reduced operational overhead
+  </Column>
+</Columns>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="What is Bring Your Own Cloud (BYOC)?">
+BYOC runs Condense inside your own cloud account instead of on shared infrastructure. Every Condense component runs in your AWS, Microsoft Azure or Google Cloud account, and Condense manages the platform for you: upgrades, maintenance, monitoring and its lifecycle.
+</Accordion>
+<Accordion title="Which clouds can I deploy on?">
+- Amazon Web Services, on Amazon EKS
+- Microsoft Azure, on Azure Kubernetes Service (AKS)
+- Google Cloud, on Google Kubernetes Engine (GKE)
+- Red Hat OpenShift
+
+Every deployment uses the same Condense architecture, with your cloud's own networking, storage, container registry and Kubernetes service.
+</Accordion>
+<Accordion title="Does my data leave my cloud account?">
+No. Your data stays inside your cloud account. All platform traffic runs inside your private virtual network, and no production data crosses public infrastructure.
+</Accordion>
+<Accordion title="What do I own, and what does Zeliot manage?">
+You own the cloud subscription, the Kubernetes cluster, the virtual network, storage, compute, databases, networking, your data and your IAM policies.
+
+Zeliot manages the Condense platform, Apache Kafka, the platform services, updates and patches, monitoring, health checks, scaling, release management, security updates and support.
+</Accordion>
+<Accordion title="Do I have to run Kafka or Kubernetes myself?">
+No. Condense provisions what it needs in your account, including Kafka, Kubernetes, connectors and observability services, and manages it from then on. Upgrades, maintenance and monitoring are handled by Condense, so your team does not operate the streaming infrastructure.
+</Accordion>
+<Accordion title="How are upgrades and security patches applied?">
+Zeliot manages every deployment from a central operations platform, which covers health monitoring, version management, platform upgrades, security patches and diagnostics. Your deployment stays isolated from every other customer's, and no application infrastructure is shared. See [Upgrade a BYOC deployment](/runtime/admin/your-cloud/upgrade-a-deployment).
+</Accordion>
+<Accordion title="Where do the container images come from?">
+Condense copies only approved platform images into a container registry in your own account, instead of pulling them from external registries for every deployment. Deployments are faster, need no unnecessary internet access, keep image versions under your control and suit air-gapped environments.
+</Accordion>
+<Accordion title="Can Condense follow my existing network and security policies?">
+Yes. Condense runs in a private Kubernetes cluster inside your existing cloud environment and works with your existing networking and security policies. The deployment includes the cluster and management subnet, VPC or VNet peering, and internal service communication.
+</Accordion>
+<Accordion title="How do I deploy Condense in my cloud?">
+Subscribe from your cloud's marketplace and follow the steps for it:
+
+- [AWS Marketplace](/runtime/admin/your-cloud/cloud-marketplaces#aws-marketplace)
+- [Azure Marketplace](/runtime/admin/your-cloud/cloud-marketplaces#microsoft-azure-marketplace)
+- [Google Cloud Marketplace](/runtime/admin/your-cloud/cloud-marketplaces#google-cloud-marketplace)
+</Accordion>
+<Accordion title="Who do I contact for help?">
+Zeliot supports every BYOC deployment. Raise a ticket from Condense Core, as described in [Get help](/runtime/admin/support/get-help). Support policies and service levels are in the [Condense Support Terms](/legal/support-terms).
+</Accordion>
+</AccordionGroup>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy from a cloud marketplace" icon="cloud" href="/runtime/admin/your-cloud/cloud-marketplaces">
+    Deploy Condense Runtime into your own cloud account, step by step.
+  </Card>
+  <Card title="What runs inside a deployment" icon="server" href="/runtime/reference/what-runs-inside">
+    See the resources Condense provisions in your cloud account.
+  </Card>
+</Columns>

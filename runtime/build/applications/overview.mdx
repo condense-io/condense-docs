@@ -1,0 +1,62 @@
+---
+title: "Applications"
+sidebarTitle: "Overview"
+description: "Applications are your own code in Condense Runtime, published as a transform or a connector. Create one, manage its versions, copy it or delete it."
+---
+
+An application is your own code, running in Condense Runtime. You write it in the browser IDE, keep it in Git, build it into a container image and publish it as one of three things:
+
+- A **transform**, which processes events inside a pipeline.
+- An **input connector**, which brings data in from a system that has no built-in connector.
+- An **output connector**, which sends data to a system that has no built-in connector.
+
+Once published, it is ready to deploy into a pipeline.
+
+## Find your applications
+
+Open **Applications** in Core. **In Drafts** lists applications you are still writing. **Published** lists applications with at least one published version.
+
+## Create an application
+
+1. Select **Create Application**.
+2. Connect your Git provider (GitHub, GitLab or Bitbucket), then choose the repository and branch. See [Connect GitHub or GitLab](/runtime/build/applications/connect-github-or-gitlab).
+3. Name it, choose an icon and the language, and choose what to publish it as (transform, input connector or output connector). Then set a version, an expiry (how long the draft is kept) and a short description.
+4. Select **Develop Application** to open the browser IDE.
+
+Then [write and test the code](/runtime/build/applications/browser-ide), [build and publish it](/runtime/build/applications/build-test-and-publish), and [deploy it to a pipeline](/runtime/build/applications/deploy-an-application).
+
+## Manage a published application
+
+Open the card's menu (**...**):
+
+| Action | What it does |
+| --- | --- |
+| Edit Details | Change the name (up to 32 characters), icon and description. The version cannot change. |
+| View Version History | See every published version. |
+| Copy To | Copy it to a workspace in another environment. |
+| Create Version | Start a new version in the IDE. A published version never changes. |
+| Download ENVs | Download its environment variables. |
+| Delete | Delete one version, or the whole application with every version. |
+
+Deleting cannot be undone. Before you delete, update or remove any transform or connector in a pipeline that uses the application.
+
+A draft's menu has **Edit Application**, **Download ENVs** and **Delete Application**.
+
+## Who can do what
+
+- Environment Admins, Maintainers and Developers can create applications, edit their code and build them.
+- Environment Admins and Maintainers can publish them.
+- Everyone with access to the workspace can see them.
+
+See [Roles and permissions](/runtime/admin/roles-and-permissions).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Write code in the browser IDE" icon="arrow-right" href="/runtime/build/applications/browser-ide">
+    Edit, test and commit your code.
+  </Card>
+  <Card title="Build, test and publish an application" icon="arrow-right" href="/runtime/build/applications/build-test-and-publish">
+    Build an image, publish a version and deploy it.
+  </Card>
+</Columns>

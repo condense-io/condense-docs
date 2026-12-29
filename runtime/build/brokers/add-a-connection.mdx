@@ -1,0 +1,56 @@
+---
+title: "Add a connection"
+description: "Adding a connection takes two steps: describe it, then enter how to reach the broker."
+---
+
+1. In Core, open **Settings**. Under **Manage**, select **Broker Registry**.
+2. Select **Connect** on the broker you want, or **Add Broker Connection** at the top right. The **Add Broker Connection** panel opens.
+3. Step 1, **Broker Details**: enter a **Credential Alias** and an **Environment Tag**, and a description if you want one. Select **Next**.
+4. Step 2, **Broker Configurations**: choose the broker type, enter its address and how to sign in. See [Broker types and authentication](/runtime/build/brokers/broker-types).
+5. Select **Test Connection**. When the test succeeds, select **Save Changes**.
+
+<Steps>
+<Step title="Broker details">
+
+<Frame caption="Step 1. The counters show how many characters you have used.">
+![Step 1. The counters show how many characters you have used.](/images/add-a-connection/step-1-the-counters-show-how-many-characters-you-have-used.png)
+</Frame>
+
+- **Credential Alias (required)**: A name you will recognize, for example `prod-us-east-kafka`. 3 to 64 characters. It must be unique among your connections.
+- **Environment Tag (required)**: Development, Staging or Production. It helps you tell at a glance which connection belongs to which stage.
+- **Description (optional)**: A note about the connection, up to 255 characters.
+
+</Step>
+<Step title="Broker configurations">
+
+Choose the **Broker Type**, enter the **Server URL(s)**, add the **Cluster Name / ID** if you want one, and pick the **Authentication Method**. The fields below change with your choice.
+
+<Frame caption="Step 2 for NATS with User Credentials. Paste the content or upload the file.">
+![Step 2 for NATS with User Credentials. Paste the content or upload the file.](/images/add-a-connection/step-2-for-nats-with-user-credentials-paste-the-content-or-u.png)
+</Frame>
+
+</Step>
+</Steps>
+
+## Save
+
+You can save a connection once it has tested successfully. After you select **Save Changes**, a message confirms that the broker has been configured, and the connection appears on its broker card.
+
+<Frame caption="The confirmation after saving, and the connected broker cards.">
+![The confirmation after saving, and the connected broker cards.](/images/add-a-connection/the-confirmation-after-saving-and-the-connected-broker-cards.png)
+</Frame>
+
+<Tip>
+Use the tag and the alias together. `prod-us-east-kafka` tagged Production tells you everything before you open it.
+</Tip>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Test your connection" icon="arrow-right" href="/runtime/build/brokers/test-a-connection">
+    See what the test checks and how long it takes.
+  </Card>
+  <Card title="Use a connection when you deploy" icon="arrow-right" href="/runtime/connectors/deploy-a-connector">
+    Copy a saved connection into a connector's settings.
+  </Card>
+</Columns>

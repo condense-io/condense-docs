@@ -1,0 +1,50 @@
+---
+title: "Glossary"
+description: "Plain definitions of every Condense Runtime term, from access control lists and applications to topics, transforms, Vapr and workspaces, with links."
+---
+
+Every term used in the Condense Runtime docs, in one sentence each. For the terms that matter most, start with [Key concepts](/runtime/get-started/key-concepts).
+
+| Term | Meaning |
+| --- | --- |
+| Access control list (ACL) | A rule that allows or denies a Kafka user an operation on a topic, consumer group or schema. |
+| Application | Your own code, built in the browser IDE and published as a transform, input connector or output connector. See [Applications](/runtime/build/applications/overview). |
+| Autoscaling Insights | Recommendations on the CPU and memory a service should reserve. Every service has them except prebuilt connectors. See [Autoscaling](/runtime/build/autoscaling/overview). |
+| Bring your own cloud (BYOC) | Running Condense Runtime inside your own cloud account while Condense manages the platform. See [Bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud). |
+| Broker | A server that stores and delivers messages. Kafka, NATS, Solace and RabbitMQ are brokers. Condense Runtime works with the one you choose. See [Broker Registry](/runtime/build/brokers/overview). |
+| Broker Registry | Your saved connections to message brokers. See [Broker Registry](/runtime/build/brokers/overview). |
+| Connector | A component that brings data in (input) or sends it out (output). Ready-made connectors are in the Library, and custom connectors are your own. See [Library](/runtime/connectors/overview). |
+| Console | The web app for your organization: environments, members, billing and support. |
+| Consumer group | A set of consumers that share the work of reading a topic. |
+| Core | The web app for one environment: workspaces, pipelines and applications. |
+| Environment | One running copy of Condense Runtime with its own Core. |
+| Event | A record that something happened, such as a vehicle reporting its position. |
+| Kafka | Apache Kafka, the open-source event streaming platform. Condense Runtime works with it and with other brokers. |
+| Kafka Connect | The Kafka framework for running connectors next to your topics. |
+| Lakehouse | A data platform that keeps large amounts of history and runs analytics on it. Databricks is one. See [Condense Runtime compared with Databricks](/runtime/why-condense/compare/databricks). |
+| Load test | A test that sends a high volume of messages through a deployed pipeline to see how it holds up. See [Test your application](/runtime/ai/vapr/test). |
+| MCP | Model Context Protocol, the standard that lets AI tools such as Claude or Cursor use Condense Runtime. See [Condense MCP](/runtime/ai/mcp/overview). |
+| Organization | Your company's account, managed in the Console. |
+| Partition | A slice of a topic. More partitions let more consumers read in parallel. |
+| Pipeline | The live picture of how data moves through what you deployed in a workspace. See [Pipelines](/runtime/build/pipelines). |
+| Producer | Anything that writes events to a topic. |
+| Product tour | A ready-made environment you can explore without an account. See [Explore the product tour](/runtime/get-started/product-tour). |
+| Retention | How long Kafka keeps events, so a consumer can catch up or replay. |
+| Sandbox | The first environment Condense sets up when you sign up, for building, publishing and testing applications. See [Sign up and sign in](/runtime/get-started/sign-up-and-sign-in). |
+| Schema Registry | The store of the schemas your topics use. |
+| Service | One deployed connector, transform or application. Each has its own status, logs and alerts. See [How Condense Runtime works](/runtime/get-started/how-it-works). |
+| Topic | A named stream of events on a broker, such as a Kafka topic. |
+| Transform | A component that changes data on the way through. |
+| Vapr | The AI agent in Core that coordinates specialist agents. See [What is Vapr](/runtime/ai/vapr/what-is-vapr). |
+| Workspace | A space inside an environment for one project or team. See [Create a workspace](/runtime/build/create-a-workspace). |
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    From a new account to a running pipeline, in six steps.
+  </Card>
+  <Card title="Changelog" icon="sparkles" href="/changelog">
+    Sign-up, plans, Broker Registry, Vapr, Condense MCP and Autoscaling Insights.
+  </Card>
+</Columns>

@@ -1,0 +1,52 @@
+---
+title: "Condense Runtime compared with HiveMQ"
+sidebarTitle: "HiveMQ"
+description: "How Condense Runtime and HiveMQ fit together: HiveMQ runs the MQTT brokers, Condense Runtime processes and delivers their data."
+---
+
+HiveMQ runs MQTT brokers, from HiveMQ Edge at the edge to HiveMQ Cloud and enterprise brokers, and its platform turns raw MQTT topics into a governed namespace. Condense Runtime processes and delivers that data as real-time pipelines on Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue.
+
+## The short answer
+
+| Use Condense Runtime for | Use HiveMQ for |
+| --- | --- |
+| Processing, enriching and delivering device data on any message broker. | Running MQTT brokers for very large device fleets, from edge to cloud. |
+| Vehicle and telematics devices through ready connectors. | Organizing MQTT topics into a governed namespace. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="A full pipeline after the broker" icon="server">
+    Transforms, your own code and output connectors to warehouses, databases and storage.
+  </Card>
+  <Card title="Open-source connectors you can change" icon="plug">
+    Ready-made connectors in the [Library](/runtime/connectors/overview), with their code on GitHub. Deploy one as it is, or open its code and change it.
+  </Card>
+  <Card title="Kafka managed for you" icon="server">
+    Kafka comes with retention and replay.
+  </Card>
+</Columns>
+
+## Where HiveMQ fits better
+
+- MQTT broker operation at large scale, including at the edge.
+- MQTT-specific governance and data contextualization.
+
+## How they work together
+
+Read from HiveMQ with a connector you build in the [browser IDE](/runtime/build/applications/browser-ide). HiveMQ also documents a Kafka extension for sending MQTT data to Kafka.
+
+## Sources
+
+- HiveMQ Platform documentation, docs.hivemq.com, read 8 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Library" icon="plug-connected" href="/runtime/connectors/overview">
+    Ready-made connectors you deploy or change.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

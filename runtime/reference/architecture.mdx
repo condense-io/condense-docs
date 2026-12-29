@@ -1,0 +1,54 @@
+---
+title: "Architecture"
+description: "The three tiers of the Condense architecture, and how Condense runs on Microsoft Azure, Amazon Web Services and Google Cloud Platform."
+sidebarTitle: "Architecture"
+---
+
+Condense Runtime is built in three tiers: the cloud you deploy it in, Zeliot Central Tower and the Condense application. Zeliot Central Tower manages deployments, user sign-in and releases. The Condense application runs in your cloud account and processes your data. This page shows each tier, then the architecture on each cloud.
+
+## Architecture components
+
+Each tier has its own job:
+
+<Columns cols={3}>
+  <Card title="Cloud provider" img="/images/architecture/architecture.png">
+    You deploy Condense from your provider's cloud marketplace (for example Azure, AWS or GCP) and access it through the provider's interface.
+  </Card>
+  <Card title="Zeliot Central Tower" img="/images/architecture/architecture.avif">
+    This central service manages deployments, user authentication and release updates, and monitors the health of Condense instances.
+  </Card>
+  <Card title="Condense application" img="/images/architecture/architecture-2.avif">
+    This application runs in your cloud environment. It processes data from mobility devices, transforms it and sends it to the outputs you choose.
+  </Card>
+</Columns>
+
+## Condense architecture on each cloud
+
+<Tabs>
+  <Tab title="Microsoft Azure">
+    <Frame caption="Condense architecture on Microsoft Azure.">
+      ![Condense architecture on Microsoft Azure](/images/architecture/condense-architecture-on-microsoft-azure.png)
+    </Frame>
+  </Tab>
+  <Tab title="Amazon Web Services (AWS)">
+    <Frame caption="Condense architecture on Amazon Web Services (AWS).">
+      ![Condense architecture on Amazon Web Services](/images/architecture/condense-architecture-on-amazon-web-services.png)
+    </Frame>
+  </Tab>
+  <Tab title="Google Cloud Platform (GCP)">
+    <Frame caption="Condense architecture on Google Cloud Platform (GCP).">
+      ![Condense architecture on Google Cloud Platform: the customer's GCP project with a private GKE cluster](/images/architecture/condense-architecture-on-google-cloud-platform-the-customer.png)
+    </Frame>
+  </Tab>
+</Tabs>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="What runs inside a deployment" icon="server" href="/runtime/reference/what-runs-inside">
+    See the resources Condense provisions in your cloud account.
+  </Card>
+  <Card title="Bring your own cloud" icon="cloud" href="/runtime/admin/your-cloud/bring-your-own-cloud">
+    See how running Condense in your own cloud account works.
+  </Card>
+</Columns>

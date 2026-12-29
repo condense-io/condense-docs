@@ -1,0 +1,46 @@
+---
+title: "Troubleshoot Broker Registry"
+description: "What the messages mean, and how Condense protects what you store."
+---
+
+## Messages and what to do
+
+<AccordionGroup>
+<Accordion title="The alias is already used">
+Condense tells you that a connection with this alias already exists. Choose a different alias, or re-configure the existing connection instead.
+</Accordion>
+
+<Accordion title="The certificate or key cannot be read">
+Condense tells you it cannot read the certificate or private key. Check that the content starts and ends with the usual `BEGIN` and `END` lines and that nothing was cut off when you pasted it.
+</Accordion>
+
+<Accordion title="The broker rejects the credentials">
+The test reports that authentication failed and shows the response from the broker. Check the username, password, token or keys, and the authentication method you chose.
+</Accordion>
+
+<Accordion title="The broker cannot be reached">
+The test reports that the broker cannot be reached. Check the address and port, and make sure your firewall or VPC allows Condense to reach the broker.
+</Accordion>
+
+<Accordion title="A file is too large">
+Condense refuses a file over 12 MB and says so under the field. Use a smaller file, or paste the content with the Paste Content switch.
+</Accordion>
+</AccordionGroup>
+
+## How your credentials are protected
+
+- Secret fields are masked as you type.
+- Secrets are encrypted before they are stored.
+- Secrets are never written to logs.
+- Only you can see your connections.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Add a connection" icon="arrow-right" href="/runtime/build/brokers/add-a-connection">
+    Name, tag and configure a broker connection.
+  </Card>
+  <Card title="Raise a support ticket" icon="arrow-right" href="/runtime/admin/support/raise-a-ticket">
+    Ask for help when a message is not listed here.
+  </Card>
+</Columns>

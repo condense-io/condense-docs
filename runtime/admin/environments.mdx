@@ -1,0 +1,42 @@
+---
+title: "Open and manage environments"
+description: "Open an environment from the Condense Console, see its cloud, region and endpoint, and manage who can use it. Each environment runs its own Core and broker."
+---
+
+An environment is one running deployment of Condense Runtime: its own Core web app, its own managed broker (Kafka or NATS) and pipelines, in one cloud and region. Teams often keep separate environments for development, testing and production.
+
+## See your environments
+
+In the Console, open **Environments**. Each card shows the cloud provider, the environment type, the name, the region and the endpoint, with a button to copy the endpoint.
+
+## Open one
+
+Select **Access Environment** on its card. Core opens for that environment.
+
+## See its details
+
+Select **Edit** on the card. The page shows the environment ID, endpoint, cloud provider, location, environment type and the vCPU hours used, and lists the people who can use it.
+
+## Manage who can use it
+
+The environment's page has three tabs: **Active Members**, **Pending Invites** and **Revoked Access**. Account Admins and Organization Admins can change a person's roles in this environment, or remove them from it. See [Understand and assign roles](/runtime/admin/assign-roles).
+
+## Get another environment
+
+Your organization gets one environment automatically when you sign up: the Sandbox, in the region you chose. To add another, upgrade your plan or ask our team:
+
+- **Upgrade your plan** from the Console. See [Talk to Sales](/runtime/admin/plans/talk-to-sales).
+- **Ask our team** for another environment. See [Contact Sales](/runtime/admin/support/contact-sales).
+
+To run Condense Runtime in your own cloud, see [Deploy from a cloud marketplace](/runtime/admin/your-cloud/cloud-marketplaces).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Understand and assign roles" icon="arrow-right" href="/runtime/admin/assign-roles">
+    Give people access to an environment and its workspaces.
+  </Card>
+  <Card title="Plan limits" icon="arrow-right" href="/runtime/get-started/plan-limits">
+    What each plan includes, such as the number of environments.
+  </Card>
+</Columns>

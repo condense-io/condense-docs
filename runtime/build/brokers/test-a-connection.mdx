@@ -1,0 +1,27 @@
+---
+title: "Test your connection"
+description: "A short check tells you, before you save, that Condense can reach your broker and sign in to it."
+---
+
+Select **Test Connection** in step 2. Condense tries to reach the broker with the details you entered. You can save a connection only after it passes the test.
+
+## What the test checks
+
+- **NATS (embedded and self managed)**: Connects to the server, signs in, and reads basic information from your JetStream account. It gives up after about 5 seconds.
+- **Confluent Cloud**: Signs in and reads the list of topics. If you switched on Schema Registry it checks that too. About 8 seconds.
+- **Apache Kafka (self managed)**: Opens a connection to the bootstrap servers, completes the TLS or SASL handshake and reads the cluster information. About 8 seconds.
+
+## If the test fails
+
+The message tells you why. The two most common causes are the broker rejecting the credentials, and the broker not being reachable from Condense. See [Troubleshoot Broker Registry](/runtime/build/brokers/troubleshooting) for the messages and what to do.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Manage your connections" icon="arrow-right" href="/runtime/build/brokers/manage-connections">
+    Re-configure or disconnect a saved connection.
+  </Card>
+  <Card title="Use a connection when you deploy" icon="arrow-right" href="/runtime/connectors/deploy-a-connector">
+    Copy a saved connection into a connector's settings.
+  </Card>
+</Columns>

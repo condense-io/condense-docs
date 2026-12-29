@@ -1,0 +1,91 @@
+---
+title: "Verify and reconnect"
+description: "Check that your AI tool can reach Condense, and sign in again if the connection expires or is disconnected."
+---
+
+## Verify the connection
+
+After you accept on the approval page, check that your AI tool can talk to Condense.
+
+<Steps>
+  <Step title="Open your AI tool's chat">
+    Use the chat or prompt window of the AI tool you connected.
+  </Step>
+  <Step title="Ask for your workspaces">
+    ```text wrap
+    List all Condense workspaces I can access.
+    ```
+  </Step>
+  <Step title="Check the result">
+    Your AI tool calls the `Get-all-workspaces` tool and shows the workspaces you can access.
+  </Step>
+</Steps>
+
+A working connection looks like this:
+
+- Your AI tool calls the Condense tool successfully.
+- The workspaces you can access are listed.
+- Workspaces outside your authorized access are not shown.
+
+<Frame caption="Copilot CLI listing the workspaces it can reach through Condense MCP.">
+  ![Copilot CLI calling the workspaces tool and showing a table of workspace IDs and names](/images/verify-and-reconnect/copilot-cli-calling-the-workspaces-tool-and-showing-a-table.png)
+</Frame>
+
+<Note>
+  Some AI tools load a server's tools only when they need them. You may see your tool search for `Get-all-workspaces` before it calls it. This is normal.
+</Note>
+
+### If no tools appear
+
+- **The sign-in did not finish.** Run your AI tool's sign-in step again. In Claude Code, type `/mcp`, select `condense` and choose **Authenticate**. In Gemini CLI, run `/mcp auth condense`. In OpenAI Codex CLI, run `codex mcp login condense`.
+- **The URL or the field name is wrong for your AI tool.** Check the URL and the setting for your tool in [Connect your AI tool](/runtime/ai/mcp/connect-your-ai-tool#which-field-holds-the-url).
+- **No environment is assigned to your account.** The approval page showed **No Environments Assigned**. Ask your administrator for access.
+- **The tool is switched off for you.** You see **Access denied**. Ask your Condense administrator to enable it.
+
+## Reconnect or sign in again
+
+During the beta, a sign-in lasts 30 minutes. After that your AI tool asks you to sign in again. In the next release the sign-in will refresh silently, and you will sign in again only if something goes wrong.
+
+If the connection expires, is disconnected, or needs authorizing again:
+
+<Steps>
+  <Step title="Open your AI tool's MCP settings">
+    Go to the MCP server or integration settings of your AI tool.
+  </Step>
+  <Step title="Find the Condense server">
+    Locate the Condense MCP server you configured.
+  </Step>
+  <Step title="Reconnect">
+    Select the reconnect or authenticate option.
+  </Step>
+  <Step title="Sign in again">
+    Complete the Condense sign-in. You see the approval page again.
+  </Step>
+  <Step title="Verify">
+    Check that the server shows as connected, then ask for your workspaces as above.
+  </Step>
+</Steps>
+
+How you start the sign-in depends on your AI tool.
+
+- **Claude Code:** run `/mcp`, select `condense` and choose **Authenticate**.
+- **Claude Desktop and claude.ai:** open **Settings**, then **Connectors**, and select **Connect** on the Condense connector.
+- **Cursor:** open **Customize**, select the `condense` server and sign in.
+- **GitHub Copilot (VS Code):** select **Start** above the `condense` entry in `.vscode/mcp.json` and sign in.
+- **Gemini CLI:** run `/mcp auth condense`.
+- **OpenAI Codex CLI:** run `codex mcp login condense`.
+
+<Warning>
+  If an administrator revoked your access or paused the connection, signing in again does not help until your access is restored. See [Errors and troubleshooting](/runtime/ai/mcp/errors-and-troubleshooting).
+</Warning>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Ask Condense MCP" icon="arrow-right" href="/runtime/ai/mcp/ask-condense-mcp">
+    How to phrase requests, with example prompts.
+  </Card>
+  <Card title="Tool reference" icon="list-details" href="/runtime/ai/mcp/tool-reference">
+    The 17 tools and which one changes your environment.
+  </Card>
+</Columns>

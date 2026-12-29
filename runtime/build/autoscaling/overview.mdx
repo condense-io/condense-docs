@@ -1,0 +1,82 @@
+---
+title: "Autoscaling"
+description: "Condense adds and removes copies of your custom connector for you. Insights tells you when the CPU and memory a service reserves no longer fit what it uses."
+sidebarTitle: "Overview"
+---
+
+<p className="cds-added">Added 29 October 2026. See the [changelog](/changelog).</p>
+
+Every custom connector you deploy on Condense reserves some CPU and memory. Get that wrong in either direction and it shows up in two places: your invoice and the stability of your pipeline.
+
+- **Reserve too much** and you pay every month for capacity nothing uses. Nodes that could have been switched off stay on.
+- **Reserve too little** and your connector slows down under load, or is stopped when it runs out of memory.
+
+Autoscaling in Condense looks after both, in two different ways.
+
+```mermaid
+flowchart LR
+    SVC["Your connector"] --> COPIES["How many copies run<br/>Condense adjusts it"]
+    SVC --> SIZE["How big each copy is<br/>You decide, Insights advises"]
+```
+
+**How many copies run is handled for you.** Condense adds copies of your connector, called replicas, when it needs them and removes them when it does not, inside the range you set.
+
+**How big each copy is stays your decision.** The CPU and memory each copy reserves are figures you choose, and Condense never changes them behind your back. Insights watches what your connector really uses. When your figures stop fitting, it shows you a better one, and you can apply it in one click.
+
+The rest of this section is about the second part, because that is where you have decisions to make.
+
+<Note>
+  Insights is available for every service except prebuilt connectors, which have no Insights tab. The pages in this section say "connector" for short, where the screens say "service".
+</Note>
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Pay for what you use">
+    When a connector reserves far more than it uses, Insights shows the smaller figure and tells you that the change lowers your invoice.
+  </Card>
+  <Card title="Fewer surprise restarts">
+    When a connector needs more memory than it reserved, or was stopped for running out of it, Insights shows you the figure that fits.
+  </Card>
+  <Card title="One click, not a spreadsheet">
+    Each recommendation puts the figure you have now beside the one it suggests. Accept it and the connector restarts once.
+  </Card>
+  <Card title="You stay in control">
+    Nothing changes until you accept. Dismiss a recommendation and it stays dismissed until the recommended figure changes.
+  </Card>
+</CardGroup>
+
+## Where to find it
+
+Open your workspace, open the pipeline, and select any service other than a prebuilt connector. Its **Insights** tab sits beside Observability, Alerts, Logs and Environment Variables.
+
+<Frame caption="The Insights tab of a connector with nothing to change.">
+  ![The Insights tab of a connector, showing the message Nothing to Change on this Service](/images/overview/the-insights-tab-of-a-connector-showing-the-message-nothing.png)
+</Frame>
+
+That tab is where recommendations appear. It is also where you can see that a connector is being watched, or why nothing is being recommended.
+
+You do not have to open every connector to find out. When a connector has recommendations waiting, its card on the pipeline shows a lightbulb, and its Insights tab shows an Insight Available marker with a count.
+
+The four figures, Requests and Limits for CPU and for RAM, are in the **Resource Configurations** section, both when you deploy a connector and afterwards. You can change them there yourself at any time. See [Choose what your connector reserves](/runtime/build/autoscaling/choose-what-it-reserves).
+
+## What Insights will never do
+
+- Change how much your connector reserves by itself. Every change is one you accepted.
+- Restart your connector by itself. A restart only follows something you accepted, and you are warned before you commit.
+- Add or remove nodes. How much capacity your environment has is not part of this feature.
+- Make up a figure. Where it cannot tell, it says so.
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="How Insights follows your connector" href="/runtime/build/autoscaling/how-insights-works">
+    From deployment to a change you have accepted.
+  </Card>
+  <Card title="Choose what your connector reserves" href="/runtime/build/autoscaling/choose-what-it-reserves">
+    The four figures, and what goes wrong at each end.
+  </Card>
+  <Card title="What Insights can tell you" href="/runtime/build/autoscaling/what-insights-can-tell-you">
+    The five situations it speaks up about.
+  </Card>
+</CardGroup>

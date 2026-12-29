@@ -1,0 +1,178 @@
+---
+title: "Build your first pipeline"
+description: "Deploy an input connector, add a transform and deploy an output connector, then watch your first live pipeline appear on the canvas, monitor it and edit it."
+---
+
+A **Pipeline** in Condense Runtime is the live map of how data flows between the connectors and transforms deployed in a workspace. This guide builds one.
+
+<Info>
+  **Before you begin**, make sure you have:
+
+  - A workspace created and configured
+  - At least one environment linked to the workspace
+  - The Environment Admin or Maintainer role
+
+  If you have just signed up, your Sandbox environment and default workspace are already set up, and you are Environment Admin of the Sandbox.
+
+  On the Free plan, an environment runs 1 service, and this guide deploys 3: an input connector, a transform and an output connector. To follow it to the end, use a paid plan. See [Plan limits](/runtime/get-started/plan-limits).
+</Info>
+
+## What you'll build
+
+```mermaid
+flowchart LR
+  a["Input Connector<br/>(Data Source)"] --> b["Kafka Topic<br/>(Stream)"] --> c["Transform<br/>(Process)"] --> d["Output Connector<br/>(Destination)"]
+```
+
+By the end of this guide, you will have a live pipeline ingesting data from a source, processing it through a transform and delivering it to a destination, all inside your Condense workspace.
+
+<Steps>
+<Step title="Deploy an input connector">
+
+An **Input Connector** receives data from an external system and injects it into your pipeline.
+
+1. Open your **Workspace**. It opens on its **Pipelines** canvas.
+2. Open **Library** from the menu next to your workspace name.
+3. Under **Types**, select **Input**, then select a connector's card, for example **Apache Kafka to NATS**.
+4. On the **Environment Variables** tab, fill in the required fields (marked *): a **Title** for this connector, and the connection details of the system it reads from. If you saved the broker in Broker Registry, copy the connection details from there.
+5. Select **Deploy Connector**.
+
+See [Deploy a connector](/runtime/connectors/deploy-a-connector) and the settings of each connector in [Connectors in the Library](/runtime/connectors/catalog).
+
+<Check>
+  Once deployed, your Input Connector will appear as a block on the Pipeline canvas and begin publishing data to the configured output topic.
+</Check>
+
+</Step>
+<Step title="Add a transform">
+
+A **Transform** processes messages as they flow between your Input and Output connectors. You build it yourself as an application, then deploy it.
+
+1. Go to **Applications** and create or select an existing application.
+2. Build, test and publish the application.
+3. Back on the Pipelines canvas, click **+ Add**, then **Transform**, then **Custom**.
+4. Select your published application and version.
+5. Configure input and output topics and environment variables.
+6. Click **Deploy**.
+
+</Step>
+<Step title="Deploy an output connector">
+
+An **Output Connector** takes the processed data and delivers it to an external destination.
+
+1. Open **Library** from the menu next to your workspace name.
+2. Under **Types**, select **Output**, then select a connector's card, for example **NATS to MongoDB**.
+3. On the **Environment Variables** tab, fill in the required fields (marked *): a **Title** for this connector, where it reads from, and the connection details of the destination.
+4. Select **Deploy Connector**.
+
+<Check>
+  Condense automatically draws a connecting line between blocks that share matching topics. Your pipeline is now live.
+</Check>
+
+</Step>
+<Step title="View your pipeline">
+
+Open **Pipelines** in the workspace header, which is also where a workspace opens. All deployed blocks appear connected by lines.
+
+<Frame caption="Pipeline canvas showing connected blocks">
+  <img src="/images/build-your-first-pipeline/build-your-first-pipeline.png" alt="Pipeline canvas showing connected blocks" />
+</Frame>
+
+Clicking any block opens its **Connector Details** drawer, showing the connector name, category, type, status and topic information.
+
+<Frame caption="Node details panel">
+  ![Node details panel](/images/build-your-first-pipeline/node-details-panel.png)
+</Frame>
+
+<Info>
+  A pipeline appears as soon as you deploy connectors and transforms, so there is nothing to create by hand.
+</Info>
+
+</Step>
+<Step title="Monitor your pipeline">
+
+### Real-time metrics
+
+Each block shows its live CPU and memory use.
+
+<Frame caption="Real-time resource utilization metrics">
+  ![Real-time resource utilization metrics](/images/build-your-first-pipeline/real-time-resource-utilization-metrics.png)
+</Frame>
+
+Color-coded status indicators show whether each block is Running, Stopped or in an Error state.
+
+<Frame caption="Color-coded pipeline status indicators">
+  ![Color-coded pipeline status indicators](/images/build-your-first-pipeline/color-coded-pipeline-status-indicators.png)
+</Frame>
+
+### Logs and debugging
+
+Read real-time logs for each block. You can change the streaming interval, which is 5 seconds by default.
+
+<Frame caption="Logs and debugging panel">
+  ![Logs and debugging panel](/images/build-your-first-pipeline/logs-and-debugging-panel.png)
+</Frame>
+
+</Step>
+</Steps>
+
+## Editing your pipeline
+
+If you need to fix a misconfiguration after deployment, use **Edit** in the **Connector Details** drawer.
+
+1. Click the block you want to edit on the Pipeline canvas.
+2. Click **Edit**.
+3. Update the required fields.
+4. Click **Save**.
+
+<Frame caption="Edit configurations panel">
+  ![Edit configurations panel](/images/build-your-first-pipeline/edit-configurations-panel.png)
+</Frame>
+
+<Warning>
+  Fields with a **lock icon** cannot be edited after deployment. To change locked fields, delete and redeploy the component.
+</Warning>
+
+## Roles and permissions
+
+| Operation | Who can do it |
+| --- | --- |
+| Deploy prebuilt connectors | Environment Admin, Maintainer |
+| Deploy custom connectors/transforms | Environment Admin, Maintainer |
+| Configure deployed components | Environment Admin, Maintainer |
+| Delete deployed components | Environment Admin, Maintainer |
+| View pipelines and connections | Environment Admin, Maintainer, Developer, Viewer |
+| View component logs/configuration | Environment Admin, Maintainer, Developer, Viewer |
+
+## Best practices
+
+- **Use clear topic naming** to make the pipeline canvas self-explanatory.
+- **Group related connectors and transforms** logically to simplify understanding.
+- **Avoid unused topic links** to reduce visual clutter.
+- **Regularly check component logs** to catch issues early.
+- **Document the pipeline purpose** in the workspace description.
+
+## Common pitfalls
+
+<Columns cols={3}>
+  <Card title="Misaligned topic names" icon="alert-triangle">
+    Double-check that the Output Topic of one block exactly matches the Input Topic of the next block.
+  </Card>
+  <Card title="Unused components left running" icon="alert-triangle">
+    Remove or disable unused connectors to prevent unnecessary resource usage.
+  </Card>
+  <Card title="Overcrowded canvas" icon="alert-triangle">
+    Use multiple workspaces when a single pipeline becomes too dense.
+  </Card>
+</Columns>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Monitor a running pipeline" icon="activity" href="/runtime/build/monitor/monitor-a-pipeline">
+    Status, logs and resource use for each connector and transform, and where to start, stop or edit them.
+  </Card>
+  <Card title="Runtime alerts" icon="bell" href="/runtime/build/monitor/runtime-alerts">
+    Set alerts on CPU, memory and consumer lag.
+  </Card>
+</Columns>

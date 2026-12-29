@@ -1,0 +1,510 @@
+---
+title: "Invite members"
+description: "Invite members to a Condense organization and set their roles and environments before they sign up, so they have access the first time they sign in."
+sidebarTitle: "Invite members"
+---
+
+Use the **Members** page in Condense Console to invite people and give them the roles and environments they need. A new organization starts when someone signs up.
+
+## Creating an organization and becoming Organization Admin
+
+Signing up creates your organization and makes you its administrator. For every sign-up and sign-in step, see [Sign up and sign in](/runtime/get-started/sign-up-and-sign-in).
+
+1. Sign up in Condense Console [console.condense.zeliot.in/signUp](https://console.condense.zeliot.in/signUp) with your email and a password, or with Google or Microsoft.
+
+<Frame>
+  ![Condense Console sign-up page](/images/sign-up-and-sign-in/the-sign-up-page.png)
+</Frame>
+
+2. If you signed up with email, enter the 6-digit code that Condense emails to you. The code expires after 30 minutes.
+
+3. Enter your **Organization Name**, your **Role** and the **Environment Region**. Your first environment is deployed in the region you choose.
+
+<Frame>
+  ![Organization details](/images/sign-up-and-sign-in/organization-details.png)
+</Frame>
+
+4. The creator automatically becomes the **Organization Admin**, **Billing Admin** and **Account Admin** of the organization, and the **Environment Admin** of the Sandbox.
+
+5. Condense sets up a **Sandbox** environment for you and opens your default workspace on the **Applications** page, with Vapr open. You do not need to link an environment yourself.
+
+<Frame>
+  ![The Applications page after sign-up](/images/sign-up-and-sign-in/the-applications-page-after-sign-up-with-vapr-open.png)
+</Frame>
+
+<Info>
+  A new organization starts on a free trial. The indicator in the top bar shows how much of it is left.
+</Info>
+
+## Inviting members
+
+As Organization Admin or Account Admin:
+
+1. Go to **Members**
+2. Select **Invite Member**
+3. Enter the email addresses, then choose the roles and environments
+
+<Frame>
+  ![Invite Member form](/images/invite-members/invite-member-form.png)
+</Frame>
+
+4. Send invite
+
+Once accepted, the member appears under the organization.
+
+<Frame>
+  ![Members list showing the invited member](/images/invite-members/members-list-showing-the-invited-member.png)
+</Frame>
+
+5. Select the member and assign one of these roles:
+
+<div className="cds-chips">
+
+- Organization Admin
+- Account Admin
+- Billing Admin
+- Environment Admin (for selected environments)
+- Environment User (for selected environments)
+
+</div>
+
+<Frame>
+  ![Role assignment for a member](/images/invite-members/role-assignment-for-a-member.png)
+</Frame>
+
+<Danger>
+  You cannot assign a role to a member if no environment is associated with the organization.
+</Danger>
+
+## Inviting existing Condense users
+
+Users who already have a Condense account can be invited to additional organizations using the same email address.
+
+When the invitation is accepted:
+
+- No new Condense account is created.
+- The new organization is added to the user's existing account.
+- Existing organizations remain unchanged.
+- Roles and permissions are managed independently within each organization.
+
+<Info>
+  A single Condense account can belong to multiple organizations while maintaining separate members, environments, workspaces, and permissions for each organization.
+</Info>
+
+## Set up access before the person signs up
+You choose roles and environments in the same step as the invitation, and you can adjust them while the invitation is still waiting to be accepted:
+
+**Invite → Assign roles and environments → Person signs up → Immediate access**
+
+### What you set up before signup
+
+What you can choose depends on your own role.
+
+| Your role | What you can choose for the invited person |
+| :-- | :-- |
+| **Organization Admin** | Organization roles: Organization Admin, Billing Admin, Account Admin. |
+| **Account Admin** | Environment roles: Environment Admin or Environment User, for the environments you have access to. |
+| **Environment Admin** (in Condense Core) | Workspace role (Maintainer, Developer or Viewer) and the workspaces the person can work in. |
+
+The invited person shows as **Pending** until they accept the invitation and complete signup.
+
+### Invitation rules
+
+- You can invite **up to 20 email addresses** in one invitation.
+- Gmail addresses and work email addresses are accepted. **Temporary email addresses are not.**
+- If the same combination of email address, role and environment is added more than once, Condense highlights **Already added** in red and does not add it again.
+
+### Where you see a pending invitation
+
+| Where | What you see |
+| :-- | :-- |
+| **Condense Console**, Members page | The invitation under **Pending Invites**, with the email, the roles and the assigned environments. |
+| **Condense Console**, an environment's page | The invitation under **Pending Invites** for that environment. |
+| **Condense Core**, Members page | The person under **Pending Invites**, showing **No roles assigned** and **No workspaces assigned** until an Environment Admin sets them. |
+| **Condense Core**, a workspace's page | The person under **Pending Invites** for that workspace. |
+
+An Environment Admin sees pending invitations only for the environments they manage.
+
+### What you can change while the invitation is pending
+
+| Action | Who can do it | Where |
+| :-- | :-- | :-- |
+| Change roles and environments, then **Save Changes** | Account Admin, Organization Admin | Console |
+| **Resend** the invitation | Account Admin, Organization Admin | Console |
+| **Cancel** the invitation | Account Admin, Organization Admin | Console |
+| Set the workspace role and workspaces | Environment Admin | Core |
+
+Changes to a pending person's roles are recorded in the Activity Auditor.
+
+### What happens when the person signs up
+
+When the person accepts the invitation, Condense applies the access you prepared: their Console role, their Core environments, and their workspace role. How they get in depends on whether they already have a Condense account:
+
+- **New to Condense:** they sign up, enter the 6-digit code that Condense emails them if they sign up with email, and arrive on **Your Organizations**.
+- **Already have a Condense account:** they are taken to sign in, and arrive on **Your Organizations**.
+
+They select the organization they were invited to. They land on a working environment instead of an empty dashboard, and no one has to be told that they signed up.
+
+<Info>
+  Pre-configured access works the same way as access assigned after signup. The same roles and the same limits apply.
+</Info>
+
+## Assigning organizational roles
+
+Organization Admins can assign:
+
+- Organization Admin
+- Account Admin
+- Billing Admin
+
+These roles control access in Condense Console.
+
+## Assigning environment roles
+
+Account Admin can:
+
+1. Select a member
+2. Choose **Add to Environment**
+3. Select an environment
+4. Assign either:
+   - Environment Admin
+   - Environment User
+
+This determines the member’s access level inside Condense Core.
+
+## Manage people from an environment's page
+An environment's page in Condense Console lists its people the same way the Members page does, in three tabs:
+
+- **Active Members**: people who have signed up and have access to this environment.
+- **Pending Invites**: people who were invited to this environment and have not signed up yet.
+- **Revoked Access**: people whose access was revoked.
+
+Only Account Admins and Organization Admins can use the actions below.
+
+| Tab | Actions |
+| :-- | :-- |
+| **Active Members** | **Edit** (change the person's roles in this environment, at least one role must stay assigned), **Remove Member** |
+| **Pending Invites** | **Edit**, **Resend Invite**, **Cancel Invite** |
+| **Revoked Access** | **Restore Member** |
+
+### Remove a member from an environment
+
+**Remove Member** takes the person out of **this environment only**. Their roles in other environments and their other mappings stay as they are. To remove someone from the whole organization, use the Members page.
+
+### Restore a member
+
+**Restore Member** brings the person back into the organization with **no roles and no environments**. Because they have no environment yet, they do not appear under **Active Members** on an environment's page. They appear under **Active Members** on the Members page, where you can assign their roles and environments again.
+
+## Assigning workspace roles (inside Condense Core)
+
+Only **Environment Admins** do this. It works the same for people who have signed up and for people whose invitation is still pending.
+
+For an Environment User:
+
+1. Navigate to **Members** in Condense Core
+2. Find the person under **Active Members** or **Pending Invites**
+3. Select the pencil icon
+4. Select a role:
+   - Maintainer
+   - Developer
+   - Viewer
+5. Select one or more workspaces
+6. Choose **Save Changes**
+
+Both the role and the workspaces are optional. Until you set them, the person shows **No roles assigned** and **No workspaces assigned**.
+
+> **Note** The role selected applies to all selected workspaces. Later additions must use the same role.
+
+## Example scenario
+
+#### Setup
+
+- **Environments**: Production and Testing
+- **Workspaces**: FleetTracking, ColdChain and Sandbox
+
+#### Team
+
+| Name | Organization and environment roles | Workspace role |
+| --- | --- | --- |
+| Anita | Organization Admin. Environment Admin in Production and Testing. | None needed |
+| Bharat | Account Admin. Environment User in Production. | None yet |
+| Divya | Environment Admin in Testing. | None needed |
+| Eshan | Environment User in Production. | Developer in FleetTracking and ColdChain |
+| Farah | Environment User in Testing. | Viewer in Sandbox |
+
+#### User experience
+
+- **Anita**: Has full authority across both environments and all workspaces.
+- **Bharat**: Sees Production only, and no workspace until an Environment Admin gives him a workspace role.
+- **Divya**: Sees and manages every workspace in Testing, including Sandbox.
+- **Eshan**: Sees Production, and sees FleetTracking and ColdChain as a Developer.
+- **Farah**: Sees Sandbox with read-only access.
+
+#### Behavior
+
+- Environment Admins see and operate across **all workspaces** of their environments
+- Environment Users only see the workspaces they have a role for
+- Workspace roles for an Environment User always remain uniform across all selected workspaces
+
+## Capability overview
+
+| Capability | Environment Admin | Environment User (by workspace role) |
+| --- | :-: | :-: |
+| Access all Workspaces | ✅ | ❌ |
+| Access only assigned Workspaces | Not applicable | ✅ |
+| Create / delete Workspaces | ✅ | ❌ |
+| Manage Workspace members | ✅ | ❌ |
+| Deploy connectors | ✅ | Maintainer only |
+| Develop applications | ✅ | Developer and Maintainer |
+| View everything | ✅ | Viewer only |
+
+Access in Condense Runtime is role-based (RBAC) and works in three layers:
+
+- **Organization layer**: who administers the organization and who can assign access
+- **Environment layer**: whether a person sees every workspace in an environment or only the ones they are assigned
+- **Workspace layer**: what a person can do in a workspace
+
+Environment Admins manage the entire environment and all of its workspaces. Environment Users get workspace access only through a workspace role, and the same role applies to every workspace you select for them.
+
+## Lifecycle guide
+
+These steps show how a person joins an organization and gets access to Condense resources.
+
+<Steps>
+<Step title="Create an organization">
+
+A new user signs up for Condense and creates an organization. The creator is automatically assigned the **Organization Admin** role.
+
+**Outcome:**
+
+- Organization created
+- Organization Admin assigned
+- Ready to link environments
+
+</Step>
+<Step title="Link an environment">
+
+The Organization Admin links one or more Condense environments to the organization. A new organization already has a Sandbox environment, and you do not need to link it yourself.
+
+**Outcome:**
+
+- Environment becomes available for member assignment
+- Environment roles can now be configured
+
+</Step>
+<Step title="Invite members">
+
+The Organization Admin or Account Admin invites users by entering their email address, choosing roles and environments, and sending an invitation. The user receives an invitation email and joins the organization after accepting it.
+
+You do not have to wait for them to accept. Steps 4, 5 and 6 can be completed, and changed, while the invitation is **Pending**.
+
+**Outcome:**
+
+- Invitation sent
+- Roles and environments assigned, before or after the person accepts
+
+</Step>
+<Step title="Assign organization roles">
+
+Assign one of the available organization-level roles based on administrative responsibilities.
+
+Available roles include:
+
+- Organization Admin
+- Account Admin
+- Billing Admin
+
+**Outcome:**
+
+- Administrative permissions configured
+
+</Step>
+<Step title="Assign environment roles">
+
+Assign users to one or more linked environments.
+
+Available roles include:
+
+- Environment Admin
+- Environment User
+
+**Outcome:**
+
+- User gains access to the selected environments
+
+</Step>
+<Step title="Assign workspace roles">
+
+For Environment Users, assign workspace-level permissions within Condense Core.
+
+Available workspace roles include:
+
+- Maintainer
+- Developer
+- Viewer
+
+Workspace roles determine what actions users can perform within their assigned workspaces.
+
+**Outcome:**
+
+- User receives access to the required workspaces
+
+<Info>
+  Roles and environments assigned before signup take effect the first time the person signs in.
+</Info>
+
+</Step>
+<Step title="Start working">
+
+Once all required roles have been assigned, members can:
+
+- Access their assigned environments
+- Open authorized workspaces
+- Build and deploy pipelines
+- Manage connectors and transforms (based on role)
+- Monitor Kafka resources and applications
+
+</Step>
+<Step title="Ongoing administration">
+
+Organization Admins can continue to manage the organization by:
+
+- Inviting new members
+- Updating member roles
+- Removing members
+- Linking additional environments
+- Managing organization settings
+- Restoring members whose access was revoked
+
+Users can also belong to multiple organizations and switch between them without creating separate accounts. Each organization maintains its own members, environments, workspaces, and permissions independently.
+
+</Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Q1: Who can invite members to an organization?">
+
+Organization Admins and Account Admins can invite members. Organization Admins assign organization-level roles. Account Admins assign environment roles and environments.
+
+</Accordion>
+<Accordion title="Q2: What happens after a member accepts an invitation?">
+
+Once the invitation is accepted, the member is added to the organization. If you already assigned roles and environments while the invitation was pending, the member has that access on first sign-in. Otherwise, an Organization Admin or Account Admin can assign the appropriate roles after they join.
+
+</Accordion>
+<Accordion title="Q3: Can I invite someone who already has a Condense account?">
+
+Yes. Existing Condense users can be invited to additional organizations using the same email address. The new organization is added to their existing account without requiring a new registration.
+
+</Accordion>
+<Accordion title="Q4: Can a user belong to multiple organizations?">
+
+Yes. A single Condense account can belong to multiple organizations. Users can switch between organizations while maintaining separate roles, permissions, environments, and workspaces for each organization.
+
+</Accordion>
+<Accordion title="Q5: Do I need a different email address for each organization?">
+
+No. The same email address can be used across multiple organizations. Each organization manages access independently.
+
+</Accordion>
+<Accordion title="Q6: Can I assign roles before linking an environment?">
+
+Organization-level roles can be assigned without an environment. However, **Environment Admin** and **Environment User** roles can only be assigned after at least one environment has been linked to the organization.
+
+</Accordion>
+<Accordion title="Q7: What is the difference between organization, environment, and workspace roles?">
+
+- **Organization Roles** control administrative access to the Condense Console.
+- **Environment Roles** determine access to specific Condense environments.
+- **Workspace Roles** provide fine-grained permissions within individual workspaces in Condense Core.
+
+</Accordion>
+<Accordion title="Q8: What happens if I remove a member from the organization?">
+
+Removing a member revokes their access to the organization, including all associated environments and workspaces within that organization. Their access to other organizations remains unaffected.
+
+</Accordion>
+<Accordion title="Q9: Can an Environment User access all workspaces?">
+
+No. Environment Users can only access the workspaces to which they have been explicitly assigned a workspace role.
+
+</Accordion>
+<Accordion title="Q10: Can an Environment Admin access every workspace?">
+
+Yes. Environment Admins have access to all workspaces within the environments they administer and can manage workspace resources and members.
+
+</Accordion>
+<Accordion title="Q11: Can workspace roles be different across multiple workspaces?">
+
+For Environment Users, the same workspace role is applied to all workspaces selected during assignment. If additional workspaces are assigned later, they must use the same role.
+
+</Accordion>
+<Accordion title="Q12: Can I change a member's role later?">
+
+Yes. Organization Admins and Account Admins change organization and environment roles in the Console, and Environment Admins change workspace roles in Core. See [Understand and assign roles](/runtime/admin/assign-roles).
+
+</Accordion>
+<Accordion title="Q13: What happens if a user belongs to multiple organizations?">
+
+When signing in, users can switch between organizations using the organization selector. Each organization maintains its own members, environments, workspaces, roles, and permissions independently.
+
+</Accordion>
+<Accordion title="Q14: Is there a limit to the number of members or organizations?">
+
+The number of members and organizations depends on your plan and deployment configuration. For example, the Free plan includes 1 user seat. See [Plan limits](/runtime/get-started/plan-limits). For other limits, contact your Condense administrator or [support](/runtime/admin/support/get-help).
+
+</Accordion>
+<Accordion title="Q15: Why can't I assign environment roles?">
+
+Environment roles can only be assigned after an environment has been linked to the organization. If no environments are available, link an environment before assigning **Environment Admin** or **Environment User** roles.
+
+</Accordion>
+<Accordion title="Q16: Can I assign roles before the invited person signs up?">
+
+Yes. You choose roles and environments when you send the invitation, and the access is available the first time the person signs in.
+
+</Accordion>
+<Accordion title="Q17: What does the pending state mean?">
+
+Pending means the invitation has been sent but the person has not accepted it and completed signup yet. The access you configured is held for them and takes effect when they sign in.
+
+</Accordion>
+<Accordion title="Q18: Can I change or remove access while the invitation is pending?">
+
+Yes. In Console, an Account Admin or Organization Admin can edit the roles and environments of a pending invitation, resend it, or cancel it. In Core, an Environment Admin can set the person's workspace role and workspaces. Once the person has signed up, they appear under **Active Members** and you manage them from there.
+
+</Accordion>
+<Accordion title="Q19: Where do I see people who have not signed up yet?">
+
+Under **Pending Invites**, in the Members page and in each environment's page in Condense Console, and in the Members page and each workspace's page in Condense Core.
+
+</Accordion>
+<Accordion title="Q20: Can I remove the last Account Admin?">
+
+No. The last Account Admin role in an organization cannot be removed. Assign the Account Admin role to another member first.
+
+</Accordion>
+<Accordion title="Q21: What is the difference between removing a member from an environment and from the organization?">
+
+**Remove Member** on an environment's page removes the person from that environment only, and keeps their other roles and environments. Removing a member from the organization revokes their access to every environment and workspace in that organization.
+
+</Accordion>
+<Accordion title="Q22: What happens to a member I restore?">
+
+A restored member returns to the organization with no roles and no environments. Assign their roles and environments again from the Members page.
+
+</Accordion>
+</AccordionGroup>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Roles and permissions" icon="arrow-right" href="/runtime/admin/roles-and-permissions">
+    What each organization, environment and workspace role can do.
+  </Card>
+  <Card title="Understand and assign roles" icon="arrow-right" href="/runtime/admin/assign-roles">
+    Change roles and remove or restore access.
+  </Card>
+</Columns>

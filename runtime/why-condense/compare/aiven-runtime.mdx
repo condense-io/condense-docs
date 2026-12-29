@@ -1,0 +1,81 @@
+---
+title: "Condense Runtime compared with Aiven Runtime"
+sidebarTitle: "Aiven Runtime"
+description: "Condense Runtime compared with Aiven Runtime: pipelines from ready-made connectors in your own cloud, against your own containers next to Aiven data services."
+keywords: ["Aiven Runtime", "Condense Runtime vs Aiven Runtime", "runtime comparison", "containerized applications", "real-time pipelines"]
+---
+
+Aiven Runtime deploys and runs containerized applications from a GitHub repository inside your Aiven project, next to the Aiven data services you already run. Condense Runtime builds, deploys and runs real-time data pipelines. You assemble them from ready-made connectors in the Library and your own code, on the broker you choose, in your own cloud account or hosted by us.
+
+## The short answer
+
+| Choose Condense Runtime if | Choose Aiven Runtime if |
+| --- | --- |
+| You build real-time pipelines from devices, vehicles, brokers and databases, and want ready-made connectors. | You already run Aiven data services and want your own containers next to them. |
+| You want it to run in your own cloud account, managed for you. | Your app already has a Containerfile or a Compose file in GitHub. |
+| You want AI agents to build, deploy and test pipelines while you approve each step. | You want small plans per app, starting at $7 a month. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="Pipelines, not only containers" icon="topology-star-3">
+    Input connectors from the Library, transforms and output connectors, wired into a pipeline with your own code. See [How Condense Runtime works](/runtime/get-started/how-it-works).
+  </Card>
+  <Card title="Open-source connectors you can change" icon="plug">
+    Ready-made connectors in the [Library](/runtime/connectors/overview), with their code on GitHub. Deploy one as it is, or open its code and change it.
+  </Card>
+  <Card title="The broker you choose" icon="server">
+    Your own Kafka, Confluent Cloud or NATS, saved once in [Broker Registry](/runtime/build/brokers/overview).
+  </Card>
+  <Card title="Your own cloud account" icon="cloud">
+    AWS, Azure, Google Cloud or OpenShift, and we manage the platform. See [Bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud).
+  </Card>
+  <Card title="Vapr" icon="sparkles">
+    Drafts, deploys and load tests pipelines with your approval. See [Vapr](/runtime/ai/vapr/application-lifecycle).
+  </Card>
+  <Card title="Monitoring and right-sizing" icon="activity">
+    Status, logs and alerts for every service, and Autoscaling Insights for every service except prebuilt connectors. See [Monitor and scale](/runtime/build/monitor/monitor-a-pipeline).
+  </Card>
+</Columns>
+
+## Where Aiven Runtime fits better
+
+- Any app you can put in a container, deployed as it is from a Containerfile, a Dockerfile or a Compose file: internal tools, admin dashboards, APIs and AI agents.
+- Apps that sit next to Aiven for PostgreSQL, MySQL, Valkey and other Aiven services. Aiven creates and connects the data services a Compose file asks for.
+- Published per-app plans, from $7 a month for the smallest one.
+
+Aiven says Aiven Runtime is not intended as a general-purpose web host for public-facing, high-scale web apps.
+
+## How they differ
+
+| | Condense Runtime | Aiven Runtime |
+| --- | --- | --- |
+| What you deploy | Connectors, transforms and your own applications, as services in a pipeline | Your containerized apps |
+| Where code comes from | The Library, the browser IDE, GitHub or your own version control | A GitHub repository |
+| Data it works with | The broker you choose, and sources and destinations through connectors | Aiven data services in the same project |
+| Where it runs | Your own cloud account, or hosted | Aiven's cloud on AWS and Google Cloud, Azure announced |
+| Pricing | Free plan with a 7-day trial, then from $25 a month, or through a cloud marketplace | From $7 a month for the smallest plan |
+| AI | Vapr builds, deploys and tests pipelines | Runs the AI agents you build |
+
+## Already on Aiven Runtime
+
+Keep it for the apps it runs well. If your pipeline needs data from Aiven for Apache Kafka, save that service in Broker Registry as Apache Kafka and copy its details into the connector's settings when you deploy in Condense Runtime. See [Use your existing Kafka](/runtime/build/brokers/use-your-existing-kafka).
+
+## Sources
+
+- Aiven Runtime overview, aiven.io/docs/products/runtime, read 13 November 2026.
+- Deploy an application and Manifest files for Aiven Runtime, aiven.io/docs/products/runtime, read 13 November 2026.
+- Aiven Runtime product page, aiven.io/runtime, read 13 November 2026.
+- Aiven Runtime launch post, "Deploy your apps and agents where your data lives with Aiven Runtime", aiven.io/blog, 23 September 2026, read 13 November 2026.
+- Aiven Runtime plans and pricing, aiven.io/pricing/runtime, read 13 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Use your existing Kafka" icon="server" href="/runtime/build/brokers/use-your-existing-kafka">
+    Keep your Kafka and connect it to Condense Runtime through Broker Registry.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

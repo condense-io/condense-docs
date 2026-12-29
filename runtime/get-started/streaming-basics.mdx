@@ -1,0 +1,74 @@
+---
+title: "Real-time streaming in plain words"
+sidebarTitle: "Streaming in plain words"
+description: "Events, streams, topics, partitions, producers and consumers explained in plain words for anyone who has never run Kafka or a streaming system before."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=h7cIZFuJGk0" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/h7cIZFuJGk0/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Why Condense: how systems are becoming real-time</span><span className="cds-video-meta">2 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+New to streaming? This page explains the ideas behind Condense Runtime in plain words. You do not need to have run Kafka before.
+
+## The three ideas
+
+<Columns cols={1}>
+  <Card title="What is an event?" icon="bolt" horizontal>
+    A record that something happened: a vehicle reported its position, a charger finished a session, a payment cleared. Each event has a time and some data, such as a vehicle ID, a speed and a location.
+  </Card>
+  <Card title="What is a stream?" icon="timeline" horizontal>
+    A sequence of events that keeps growing as things keep happening. A fleet of vehicles produces a stream of positions; an airport produces a stream of gate, baggage and flight events.
+  </Card>
+  <Card title="Why process data as it arrives?" icon="clock" horizontal>
+    Batch systems collect data and process it later, every hour or every night. Streaming systems process each event as it arrives, so you can react while it still matters: alert on an overspeed now, not in tomorrow's report.
+  </Card>
+</Columns>
+
+## Where the broker fits
+
+A message broker stores streams and delivers them to everything that needs them. Apache Kafka, NATS, Solace and RabbitMQ are message brokers, and Condense Runtime works with the one you choose. A few words to know, in Kafka's terms:
+
+- **Topic**: a named stream, such as `vehicle-positions`.
+- **Partition**: a slice of a topic. Events with the same key, such as one vehicle's ID, stay in order within their partition.
+- **Producer**: anything that writes events to a topic.
+- **Consumer**: anything that reads them. A **consumer group** shares the reading of one topic across several consumers.
+- **Retention**: how long Kafka keeps events, so a consumer can catch up or replay.
+
+## What a pipeline adds
+
+The broker moves and stores events. A pipeline does something with them. In Condense Runtime an input connector brings events in, transforms and your own applications process them, and an output connector delivers the result, all reading and writing topics on your broker.
+
+<div className="cds-flow">
+
+1. Input connector
+2. Topic on your broker
+3. Transforms and your applications
+4. Topic on your broker
+5. Output connector
+
+</div>
+
+## An example
+
+1. Telematics devices send positions.
+2. An input connector reads them into a topic.
+3. A Split transform sends events over 80 km/h to an overspeed topic.
+4. An output connector posts those to your alerting system.
+
+Every step runs continuously, event by event.
+
+Came here from [What is Condense Runtime](/runtime/get-started/what-is-condense-runtime)? Go back and read on: the rest of the docs use these words.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Key concepts" icon="book" href="/runtime/get-started/key-concepts">
+    The same ideas in Condense Runtime's own words.
+  </Card>
+  <Card title="Build your first pipeline" icon="rocket" href="/runtime/get-started/build-your-first-pipeline">
+    Connect a source, add a transform and send the data on.
+  </Card>
+</Columns>

@@ -1,0 +1,188 @@
+---
+title: "Coding Agent"
+description: "Use the Coding Agent to generate Condense applications, connectors and transforms, with a built-in QA Agent that writes and validates tests."
+---
+
+
+The Coding Agent is an AI-powered development assistant that helps you build applications on Condense Runtime. It can generate source code, create project structures, manage files and folders, generate automated test cases, and integrate directly with GitHub or GitLab repositories.
+
+The Coding Agent plans the work, writes the code and tests it, using the project structure that Condense requires.
+
+The Coding Agent runs inside the built-in VS Code IDE with nothing to set up. It also shows how much AI model capacity each environment uses, and it includes a QA Agent that writes and checks tests for the code it generates.
+
+## Agents inside the Coding Agent
+
+The Coding Agent hands work to three specialized agents.
+
+<Columns cols={3}>
+  <Card title="Sequential Thinking Agent" icon="list-check">
+    Breaks complex requests into logical implementation steps before code generation begins.
+  </Card>
+  <Card title="Coding Agent" icon="code">
+    Generates application code, connectors, transforms, and project files.
+  </Card>
+  <Card title="QA Agent" icon="circle-check">
+    Generates test cases for the produced code and validates them, to improve quality and reliability before deployment.
+  </Card>
+</Columns>
+
+## Start from a conversation with Vapr
+
+You can also begin with Vapr instead of the IDE. Describe the application you want, and Vapr creates a draft in its own dev container with a dedicated Coding Agent. The Coding Agent asks about the technology, the topics and the events, writes the code and runs test cases. See [Build a draft application](/runtime/ai/vapr/build-a-draft-application).
+
+## Coding Agent in the VS Code IDE
+
+Visual Studio Code (VS Code) is a widely used code editor. When you create an application in Condense, a web-based VS Code IDE starts automatically, and the Coding Agent is already configured inside it.
+
+- **Nothing to install.** The IDE opens in your browser.
+- **No separate sign-in.** The Coding Agent uses your existing Condense session.
+- **The same Coding Agent.** You can do everything described on this page from the IDE: generate code, manage project files, generate and validate tests, and work with GitHub or GitLab.
+
+## Token usage tracking
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=IO86urTl3jM" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/IO86urTl3jM/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">See your Vapr usage</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+An AI model reads and writes text in small pieces called tokens. Every request you send to the Coding Agent, and every answer it writes, is counted in tokens, and tokens are the unit AI usage is measured in.
+
+The Coding Agent tracks token usage. Tokens you send are counted as input tokens, and tokens the agent writes are counted as output tokens. In an environment, open **Settings → Agent Usage** to see its token usage, so you know how much AI model capacity your coding work consumes. Access to this page follows your role.
+
+## QA Agent for generated code
+
+A test case is a small automatic check that confirms code does what it should. After the Coding Agent writes code, the QA Agent generates test cases for that code and validates them.
+
+Writing the code and checking it happen in the same workflow. You get the generated code together with its test results, so you can judge its quality before you deploy, instead of writing the checks by hand afterwards.
+
+## Capabilities
+
+The Coding Agent can assist with:
+
+- Generating Condense Applications
+- Creating Custom Transforms
+- Creating Connectors
+- Generating project structures
+- Managing project files
+- Creating folders
+- Updating existing source code
+- Generating and validating automated test cases
+- Integrating with GitHub repositories
+- Integrating with GitLab repositories
+
+## Local development tools
+
+The Coding Agent provides several tools for managing project files and folders.
+
+| Tool | Description | Required Input |
+| --- | --- | --- |
+| **CreateFile** | Creates a new file. | File Path |
+| **UpdateFile** | Updates an existing file. | File Path |
+| **ReadFile** | Reads the contents of a file. | File Path |
+| **DeleteFile** | Deletes a file. | File Path |
+| **RenameFile** | Renames a file. | Existing Path, New Name |
+| **CreateFolder** | Creates a new folder. | Folder Path |
+| **ReadFolder** | Lists the contents of a folder. | Folder Path |
+| **DeleteFolder** | Deletes a folder. | Folder Path |
+| **RenameFolder** | Renames a folder. | Existing Path, New Name |
+
+## Development workflow
+
+A typical Coding Agent workflow consists of the following stages:
+
+<Steps>
+  <Step title="Analyze the development request" />
+  <Step title="Create an implementation plan">
+    Using the Sequential Thinking Agent.
+  </Step>
+  <Step title="Generate the required source code" />
+  <Step title="Create the necessary project files and folders" />
+  <Step title="Generate test cases">
+    With the QA Agent, and validate them against the generated code.
+  </Step>
+  <Step title="Optionally publish the project">
+    To GitHub or GitLab.
+  </Step>
+</Steps>
+
+## Typical use cases
+
+The Coding Agent can be used to:
+
+- Create new Condense Applications.
+- Develop custom transforms.
+- Build custom connectors.
+- Scaffold new projects.
+- Refactor existing code.
+- Generate automated test cases.
+- Maintain project structures.
+- Publish code to Git repositories.
+
+## Best practices
+
+- Review generated code before deployment.
+- Validate generated test cases.
+- Store projects in version control.
+- Follow your organization's development standards.
+- Use GitHub or GitLab integration for collaborative development.
+
+## Related documentation
+
+<Columns cols={2}>
+  <Card title="GitHub Integration" icon="file-text" href="/runtime/ai/agents/coding-agent-github" horizontal />
+  <Card title="GitLab Integration" icon="file-text" href="/runtime/build/applications/connect-github-or-gitlab" horizontal />
+  <Card title="Applications" icon="file-text" href="/runtime/build/applications/overview" horizontal />
+  <Card title="Library" icon="file-text" href="/runtime/connectors/overview" horizontal />
+</Columns>
+
+## Frequently asked questions (FAQs)
+
+<AccordionGroup>
+<Accordion title="What can the Coding Agent generate?">
+
+The Coding Agent can generate Condense Applications, Connectors, Transforms, project structures, source code, and automated test cases.
+
+</Accordion>
+<Accordion title="Does the Coding Agent generate project structures?">
+
+Yes. The Coding Agent can create the required files and folders for supported Condense projects.
+
+</Accordion>
+<Accordion title="Can the Coding Agent update existing code?">
+
+Yes. It can read, modify, rename, and update existing project files.
+
+</Accordion>
+<Accordion title="Does the Coding Agent generate test cases?">
+
+Yes. The QA Agent generates test cases for the produced code and validates them.
+
+</Accordion>
+<Accordion title="Can I use the Coding Agent without Git?">
+
+Yes. GitHub and GitLab integrations are optional. The Coding Agent can generate and manage projects locally within the supported workspace.
+
+</Accordion>
+<Accordion title="Does the Coding Agent deploy applications?">
+
+No. The Coding Agent writes and tests code and manages project files. You deploy through the standard Condense deployment workflow. In Vapr, the Pipeline Agent deploys the application after you approve.
+
+</Accordion>
+<Accordion title="Do I need to install anything to use the Coding Agent?">
+
+No. When you create an application, Condense starts a web-based VS Code IDE with the Coding Agent already configured. You do not install an extension or sign in again.
+
+</Accordion>
+<Accordion title="What is a token?">
+
+A token is a small piece of text, roughly a short word or part of a word, that an AI model reads or writes. AI usage is measured in tokens, so the number of tokens is a direct measure of how much AI model capacity a request used.
+
+</Accordion>
+<Accordion title="Where can I see how much AI usage the Coding Agent consumes?">
+
+The Coding Agent tracks token usage. In the environment, open **Settings → Agent Usage** to see it.
+
+</Accordion>
+</AccordionGroup>

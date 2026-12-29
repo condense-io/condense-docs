@@ -1,0 +1,63 @@
+---
+title: "Key concepts"
+description: "The terms Condense Runtime uses everywhere: organization, Console, Core, environment, workspace, pipeline, connector, transform, application, topic and Vapr."
+---
+
+Condense Runtime uses a handful of words on every page. Learn these and the rest of the docs read faster.
+
+## Two apps: the Console and Core
+
+You work in two web apps. Each environment has its own Core, at its own address, and you open it from the Console.
+
+<Columns cols={2}>
+  <Card title="Console" icon="building">
+    Where you manage your organization: its environments, members and billing.
+  </Card>
+  <Card title="Core" icon="hammer">
+    Where you build: workspaces, pipelines and applications.
+  </Card>
+</Columns>
+
+## The terms
+
+| Term | What it is |
+| --- | --- |
+| Organization | Your company's account. You manage it in the Console. |
+| Environment | One running copy of Condense Runtime, with its own Core and its own members. |
+| Workspace | A space inside an environment for one project or team. It holds a pipeline and everything in it. |
+| Pipeline | The live map of what is deployed in a workspace and how data moves through it. |
+| Connector | Brings data in from a source (input connector) or sends it to a destination (output connector). |
+| Transform | Changes data on the way through: filters, routes, enriches, splits or merges events. |
+| Application | Your own code, written in the browser IDE and published as a transform, an input connector or an output connector. |
+| Topic | A named stream of events on your [broker](/runtime/get-started/streaming-basics), such as a Kafka topic. Connectors, transforms and applications read from topics and write to them. |
+| Vapr | The AI agent in Core. It hands your request to specialist agents and asks you before anything changes. |
+
+## How they fit together
+
+An organization holds environments. An environment holds workspaces. A workspace holds a pipeline.
+
+```mermaid
+flowchart LR
+  O[Organization] --> E[Environment]
+  E --> W[Workspace]
+  W --> P[Pipeline]
+```
+
+Inside the pipeline, data moves from input connectors, through transforms and applications, to output connectors. See [How Condense Runtime works](/runtime/get-started/how-it-works) for each step.
+
+```mermaid
+flowchart LR
+  I[Input connector] --> T[Transform or application]
+  T --> X[Output connector]
+```
+
+Who can do what at each level depends on their roles. See [Roles and permissions](/runtime/admin/roles-and-permissions).
+
+<Columns cols={2}>
+  <Card title="Architecture" icon="topology-star-3" href="/runtime/reference/architecture">
+    Next, see the three tiers Condense Runtime is built in and how it runs on each cloud.
+  </Card>
+  <Card title="Glossary" icon="book" href="/runtime/reference/glossary">
+    Every other term is in the Glossary.
+  </Card>
+</Columns>

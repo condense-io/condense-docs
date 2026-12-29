@@ -1,0 +1,54 @@
+---
+title: "Condense MCP quickstart"
+description: "Connect your AI tool to Condense MCP and list your workspaces in four steps."
+sidebarTitle: "Condense MCP quickstart"
+---
+
+You need an AI tool that supports remote MCP servers and a Condense account with access to at least one environment. See [Before you connect](/runtime/ai/mcp/overview#before-you-connect) if you are not sure.
+
+<Steps>
+  <Step title="Copy the server URL" titleSize="h2">
+    ```text wrap
+    https://app.condense.io/api/mcp_servers/mcp
+    ```
+    The URL is the only thing you give your AI tool. There is no key to create.
+  </Step>
+  <Step title="Add it to your AI tool" titleSize="h2">
+    In Claude Code, for example, run:
+
+    ```bash wrap
+    claude mcp add --scope project --transport http condense "https://app.condense.io/api/mcp_servers/mcp"
+    ```
+
+    For every other tool, see [Connect your AI tool](/runtime/ai/mcp/connect-your-ai-tool).
+  </Step>
+  <Step title="Sign in and approve" titleSize="h2">
+    Start the sign-in from your AI tool. In Claude Code, run `claude`, type `/mcp`, select `condense` and choose **Authenticate**.
+
+    Your browser opens a Condense page. Choose an environment, review the permissions and select **Accept**. See [Sign in and approve access](/runtime/ai/mcp/sign-in-and-approve-access).
+  </Step>
+  <Step title="Ask a question" titleSize="h2">
+    Open your AI tool's chat and ask:
+
+    ```text wrap
+    List all Condense workspaces I can access.
+    ```
+  </Step>
+</Steps>
+
+## What good looks like
+
+Your AI tool calls the `Get-all-workspaces` tool and shows the workspaces you can access in the environment you chose. Workspaces you are not authorized for are not shown.
+
+If you see an error, or the list is empty when it should not be, go to [Verify and reconnect](/runtime/ai/mcp/verify-and-reconnect) or [Errors and troubleshooting](/runtime/ai/mcp/errors-and-troubleshooting).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Ask Condense MCP" icon="arrow-right" href="/runtime/ai/mcp/ask-condense-mcp">
+    How to phrase requests, with example prompts.
+  </Card>
+  <Card title="Tool reference" icon="list-details" href="/runtime/ai/mcp/tool-reference">
+    The 17 tools and which one changes your environment.
+  </Card>
+</Columns>

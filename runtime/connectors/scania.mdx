@@ -1,0 +1,46 @@
+---
+title: "Scania connector"
+sidebarTitle: "Scania"
+description: "Bring Scania vehicle data into your pipeline: the account details the connector needs and the settings it asks for."
+keywords: ["Scania", "Scania connector", "vehicle data", "telematics"]
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=-0-lpWyJdf4" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/-0-lpWyJdf4/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Set up the Scania connector</span><span className="cds-video-meta">2 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Ingests Scania data to designated Apache Kafka for real-time processing. This is an **input** connector: it brings data into your pipeline.
+
+## Before you start
+
+- You need the Environment Admin or Maintainer role to deploy a connector. See [Deploy a connector](/runtime/connectors/deploy-a-connector).
+- Have the Client ID and Client Secret of your Scania account ready.
+
+## Settings
+
+The connector asks for a **Title** first: the name it has in your pipeline. In the deployment panel, the info icon next to each field explains what it expects.
+
+| Setting | Required |
+| --- | --- |
+| Client ID | Yes |
+| Client Secret | Yes |
+
+Enter the **Client ID** and **Client Secret** of your Scania account, then select **Fetch VINs**.
+
+<Frame caption="The Scania connector's settings.">
+  ![The Scania connector's settings: Title, Client ID, Client Secret and Fetch VINs](/images/scania/the-scania-connector-s-settings-title-client-id-client-secre.png)
+</Frame>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy a connector" icon="rocket" href="/runtime/connectors/deploy-a-connector">
+    Open its card, fill in the settings and run it in your pipeline.
+  </Card>
+  <Card title="Connector catalogue" icon="list-details" href="/runtime/connectors/catalog">
+    Every connector in the Library.
+  </Card>
+</Columns>

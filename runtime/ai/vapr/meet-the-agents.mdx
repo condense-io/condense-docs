@@ -1,0 +1,44 @@
+---
+title: "Meet the agents"
+description: "Vapr does not write code or run pipelines itself. It routes you to the right specialist, then takes the conversation back."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=lJYKvUxmkRo" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/lJYKvUxmkRo/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">How Vapr and its agents work together</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+<Columns cols={2}>
+  <Card title="Vapr" icon="sparkles">
+    Keeps the conversation and the state of your application. It suggests each next step and waits for your answer.
+  </Card>
+  <Card title="Coding Agent" icon="code">
+    Builds the application. It gathers your requirements, asks about technical details, writes the code and runs the test cases, all inside the application's own dev container.
+  </Card>
+  <Card title="Pipeline Agent" icon="rocket">
+    Deploys the application. It asks for the values the deployment needs, such as connection details and topic names.
+  </Card>
+  <Card title="Testing Agent" icon="test-pipe">
+    Proves it works end to end. It simulates messages through the pipeline, inspects what comes out and checks it against what you expected.
+  </Card>
+  <Card title="Monitoring Agent" icon="activity">
+    Watches the running application. It pulls logs and observability data and answers in the same chat.
+  </Card>
+</Columns>
+
+<Note>
+Each agent works only on its own phase, with only the tools and context that phase needs. When it finishes, it hands control back to Vapr, and you can ask any agent a follow-up in the same thread.
+</Note>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Build a draft application" icon="arrow-right" href="/runtime/ai/vapr/build-a-draft-application">
+    Describe an application and watch the Coding Agent build and test it.
+  </Card>
+  <Card title="Stay in control" icon="shield-check" href="/runtime/ai/vapr/stay-in-control">
+    The gates and checks that keep you in charge.
+  </Card>
+</Columns>

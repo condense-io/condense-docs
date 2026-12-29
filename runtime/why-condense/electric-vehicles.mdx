@@ -1,0 +1,743 @@
+---
+title: "Electric vehicle"
+description: "How EV makers, battery and charging operators use Condense Runtime to act in real time on data from vehicles, batteries, chargers and manufacturing systems."
+sidebarTitle: "Electric vehicle"
+---
+
+
+Electric vehicle (EV) operations run on continuous streams of data from vehicles, batteries, Battery Management Systems (BMS), charging infrastructure, manufacturing systems, telematics platforms, enterprise applications and third-party EV services.
+
+The value of this data depends on how quickly it can be processed and turned into an operational decision. Battery faults, charging events, vehicle diagnostics, manufacturing events, and service conditions may all require actions across multiple systems.
+
+<Frame>
+  ![Electric scooter at a charging station, linked to the battery management system, battery swap operations, charging infrastructure management, remote diagnostics and OTA and vFOTA](/images/electric-vehicles/electric-scooter-at-a-charging-station-linked-to-the-battery.png)
+</Frame>
+
+Condense Runtime is an event-driven data streaming platform for the EV ecosystem. It combines real-time streaming, data connectivity, event processing, application development, deployment, observability and governance in one platform, with EV-specific capabilities on top.
+
+You can build and operate solutions across the EV lifecycle, including battery intelligence, charging infrastructure, manufacturing operations, connected EV services, predictive maintenance, battery lifecycle management, battery swapping, and custom EV applications.
+
+## Why real-time matters in the EV ecosystem
+
+The EV ecosystem continuously generates battery, vehicle, charger, manufacturing, diagnostic, and operational events. Processing these events in real time can support battery management, charging optimization, predictive service, operational decisions, and connected customer experiences.
+
+A battery fault is a simple example:
+
+<div className="cds-flow">
+
+1. Battery / BMS
+2. Fault Event
+3. Event Processing
+4. Business Logic
+5. Enterprise Integration
+6. Application Orchestration
+7. Service Recommendation
+
+</div>
+
+Capturing the battery event in real time does not automatically make the resulting action real time. The event may still have to move through multiple independent processing, integration, and application layers.
+
+Condense provides a common event foundation across these stages so that EV data can be connected, processed, enriched, and delivered to applications within one platform.
+
+## Unified platform for the EV lifecycle
+
+Condense supports the EV lifecycle in four stages:
+
+```mermaid
+flowchart LR
+  n0["Connect"] --> n1["Process"] --> n2["Build"] --> n3["Deploy & Scale"]
+```
+
+### Connect
+
+Ingest real-time data from:
+
+<div className="cds-chips">
+
+- Electric vehicles
+- Battery Management Systems
+- OBD devices
+- Battery swapping stations
+- Manufacturing systems
+- Charging stations
+- Telematics platforms
+- IoT devices
+- Enterprise applications
+- Mobile applications
+- Third-party EV ecosystems
+
+</div>
+
+Condense combines general-purpose connectivity with EV-specific connectors, protocols, and integrations.
+
+### Process
+
+Transform, enrich, and orchestrate streaming data for EV workloads.
+
+Processing can support:
+
+<div className="cds-chips">
+
+- BMS analytics
+- Charging operations
+- Vehicle diagnostics
+- Service management
+- Battery lifecycle workflows
+- Manufacturing events
+- Operational decisions
+- Event routing
+- Real-time business logic
+
+</div>
+
+### Build
+
+Build EV applications on top of the same streaming foundation.
+
+Examples include:
+
+<div className="cds-chips">
+
+- Battery intelligence applications
+- BMS applications
+- Charging station management
+- Battery swapping operations
+- Fleet management systems
+- Predictive maintenance
+- EV digital services
+- Manufacturing intelligence
+- Real-time analytics
+
+</div>
+
+### Deploy & scale
+
+Deploy Condense within the customer's cloud environment and scale EV workloads with built-in:
+
+<div className="cds-chips">
+
+- Observability
+- Governance
+- Automation
+- Application operations
+- Platform operations
+- Reliability
+
+</div>
+
+Condense supports production deployments through cloud marketplaces or on-premises infrastructure.
+
+## EV data architecture
+
+A typical EV environment brings together vehicle, battery, charging, manufacturing, and enterprise events:
+
+```mermaid
+flowchart LR
+  c0["Condense<br/>Connect<br/>Kafka<br/>Process<br/>Build<br/>Deploy<br/>Observe"]
+  s1["Vehicles"] --> c0
+  s2["BMS"] --> c0
+  s3["OBD Devices"] --> c0
+  s4["Battery Swapping Stations"] --> c0
+  s5["Chargers"] --> c0
+  s6["Manufacturing"] --> c0
+  s7["Enterprise"] --> c0
+  c0 --> o1["Battery Intelligence"]
+  c0 --> o2["Charging Operations"]
+  c0 --> o3["Vehicle Services"]
+```
+
+Multiple EV applications can share the same event foundation instead of each maintaining its own streaming and processing stack.
+
+## EV ecosystem
+
+An EV ecosystem spans the vehicle, battery, charging, manufacturing, software, and service layers.
+
+```text wrap
+                    EV Ecosystem
+                         |
+       +-----------------+-----------------+
+       |                 |                 |
+    Vehicle           Battery           Charging
+       |                 |                 |
+    Telematics          BMS            Stations
+       |                 |                 |
+       +-----------------+-----------------+
+                         |
+                   Manufacturing
+                         |
+                   Enterprise Apps
+                         |
+                  Third-Party Services
+```
+
+Condense provides a common real-time event foundation across these systems.
+
+### EV-ready connectivity
+
+The EV ecosystem can connect:
+
+<div className="cds-chips">
+
+- Vehicles
+- BMS
+- OBD devices
+- Battery swapping infrastructure
+- Charging networks
+- Manufacturing systems
+- Telematics platforms
+- Mobile applications
+- Enterprise systems
+- Third-party EV services
+
+</div>
+
+This reduces the need to build every EV integration independently.
+
+## EV manufacturing and line fitment
+
+EV manufacturing generates events that can be used to monitor production and validate vehicle configuration.
+
+Condense can support real-time manufacturing workloads including:
+
+<div className="cds-chips">
+
+- Line fitment validation
+- Battery pairing
+- Component traceability
+- Production monitoring
+- Quality assurance
+
+</div>
+
+A production event can be processed and routed to manufacturing applications without requiring periodic data extraction.
+
+```mermaid
+flowchart TD
+  n0["Manufacturing Event"] --> n1["Condense"]
+  n1 -.- n1s0("Fitment Validation")
+  n1 -.- n1s1("Battery Pairing")
+  n1 -.- n1s2("Component Traceability")
+  n1 -.- n1s3("Production Monitoring")
+  n1 -.- n1s4("Quality Assurance")
+```
+
+## Battery intelligence and BMS analytics
+
+Battery data is central to EV operations.
+
+BMS and related telemetry can provide information about:
+
+<div className="cds-chips">
+
+- State of Health (SOH)
+- State of Charge (SOC)
+- Temperature
+- Voltage
+- Charging cycles
+- Battery degradation
+- BMS diagnostics
+- Thermal performance
+
+</div>
+
+Condense can process these events in real time to support battery intelligence applications.
+
+### Battery health
+
+Battery events can be transformed into operational signals for:
+
+<div className="cds-chips">
+
+- Battery health monitoring
+- Degradation analysis
+- Charging behavior analysis
+- Fault detection
+- Service recommendations
+- Battery performance monitoring
+
+</div>
+
+### Battery lifecycle
+
+Battery intelligence can extend across the lifecycle from manufacturing to retirement.
+
+Condense can support event-driven workflows for:
+
+<div className="cds-chips">
+
+- Battery manufacturing
+- Battery pairing
+- Battery deployment
+- Battery monitoring
+- Warranty tracking
+- Battery swapping
+- Inventory management
+- Lifecycle traceability
+- Retirement
+
+</div>
+
+## Battery lifecycle and swap operations
+
+Battery swapping introduces an additional operational layer in which batteries move between vehicles, stations, inventory, and service workflows.
+
+Condense can connect battery and station events to support:
+
+<div className="cds-chips">
+
+- Swap operations
+- Battery inventory
+- Battery traceability
+- Battery health
+- Warranty monitoring
+- Station operations
+
+</div>
+
+A typical workflow can be represented as:
+
+```mermaid
+flowchart TD
+  n0["Battery"] --> n1["Swap Station"] --> n2["Condense"] --> n3["Operations / Service Application"]
+  n1 -.- n1s0("Battery Identity")
+  n1 -.- n1s1("Battery Health")
+  n1 -.- n1s2("Swap Event")
+  n1 -.- n1s3("Inventory State")
+```
+
+## Charging infrastructure management
+
+Charging infrastructure generates continuous operational events.
+
+Condense can provide a real-time foundation for monitoring:
+
+<div className="cds-chips">
+
+- Charger availability
+- Charging sessions
+- Charger utilization
+- Energy consumption
+- Charger health
+- Remote diagnostics
+- Charging station performance
+
+</div>
+
+A charging workflow can be represented as:
+
+```mermaid
+flowchart TD
+  n0["Charging Station"] --> n1["Charging Event"] --> n2["Condense"] --> n3["Charging Operations"]
+  n2 -.- n2s0("Session Monitoring")
+  n2 -.- n2s1("Utilization")
+  n2 -.- n2s2("Energy Analytics")
+  n2 -.- n2s3("Diagnostics")
+  n2 -.- n2s4("Availability")
+```
+
+This allows charging applications and operational teams to work with current charger and session state.
+
+## Connected EV ecosystem
+
+EV services often combine data from vehicles, charging networks, mobile applications, telematics platforms, enterprise systems, and third-party services.
+
+Condense can bring these sources into one event-driven environment.
+
+```mermaid
+flowchart TD
+  d0["OBD Devices"] --- v0["Vehicles"]
+  v0 --- n0["Charging Networks"]
+  v0 --> c0["Condense"]
+  n0 --> c0
+  c0 --> o1["Mobile Apps"]
+  c0 --> o2["Enterprise Systems"]
+  c0 --> o3["Third-Party EV Services"]
+```
+
+The result is a common event foundation for connected EV services.
+
+## Predictive service and driver experience
+
+Real-time EV data can support service and driver-facing workflows.
+
+Examples include:
+
+<div className="cds-chips">
+
+- Intelligent service recommendations
+- Proactive fault detection
+- Nearby charging station discovery
+- Maintenance optimization
+- Vehicle diagnostics
+- Driver experience services
+
+</div>
+
+A service workflow can combine multiple real-time events before producing a recommendation:
+
+```mermaid
+flowchart TD
+  d0["Vehicle + Battery + Charging Data"] --> p0["Event Processing"]
+  p0 --> h1["Health"]
+  p0 --> h2["Fault"]
+  p0 --> h3["Location"]
+  h1 --> r0["Service Recommendation"]
+  h2 --> r0
+  h3 --> r0
+```
+
+## EV application development
+
+EV applications often combine streaming data with domain-specific business logic.
+
+Condense provides an integrated development environment for building custom processing and application workloads on top of the streaming foundation.
+
+Applications can include:
+
+<div className="cds-chips">
+
+- Battery intelligence
+- BMS analytics
+- Charging management
+- Battery swapping
+- Predictive maintenance
+- Fleet management
+- Manufacturing intelligence
+- EV digital services
+- Analytics applications
+
+</div>
+
+Condense Runtime also includes an AI-powered, [browser-based integrated development environment (IDE)](/runtime/build/applications/browser-ide). Developers can use it to build event-driven applications and processing logic without maintaining a separate development and runtime platform.
+
+## Development and runtime
+
+EV applications need to move beyond development into a production runtime.
+
+Condense integrates application development with deployment and runtime capabilities:
+
+<div className="cds-flow">
+
+1. Develop
+2. Build
+3. Deploy
+4. Scale
+5. Observe
+6. Operate
+
+</div>
+
+This reduces the separation between the streaming infrastructure and the applications that process EV events.
+
+## EV integrations
+
+Building an EV platform without a common event foundation can require custom development for each system.
+
+Typical integration requirements include:
+
+<div className="cds-chips">
+
+- BMS
+- Chargers
+- OBD devices
+- Battery swapping systems
+- Manufacturing lines
+- Telematics
+- Enterprise applications
+- Payment systems
+- Energy systems
+- Third-party EV platforms
+
+</div>
+
+Condense provides an EV-ready ecosystem of pre-built connectors, protocols, integrations, and industry-specific capabilities.
+
+## Without Condense
+
+An EV organization building its platform independently may need to create and maintain:
+
+<div className="cds-chips">
+
+- BMS integrations
+- Charger integrations
+- OBD integrations
+- Battery swapping integrations
+- Manufacturing integrations
+- Telematics integrations
+- Enterprise integrations
+- Battery analytics
+- SOH and SOC calculations
+- Degradation models
+- Battery lifecycle tracking
+- Charging analytics
+- Application infrastructure
+- Deployment infrastructure
+- Operational tooling
+
+</div>
+
+Every OEM, charger, battery supplier, and ecosystem partner can introduce another integration and maintenance requirement.
+
+This can result in a fragmented architecture:
+
+```text wrap
+BMS          Chargers        Vehicles
+ |              |               |
+ +--------------+---------------+
+                |
+       Custom Integration
+                |
+       Streaming Platform
+                |
+       Processing Platform
+                |
+       Application Platform
+                |
+       Deployment / Operations
+```
+
+Engineering teams then spend time assembling and maintaining the platform before delivering production-ready EV applications.
+
+## The Condense approach
+
+Condense provides a unified EV event platform:
+
+| Requirement | Condense approach |
+| --- | --- |
+| EV integrations | Pre-built EV connectors, protocols, and integrations |
+| Battery intelligence | Reusable BMS, SOH, SOC, lifecycle, and charging building blocks |
+| Charging | Charging station, session, utilization, health, and energy workflows |
+| Vehicle connectivity | Vehicle, OBD, and telematics connectivity |
+| Manufacturing | Production, fitment, pairing, traceability, and quality workflows |
+| Battery lifecycle | Lifecycle, warranty, inventory, swapping, and traceability |
+| Event streaming | Managed streaming on Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue |
+| Event processing | Real-time transformation, enrichment, and orchestration |
+| Application development | Integrated development environment |
+| AI-assisted development | AI-powered browser-based IDE and development assistance |
+| Deployment | Customer-cloud and supported deployment options |
+| Scaling | Built-in scaling capabilities |
+| Observability | Platform and application observability |
+| Governance | Governance and access control |
+| Operations | Integrated platform and application operations |
+
+## EV lifecycle
+
+Condense can support the EV lifecycle from manufacturing through operation and service:
+
+<div className="cds-flow">
+
+1. Manufacturing
+2. Line Fitment
+3. Battery Pairing
+4. Vehicle Activation
+5. Connected Vehicle
+6. Battery Monitoring
+7. Charging / Swapping
+8. Diagnostics
+9. Predictive Service
+10. Warranty / Lifecycle
+11. Retirement
+
+</div>
+
+Each stage generates events that can be streamed, processed, and routed to the systems responsible for the next action.
+
+## Deployment
+
+Condense can be deployed through cloud marketplaces or on-premises infrastructure. A complete production-ready Condense platform can be deployed in approximately **1 to 2 hours** through these deployment methods.
+
+### BYOC
+
+Condense follows a Bring Your Own Cloud model, allowing organizations to run the platform in their own cloud environment.
+
+Supported environments include:
+
+- AWS
+- Microsoft Azure
+- Google Cloud
+
+The BYOC model allows organizations to retain control over:
+
+<div className="cds-chips">
+
+- Data
+- Security
+- Governance
+- Compliance
+- Cloud infrastructure
+
+</div>
+
+## Scale and operations
+
+EV workloads can change as vehicle populations grow, charging infrastructure expands, and new applications are introduced.
+
+Condense provides built-in capabilities for:
+
+<div className="cds-chips">
+
+- Scaling
+- Observability
+- Governance
+- Automation
+- Platform operations
+- Application operations
+- Runtime management
+
+</div>
+
+The platform targets **99.95% uptime** for production workloads.
+
+## EV ecosystem accelerators
+
+Ready-to-use capabilities cover:
+
+<div className="cds-chips">
+
+- BMS
+- Charging infrastructure
+- Battery EOL
+- Battery swapping operations
+- Predictive maintenance
+- EV digital services
+- Analytics
+
+</div>
+
+These capabilities can be combined with custom application logic and event processing to build EV-specific solutions.
+
+## Why Condense Runtime for the EV ecosystem
+
+<Columns cols={2}>
+  <Card title="Unified EV platform">
+    Replace fragmented technologies with a common platform for building, operating, and scaling real-time EV applications and services.
+  </Card>
+  <Card title="EV-ready ecosystem">
+    Use pre-built connectors, protocols, integrations, and industry-specific capabilities across batteries, chargers, manufacturing systems, vehicles, applications, and infrastructure.
+  </Card>
+  <Card title="Battery intelligence">
+    Use reusable building blocks for SOH, SOC, battery lifecycle, charging behavior, and BMS analytics.
+  </Card>
+  <Card title="Connected charging">
+    Manage charging stations, charging sessions, utilization, charger health, energy analytics, and charging infrastructure through a common event platform.
+  </Card>
+  <Card title="Faster EV innovation">
+    Build battery platforms, charging applications, EV services, manufacturing intelligence, and customer experiences using production-ready capabilities.
+  </Card>
+  <Card title="Data control">
+    Run Condense within the customer's cloud environment through BYOC while maintaining control over data, governance, security, and compliance.
+  </Card>
+  <Card title="Reliability">
+    Security, observability and governance controls, and a 99.95% uptime target for production EV operations.
+  </Card>
+</Columns>
+
+## Production reference
+
+VECV, a commercial vehicle maker, moved from IBM Event Streams to Condense. Its deployment processes data from more than 250,000 connected vehicles and unified six data sources with two-way synchronization.
+
+In another customer story, a major three-wheeler OEM moved from Confluent to Condense and reported a **45% reduction in cloud spend**.
+
+These are production deployments of high-throughput EV and commercial-vehicle workloads.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="What is an EV ecosystem?">
+
+An EV ecosystem is a connected network of electric vehicles, batteries, Battery Management Systems, charging infrastructure, manufacturing systems, enterprise applications, and digital services that work together across the EV lifecycle.
+
+</Accordion>
+<Accordion title="Why is real-time data important in EV operations?">
+
+Real-time data enables organizations to continuously monitor battery health, charging sessions, vehicle diagnostics, manufacturing events, and operational performance. This can support battery life, reduce downtime, optimize charging, automate workflows, and improve customer experiences.
+
+</Accordion>
+<Accordion title="What are the key use cases of an EV data platform?">
+
+An EV data platform can support battery management, BMS analytics, charging station management, battery lifecycle tracking, battery swapping, connected vehicle services, predictive maintenance, manufacturing intelligence, fleet monitoring, and real-time operational analytics.
+
+</Accordion>
+<Accordion title="How does BMS data improve EV performance?">
+
+BMS data provides real-time information about battery health, State of Health, State of Charge, temperature, voltage, charging cycles, and degradation. Processing this information can support battery lifespan, safety, charging optimization, and maintenance workflows.
+
+</Accordion>
+<Accordion title="What technologies are required to build a connected EV platform?">
+
+A connected EV platform typically needs real-time data streaming, event processing, application development frameworks, IoT connectivity, enterprise integrations, cloud infrastructure, observability, security, governance, AI and scalable deployment.
+
+</Accordion>
+<Accordion title="How does Condense accelerate EV application development?">
+
+Condense provides a unified event-driven data streaming platform with an AI-powered browser-based IDE, pre-built EV connectors, reusable event processing frameworks, and integrated deployment capabilities for building, deploying, and scaling production-ready EV applications.
+
+</Accordion>
+<Accordion title="What EV systems can Condense integrate with?">
+
+Condense can integrate with BMS, OBD devices, charging stations, battery swapping infrastructure, manufacturing systems, telematics platforms, IoT devices, enterprise applications, cloud services, and third-party EV ecosystems through connectors and APIs.
+
+</Accordion>
+<Accordion title="Can Condense support battery analytics and lifecycle management?">
+
+Yes. Condense can support battery intelligence workloads covering SOH, SOC, charging cycles, degradation, thermal performance, diagnostics, warranty tracking, and battery lifecycle management through real-time event processing.
+
+</Accordion>
+<Accordion title="Can Condense support charging infrastructure?">
+
+Yes. Condense can support charging station availability, charging sessions, utilization, energy consumption, remote diagnostics, charger health, and charging infrastructure performance.
+
+</Accordion>
+<Accordion title="Can Condense support battery swapping?">
+
+Yes. The EV platform includes capabilities for battery swapping operations, inventory management, warranty monitoring, and asset traceability.
+
+</Accordion>
+<Accordion title="Can Condense support EV manufacturing?">
+
+Yes. Condense can support real-time manufacturing workflows such as line fitment validation, battery pairing, component traceability, production monitoring, and quality assurance.
+
+</Accordion>
+<Accordion title="Can Condense be deployed in our own cloud environment?">
+
+Yes. Condense follows a BYOC deployment model that allows organizations to deploy the platform within their AWS, Azure, or Google Cloud environments while retaining control over data, security, governance, and compliance.
+
+</Accordion>
+<Accordion title="What makes Condense different from traditional EV software platforms?">
+
+Traditional EV architectures can require separate technologies for streaming, application development, integrations, deployment, and operations. Condense combines real-time streaming, AI-assisted application development, deployment capabilities, observability, governance, and an EV-ready ecosystem in one platform.
+
+</Accordion>
+</AccordionGroup>
+
+## Summary
+
+The EV ecosystem is not limited to the vehicle. It includes batteries, BMS, chargers, manufacturing systems, swapping infrastructure, telematics, enterprise applications, and digital services.
+
+These systems continuously generate events that need to be connected, processed, and turned into operational actions.
+
+Condense provides the common real-time foundation for that lifecycle:
+
+<div className="cds-flow">
+
+1. Connect
+2. Process
+3. Build
+4. Deploy & Scale
+5. Observe & Govern
+6. Operate
+
+</div>
+
+The platform combines a streaming foundation with EV-specific connectors, integrations, processing capabilities, application building blocks and accelerators for battery intelligence, charging, manufacturing, connected EV services, predictive maintenance, battery swapping and other EV workloads.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Customer stories" icon="users" href="/runtime/why-condense/customer-stories">
+    See what Condense Runtime runs in production.
+  </Card>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    Go from no account to a running pipeline in six steps.
+  </Card>
+</Columns>

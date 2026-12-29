@@ -1,0 +1,31 @@
+---
+title: "Change a connector's code"
+description: "Open a Library connector as your own application, change its code, and publish it to run in your pipeline."
+---
+
+Sometimes a connector does almost what you need. You can open its code as your own application, so you do not start from nothing and you do not wait for us to add a feature.
+
+For example, you can mask personal data before it leaves your pipeline, keep only the events you care about, or add a field the destination expects.
+
+You need the **Environment Admin** or **Maintainer** role.
+
+## Open the code
+
+In **Library**, select the pencil icon at the top right of the connector's card.
+
+Condense creates a new application for you, in draft, with the code of the connector's version and its `README.md` already in the application's own development container. It opens in the code editor.
+
+## Change, test and publish
+
+1. Change the code in the editor. The README explains how the connector is put together and how to run it.
+2. Run it and test your changes in the editor, as you would for any application.
+3. When it works, publish it. Condense builds your version and adds it to **Applications**.
+4. Deploy it to your pipeline like any other application.
+
+What you publish is your own application. The original connector in the Library stays as it is, and later versions of it do not change your copy.
+
+See [Write code in the browser IDE](/runtime/build/applications/browser-ide) and [Build, test and deploy](/runtime/build/applications/build-test-and-publish) for the editor and the publish steps.
+
+<Note>
+The **Scania** connector cannot be opened as code. Deploy it from its card instead.
+</Note>

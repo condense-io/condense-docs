@@ -1,0 +1,37 @@
+---
+title: "Deploy a connector"
+description: "Deploy a Library connector as it is: open its card, fill in its settings, and it runs in your pipeline."
+---
+
+Deploying a connector from the Library runs it exactly as it is published. There is no code to write and nothing to build.
+
+You need the **Environment Admin** or **Maintainer** role.
+
+## Deploy it
+
+1. In **Library**, select the connector's card. Its details open on the right, with its name, description, type, version and tags.
+2. On the **Environment Variables** tab, fill in the settings. Fields marked with an asterisk (*) are required. Select the info icon next to a field to see what it expects.
+3. Select **Deploy Connector**.
+
+The connector starts in your pipeline with the settings you entered.
+
+<Frame caption="The details of NATS to MongoDB, with its settings on the Environment Variables tab.">
+  ![The details of NATS to MongoDB, with its settings on the Environment Variables tab](/images/deploy-a-connector/the-details-of-nats-to-mongodb-with-its-settings-on-the-envi.png)
+</Frame>
+
+Select **View Documentation** in the same panel to read the connector's own documentation. Every connector and its settings are also listed in [Connectors in the Library](/runtime/connectors/catalog).
+
+## Use a saved broker connection
+
+If you saved your broker in **Broker Registry**, you do not need to look its details up again. The deployment panel does not fill them in for you, but your saved connections are one hover away in the top navigation bar of Core, each with a quick copy action.
+
+1. In the top navigation bar of Core, hover to see your saved connections.
+2. Copy the details you need, such as the server address, the user name and the password.
+3. Paste each one into the matching setting, such as **NATS URL** or **Kafka Bootstrap Servers**.
+
+Type the topic or stream name yourself, exactly as it is on the broker.
+
+## After you deploy
+
+- The connector appears on your pipeline. Select it there to see its status and logs.
+- To change what the connector does, not only its settings, [open its code](/runtime/connectors/change-the-code).

@@ -1,0 +1,4631 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Condense Runtime",
+  "description": "Condense Runtime builds and runs your real-time data pipelines on the message broker you choose: free to start, in your cloud or ours.",
+  "colors": {
+    "primary": "#0066F0",
+    "light": "#CCE2FF",
+    "dark": "#0043AF"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#17191C"
+    }
+  },
+  "fonts": {
+    "family": "Geist",
+    "source": "/fonts/Geist-Variable.woff2",
+    "format": "woff2"
+  },
+  "appearance": {
+    "default": "system"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "/"
+  },
+  "favicon": "/favicon.svg",
+  "icons": {
+    "library": "tabler"
+  },
+  "styling": {
+    "eyebrows": "section",
+    "codeblocks": "dark"
+  },
+  "metadata": {
+    "timestamp": true
+  },
+  "integrations": {
+    "posthog": {
+      "apiKey": "phc_S1q0yKp55jmR25EQWt8PqN3AM8MtW1LkYxA9dP2aJgc",
+      "apiHost": "https://eu.i.posthog.com",
+      "sessionRecording": false
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor",
+      "vscode",
+      "mcp",
+      "download-pdf"
+    ],
+    "display": "toc"
+  },
+  "navbar": {
+    "links": [],
+    "primary": {
+      "type": "button",
+      "label": "Start building free",
+      "href": "https://console.condense.zeliot.in/try-for-free?utm_source=docs&utm_medium=menu-button&utm_campaign=try-for-free-p1"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get started",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "runtime/get-started/what-is-condense-runtime",
+              "runtime/get-started/how-it-works",
+              "runtime/get-started/key-concepts",
+              "runtime/get-started/streaming-basics"
+            ]
+          },
+          {
+            "group": "Start building",
+            "pages": [
+              "runtime/get-started/first-hour",
+              "runtime/get-started/product-tour",
+              "runtime/get-started/sign-up-and-sign-in",
+              "runtime/get-started/build-your-first-pipeline",
+              "runtime/get-started/video-guides"
+            ]
+          },
+          {
+            "group": "Pricing and limits",
+            "pages": [
+              "runtime/get-started/pricing",
+              "runtime/get-started/plan-limits"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Build",
+        "groups": [
+          {
+            "group": "Pipelines and workspaces",
+            "pages": [
+              "runtime/build/overview",
+              "runtime/build/pipelines",
+              "runtime/build/create-a-workspace",
+              "runtime/build/clone-a-workspace"
+            ]
+          },
+          {
+            "group": "Brokers",
+            "pages": [
+              "runtime/build/brokers/overview",
+              "runtime/build/brokers/add-a-connection",
+              "runtime/build/brokers/broker-types",
+              "runtime/build/brokers/test-a-connection",
+              "runtime/build/brokers/manage-connections",
+              "runtime/build/brokers/use-your-existing-kafka",
+              "runtime/build/brokers/troubleshooting"
+            ]
+          },
+          {
+            "group": "Applications",
+            "pages": [
+              "runtime/build/applications/overview",
+              "runtime/build/applications/browser-ide",
+              "runtime/build/applications/connect-github-or-gitlab",
+              "runtime/build/applications/build-test-and-publish",
+              "runtime/build/applications/deploy-an-application",
+              "runtime/build/applications/environment-variables"
+            ]
+          },
+          {
+            "group": "Monitor",
+            "pages": [
+              "runtime/build/monitor/monitor-a-pipeline",
+              "runtime/build/monitor/runtime-alerts",
+              "runtime/build/monitor/email-alerts",
+              "runtime/build/monitor/troubleshoot-a-pipeline"
+            ]
+          },
+          {
+            "group": "Autoscaling",
+            "pages": [
+              "runtime/build/autoscaling/overview",
+              "runtime/build/autoscaling/how-insights-works",
+              "runtime/build/autoscaling/choose-what-it-reserves",
+              "runtime/build/autoscaling/what-insights-can-tell-you",
+              "runtime/build/autoscaling/accept-or-dismiss",
+              "runtime/build/autoscaling/nothing-to-recommend",
+              "runtime/build/autoscaling/limits-and-figures",
+              "runtime/build/autoscaling/best-practices",
+              "runtime/build/autoscaling/glossary"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Connectors",
+        "groups": [
+          {
+            "group": "Library",
+            "pages": [
+              "runtime/connectors/overview",
+              "runtime/connectors/find-a-connector",
+              "runtime/connectors/deploy-a-connector",
+              "runtime/connectors/change-the-code"
+            ]
+          },
+          {
+            "group": "Connector catalogue",
+            "pages": [
+              "runtime/connectors/catalog",
+              "runtime/connectors/scania",
+              "runtime/connectors/nats-to-mongodb",
+              "runtime/connectors/nats-to-apache-kafka",
+              "runtime/connectors/apache-kafka-to-nats"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Tutorials",
+        "groups": [
+          {
+            "group": "Tutorials and examples",
+            "pages": [
+              "runtime/tutorials/overview",
+              "runtime/tutorials/video-tutorials",
+              "runtime/tutorials/auto-twin",
+              "runtime/tutorials/spot-the-fraudster"
+            ]
+          },
+          {
+            "group": "Community",
+            "pages": [
+              "runtime/tutorials/showcase"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "AI",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "runtime/ai/overview",
+              "runtime/ai/docs-for-agents"
+            ]
+          },
+          {
+            "group": "Vapr",
+            "pages": [
+              "runtime/ai/vapr/what-is-vapr",
+              "runtime/ai/vapr/open-vapr",
+              "runtime/ai/vapr/application-lifecycle",
+              "runtime/ai/vapr/meet-the-agents",
+              "runtime/ai/vapr/build-a-draft-application",
+              "runtime/ai/vapr/deploy",
+              "runtime/ai/vapr/test",
+              "runtime/ai/vapr/monitor",
+              "runtime/ai/vapr/stay-in-control"
+            ]
+          },
+          {
+            "group": "Agents",
+            "pages": [
+              "runtime/ai/agents/overview",
+              "runtime/ai/agents/coding-agent",
+              "runtime/ai/agents/coding-agent-github"
+            ]
+          },
+          {
+            "group": "Condense MCP",
+            "pages": [
+              "runtime/ai/mcp/overview",
+              "runtime/ai/mcp/quickstart",
+              "runtime/ai/mcp/connect-your-ai-tool",
+              "runtime/ai/mcp/sign-in-and-approve-access",
+              "runtime/ai/mcp/verify-and-reconnect",
+              "runtime/ai/mcp/ask-condense-mcp",
+              "runtime/ai/mcp/tool-reference",
+              "runtime/ai/mcp/scope-and-permissions",
+              "runtime/ai/mcp/errors-and-troubleshooting",
+              "runtime/ai/mcp/faq"
+            ]
+          },
+          {
+            "group": "Manage MCP access",
+            "pages": [
+              "runtime/ai/mcp/your-connected-tools",
+              "runtime/ai/mcp/ai-governance",
+              "runtime/ai/mcp/allow-or-block-ai-tools",
+              "runtime/ai/mcp/security-and-data-handling"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Architecture",
+            "pages": [
+              "runtime/reference/architecture",
+              "runtime/reference/what-runs-inside",
+              "runtime/reference/supporting-services",
+              "runtime/reference/reliability-and-recovery"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "runtime/reference/work-from-your-own-code",
+              "runtime/reference/glossary"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Admin",
+        "groups": [
+          {
+            "group": "Your organization",
+            "pages": [
+              "runtime/admin/overview",
+              "runtime/admin/create-your-organization",
+              "runtime/admin/environments",
+              "runtime/admin/account-settings"
+            ]
+          },
+          {
+            "group": "Members and roles",
+            "pages": [
+              "runtime/admin/invite-members",
+              "runtime/admin/roles-and-permissions",
+              "runtime/admin/assign-roles"
+            ]
+          },
+          {
+            "group": "Plans and billing",
+            "pages": [
+              "runtime/admin/plans/overview",
+              "runtime/admin/plans/start-an-upgrade",
+              "runtime/admin/plans/upgrade-plan-window",
+              "runtime/admin/plans/who-can-upgrade",
+              "runtime/admin/plans/talk-to-sales",
+              "runtime/admin/plans/after-your-plan-changes",
+              "runtime/admin/plans/faq"
+            ]
+          },
+          {
+            "group": "Your own cloud",
+            "pages": [
+              "runtime/admin/your-cloud/bring-your-own-cloud",
+              "runtime/admin/your-cloud/cloud-marketplaces",
+              "runtime/admin/your-cloud/upgrade-a-deployment"
+            ]
+          },
+          {
+            "group": "Security and compliance",
+            "pages": [
+              "runtime/admin/security/security-model",
+              "runtime/admin/security/securing-kafka",
+              "runtime/admin/security/activity-auditor",
+              "runtime/admin/security/certifications",
+              "runtime/admin/security/iso-9001",
+              "runtime/admin/security/iso-27001",
+              "runtime/admin/security/soc-2",
+              "runtime/admin/security/architecture-packet"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "runtime/admin/support/get-help",
+              "runtime/admin/support/raise-a-ticket",
+              "runtime/admin/support/contact-sales"
+            ]
+          },
+          {
+            "group": "Legal",
+            "pages": [
+              "legal/overview",
+              "legal/end-user-license-agreement-eula",
+              "legal/terms-and-conditions",
+              "legal/terms-of-use",
+              "legal/privacy-policy",
+              "legal/usage-of-cookies",
+              "legal/support-terms"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Why Condense",
+        "groups": [
+          {
+            "group": "Why Condense Runtime",
+            "pages": [
+              "runtime/why-condense/what-it-solves",
+              "runtime/why-condense/features",
+              "runtime/why-condense/use-cases",
+              "runtime/why-condense/customer-stories",
+              "runtime/why-condense/performance-benchmark"
+            ]
+          },
+          {
+            "group": "Industries",
+            "pages": [
+              "runtime/why-condense/automotive-oem",
+              "runtime/why-condense/connected-mobility",
+              "runtime/why-condense/electric-vehicles",
+              "runtime/why-condense/airports-and-aviation"
+            ]
+          },
+          {
+            "group": "Compare",
+            "pages": [
+              "runtime/why-condense/compare/overview",
+              "runtime/why-condense/compare/how-we-compare",
+              "runtime/why-condense/compare/aiven-runtime",
+              "runtime/why-condense/compare/quix",
+              "runtime/why-condense/compare/decodable",
+              "runtime/why-condense/compare/estuary",
+              "runtime/why-condense/compare/databricks",
+              "runtime/why-condense/compare/aws-iot-core",
+              "runtime/why-condense/compare/azure-iot-hub",
+              "runtime/why-condense/compare/hivemq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "groups": [
+          {
+            "group": "Changelog",
+            "pages": [
+              "changelog"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Open console",
+          "icon": "terminal-2",
+          "href": "https://console.condense.zeliot.in"
+        },
+        {
+          "anchor": "Get help",
+          "icon": "lifebuoy",
+          "href": "/runtime/admin/support/get-help"
+        }
+      ]
+    }
+  },
+  "footer": {
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/realzeliot",
+      "x": "https://x.com/realzeliot",
+      "instagram": "https://www.instagram.com/zeliotofficial",
+      "youtube": "https://www.youtube.com/@zeliot_official",
+      "website": "https://www.condense.io"
+    },
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "Condense",
+            "href": "https://www.condense.io"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://www.condense.io/pricing"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog"
+          }
+        ]
+      },
+      {
+        "header": "Company",
+        "items": [
+          {
+            "label": "About",
+            "href": "https://www.zeliot.in/company/about-us"
+          },
+          {
+            "label": "Partner program",
+            "href": "https://www.zeliot.in/partners"
+          },
+          {
+            "label": "Contact us",
+            "href": "https://www.zeliot.in/contact"
+          }
+        ]
+      },
+      {
+        "header": "Resources",
+        "items": [
+          {
+            "label": "Blog",
+            "href": "https://www.zeliot.in/blog"
+          },
+          {
+            "label": "Developer blog",
+            "href": "https://www.zeliot.in/developer-blog"
+          },
+          {
+            "label": "eBooks",
+            "href": "https://www.zeliot.in/data-streaming-resources/ebooks"
+          },
+          {
+            "label": "Built with Condense",
+            "href": "https://www.zeliot.in/interactive-games-built-using-condense"
+          }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          {
+            "label": "Terms and conditions",
+            "href": "/legal/terms-and-conditions"
+          },
+          {
+            "label": "Privacy policy",
+            "href": "/legal/privacy-policy"
+          },
+          {
+            "label": "EULA",
+            "href": "/legal/end-user-license-agreement-eula"
+          },
+          {
+            "label": "Security",
+            "href": "/runtime/admin/security/security-model"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "metatags": {
+      "og:site_name": "Condense Runtime documentation"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/condense/v3.0.0/get-started/home",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/how-it-works",
+      "destination": "/runtime/get-started/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/key-concepts",
+      "destination": "/runtime/get-started/key-concepts",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/streaming-basics",
+      "destination": "/runtime/get-started/streaming-basics",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/first-hour",
+      "destination": "/runtime/get-started/first-hour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/spotlight/explore-condense",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/condense-guide/condense-console/sign-up-and-sign-in",
+      "destination": "/runtime/get-started/sign-up-and-sign-in",
+      "permanent": true
+    },
+    {
+      "source": "/overview/build-your-first-pipeline",
+      "destination": "/runtime/get-started/build-your-first-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/help-and-support/video-guide",
+      "destination": "/runtime/get-started/video-guides",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/billing-and-pricing/pricing-model",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/plan-limits",
+      "destination": "/runtime/get-started/plan-limits",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/build-overview",
+      "destination": "/runtime/build/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/pipelines",
+      "destination": "/runtime/build/pipelines",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/workspaces",
+      "destination": "/runtime/build/create-a-workspace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/clone-workspace",
+      "destination": "/runtime/build/clone-a-workspace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/broker-registry/overview",
+      "destination": "/runtime/build/brokers/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/broker-registry/add-a-connection",
+      "destination": "/runtime/build/brokers/add-a-connection",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/broker-registry/broker-types",
+      "destination": "/runtime/build/brokers/broker-types",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/broker-registry/test-connection",
+      "destination": "/runtime/build/brokers/test-a-connection",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/broker-registry/manage-connections",
+      "destination": "/runtime/build/brokers/manage-connections",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/broker-registry/troubleshooting",
+      "destination": "/runtime/build/brokers/troubleshooting",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/migrate",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/applications",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/custom-application/write-code-in-the-browser-ide",
+      "destination": "/runtime/build/applications/browser-ide",
+      "permanent": true
+    },
+    {
+      "source": "/github-private-version-control",
+      "destination": "/runtime/build/applications/connect-github-or-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/custom-application/build-test-and-deploy",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/deploy-custom",
+      "destination": "/runtime/build/applications/deploy-an-application",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/bulk-env",
+      "destination": "/runtime/build/applications/environment-variables",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/alerts/observability-and-alerts",
+      "destination": "/runtime/build/monitor/runtime-alerts",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/alerts/smtp-configuration",
+      "destination": "/runtime/build/monitor/email-alerts",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/monitor-pipeline",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/troubleshoot",
+      "destination": "/runtime/build/monitor/troubleshoot-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/overview",
+      "destination": "/runtime/build/autoscaling/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/how-insights-follows-your-connector",
+      "destination": "/runtime/build/autoscaling/how-insights-works",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/choose-what-your-connector-reserves",
+      "destination": "/runtime/build/autoscaling/choose-what-it-reserves",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/what-insights-can-tell-you",
+      "destination": "/runtime/build/autoscaling/what-insights-can-tell-you",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/accept-dismiss-or-set-your-own",
+      "destination": "/runtime/build/autoscaling/accept-or-dismiss",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/when-insights-has-nothing-to-say",
+      "destination": "/runtime/build/autoscaling/nothing-to-recommend",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/limits-and-figures",
+      "destination": "/runtime/build/autoscaling/limits-and-figures",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/best-practices-and-pitfalls",
+      "destination": "/runtime/build/autoscaling/best-practices",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/autoscaling/glossary",
+      "destination": "/runtime/build/autoscaling/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/library/overview",
+      "destination": "/runtime/connectors/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/library/find-a-connector",
+      "destination": "/runtime/connectors/find-a-connector",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/library/deploy-a-connector",
+      "destination": "/runtime/connectors/deploy-a-connector",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/library/change-the-code",
+      "destination": "/runtime/connectors/change-the-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/library/connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/examples-overview",
+      "destination": "/runtime/tutorials/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/demo-auto-twin",
+      "destination": "/runtime/tutorials/auto-twin",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/build-and-run/demo-fraudster",
+      "destination": "/runtime/tutorials/spot-the-fraudster",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/ai-tools/ai-overview",
+      "destination": "/runtime/ai/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/ai-tools/docs-for-agents",
+      "destination": "/runtime/ai/docs-for-agents",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/spotlight/ai-agents",
+      "destination": "/runtime/ai/vapr/what-is-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/open-vapr",
+      "destination": "/runtime/ai/vapr/open-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/overview",
+      "destination": "/runtime/ai/vapr/application-lifecycle",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/meet-the-agents",
+      "destination": "/runtime/ai/vapr/meet-the-agents",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/build-a-draft-app",
+      "destination": "/runtime/ai/vapr/build-a-draft-application",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/deploy-with-vapr",
+      "destination": "/runtime/ai/vapr/deploy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/test-your-application",
+      "destination": "/runtime/ai/vapr/test",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/monitor",
+      "destination": "/runtime/ai/vapr/monitor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr/stay-in-control",
+      "destination": "/runtime/ai/vapr/stay-in-control",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/ai-agents/getting-started",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/ai-agents/coding-agent",
+      "destination": "/runtime/ai/agents/coding-agent",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/ai-agents/coding-agent/github-integration",
+      "destination": "/runtime/ai/agents/coding-agent-github",
+      "permanent": true
+    },
+    {
+      "source": "/condense-mcp",
+      "destination": "/runtime/ai/mcp/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/quickstart",
+      "destination": "/runtime/ai/mcp/quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/connect-your-ai-tool",
+      "destination": "/runtime/ai/mcp/connect-your-ai-tool",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/sign-in-and-approve-access",
+      "destination": "/runtime/ai/mcp/sign-in-and-approve-access",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/verify-and-reconnect",
+      "destination": "/runtime/ai/mcp/verify-and-reconnect",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/ask-condense-mcp",
+      "destination": "/runtime/ai/mcp/ask-condense-mcp",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/tool-reference",
+      "destination": "/runtime/ai/mcp/tool-reference",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/scope-and-permissions",
+      "destination": "/runtime/ai/mcp/scope-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/errors-and-troubleshooting",
+      "destination": "/runtime/ai/mcp/errors-and-troubleshooting",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/ai-governance",
+      "destination": "/runtime/ai/mcp/ai-governance",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/security-and-data-handling",
+      "destination": "/runtime/ai/mcp/security-and-data-handling",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/faq",
+      "destination": "/runtime/ai/mcp/faq",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/your-connected-ai-tools",
+      "destination": "/runtime/ai/mcp/your-connected-tools",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/mcp/ai-access-management",
+      "destination": "/runtime/ai/mcp/allow-or-block-ai-tools",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/dev-tools/dev-overview",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/glossary",
+      "destination": "/runtime/reference/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/introduction-to-condense/condense-architecture-2",
+      "destination": "/runtime/reference/architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/introduction-to-condense/condense-architecture/detailed-component-breakdown-2",
+      "destination": "/runtime/reference/what-runs-inside",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/introduction-to-condense/condense-architecture/additional-services-2",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/reliability",
+      "destination": "/runtime/reference/reliability-and-recovery",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/spotlight/whats-new-in-3-0-0",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/admin-overview",
+      "destination": "/runtime/admin/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/create-org",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/environments",
+      "destination": "/runtime/admin/environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/account-settings",
+      "destination": "/runtime/admin/account-settings",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/condense-guide/condense-console/invite-members",
+      "destination": "/runtime/admin/invite-members",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/roles-and-permissions",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/assign-roles",
+      "destination": "/runtime/admin/assign-roles",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/overview",
+      "destination": "/runtime/admin/plans/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/where-to-start",
+      "destination": "/runtime/admin/plans/start-an-upgrade",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/upgrade-window",
+      "destination": "/runtime/admin/plans/upgrade-plan-window",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/who-can-upgrade",
+      "destination": "/runtime/admin/plans/who-can-upgrade",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/talk-to-sales",
+      "destination": "/runtime/admin/plans/talk-to-sales",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/after-the-upgrade",
+      "destination": "/runtime/admin/plans/after-your-plan-changes",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/plans-and-upgrading/faq",
+      "destination": "/runtime/admin/plans/faq",
+      "permanent": true
+    },
+    {
+      "source": "/spotlight/bring-your-own-cloud",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/byoc-marketplaces",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/upgrade-byoc",
+      "destination": "/runtime/admin/your-cloud/upgrade-a-deployment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/security-and-compliance/security-model",
+      "destination": "/runtime/admin/security/security-model",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/security-and-compliance/activity-auditor",
+      "destination": "/runtime/admin/security/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/security-and-compliance/certifications-and-data-privacy",
+      "destination": "/runtime/admin/security/certifications",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/certifications/iso-9001-2015",
+      "destination": "/runtime/admin/security/iso-9001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/certifications/iso-iec-27001-2022",
+      "destination": "/runtime/admin/security/iso-27001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/certifications/aicpa-soc-2",
+      "destination": "/runtime/admin/security/soc-2",
+      "permanent": true
+    },
+    {
+      "source": "/aicpa-soc-2",
+      "destination": "/runtime/admin/security/soc-2",
+      "permanent": true
+    },
+    {
+      "source": "/iso-iec-27001-2022",
+      "destination": "/runtime/admin/security/iso-27001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/security-and-compliance/security-and-architecture-packet",
+      "destination": "/runtime/admin/security/architecture-packet",
+      "permanent": true
+    },
+    {
+      "source": "/help-and-support/reach-out-to-support",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/raise-ticket",
+      "destination": "/runtime/admin/support/raise-a-ticket",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/admin/contact-sales",
+      "destination": "/runtime/admin/support/contact-sales",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/security-and-compliance/legal-and-terms",
+      "destination": "/legal/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/legal/support-terms",
+      "destination": "/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/legal/terms-of-use",
+      "destination": "/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/legal/usage-of-cookies",
+      "destination": "/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/spotlight/building-streaming-pipelines",
+      "destination": "/runtime/why-condense/what-it-solves",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/features",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/who-uses",
+      "destination": "/runtime/why-condense/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/customers",
+      "destination": "/runtime/why-condense/customer-stories",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/performance",
+      "destination": "/runtime/why-condense/performance-benchmark",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/understanding-Condense/industry/automotive-oem",
+      "destination": "/runtime/why-condense/automotive-oem",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/understanding-Condense/industry/connected-mobility",
+      "destination": "/runtime/why-condense/connected-mobility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/understanding-Condense/industry/electric-vehicle",
+      "destination": "/runtime/why-condense/electric-vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/understanding-Condense/industry/airport-and-aviation",
+      "destination": "/runtime/why-condense/airports-and-aviation",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/compare",
+      "destination": "/runtime/why-condense/compare/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/compare-method",
+      "destination": "/runtime/why-condense/compare/how-we-compare",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-aiven-runtime",
+      "destination": "/runtime/why-condense/compare/aiven-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-quix",
+      "destination": "/runtime/why-condense/compare/quix",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-decodable",
+      "destination": "/runtime/why-condense/compare/decodable",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-estuary",
+      "destination": "/runtime/why-condense/compare/estuary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-databricks",
+      "destination": "/runtime/why-condense/compare/databricks",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-hivemq",
+      "destination": "/runtime/why-condense/compare/hivemq",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-aws-iot",
+      "destination": "/runtime/why-condense/compare/aws-iot-core",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/get-started/vs-azure-iot",
+      "destination": "/runtime/why-condense/compare/azure-iot-hub",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/understanding-Condense/what-is-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/vapr-ai/what-is-vapr",
+      "destination": "/runtime/ai/vapr/what-is-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/security-and-compliance/access-control-list",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/2.4.1/social-media",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/2.getting-started",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/certifications/iso-27001-2013",
+      "destination": "https://docs.zeliot.in/condense/certifications/iso-27001-2013",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/certifications/iso-9001-2015",
+      "destination": "https://docs.zeliot.in/condense/certifications/iso-9001-2015",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-app-getting-started/pipelines",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/pipelines",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/bring-your-own-cloud-byoc",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment/bring-your-own-cloud-byoc",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/bring-your-own-cloud-byoc/deployment-from-aws-marketplace",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment/bring-your-own-cloud-byoc/deployment-from-aws-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/bring-your-own-cloud-byoc/deployment-from-azure-marketplace",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment/bring-your-own-cloud-byoc/deployment-from-azure-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/bring-your-own-cloud-byoc/deployment-from-gcp-marketplace",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment/bring-your-own-cloud-byoc/deployment-from-gcp-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/activity-auditor",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/alert-utility",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/alert-utility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/applications",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/applications",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/campaigns",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/campaigns",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/condense-support",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/condense-support",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/connectors",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/features-of-condense-app",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/features-of-condense-app",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/glossary",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/kafka-topics",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/kafka-topics",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/ksqldb",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/ksqldb",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/private-version-control",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/private-version-control",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/resource-utilization",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/resource-utilization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/role-based-access-control-rbac",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/role-based-access-control-rbac",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/schema-registry",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/schema-registry",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/settings",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/settings",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/split-utility",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/split-utility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/sso-single-sign-on-creating-an-account-logging-into-the-condense-app",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/sso-single-sign-on-creating-an-account-logging-into-the-condense-app",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/transforms",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/transforms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/workspace-trust-in-openvscode-server",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/workspace-trust-in-openvscode-server",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-app-getting-started/workspaces",
+      "destination": "https://docs.zeliot.in/condense/condense-app-getting-started/workspaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/condense-upgradation-faq",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment/upgrade/condense-upgradation-faq",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/linking-environment",
+      "destination": "https://docs.zeliot.in/condense/linking-environment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/condense-deployment/upgrade",
+      "destination": "https://docs.zeliot.in/condense/condense-deployment/upgrade",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/connectors-in-condense",
+      "destination": "https://docs.zeliot.in/condense/connectors-in-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/connectors-in-condense/available-connectors",
+      "destination": "https://docs.zeliot.in/condense/connectors-in-condense/available-connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/connectors-in-condense/upcoming-connectors",
+      "destination": "https://docs.zeliot.in/condense/connectors-in-condense/upcoming-connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/fully-managed-kafka/kafka-administration",
+      "destination": "https://docs.zeliot.in/condense/fully-managed-kafka/kafka-administration",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/fully-managed-kafka/kafka-connect",
+      "destination": "https://docs.zeliot.in/condense/fully-managed-kafka/kafka-connect",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/fully-managed-kafka/kafka-management",
+      "destination": "https://docs.zeliot.in/condense/fully-managed-kafka/kafka-management",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/fully-managed-kafka/schema-registry",
+      "destination": "https://docs.zeliot.in/condense/fully-managed-kafka/schema-registry",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/fully-managed-kafka/securing-kafka",
+      "destination": "https://docs.zeliot.in/condense/fully-managed-kafka/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/fully-managed-kafka/streaming-implified",
+      "destination": "https://docs.zeliot.in/condense/fully-managed-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/before-you-begin",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/components-and-services-within-the-kubernetes-cluster",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/condense-architecture/components-and-services-within-the-kubernetes-cluster",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/condense-architecture",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/condense-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/condense-architecture/additional-services",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/condense-architecture/additional-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/condense-architecture/detailed-component-breakdown",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/condense-architecture/detailed-component-breakdown",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/condense-use-cases",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/condense-use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/faqs",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/features-of-condense",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/features-of-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/key-benefits-of-condense",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/key-benefits-of-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/what-is-condense",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/what-is-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/introduction-to-condense/why-condense",
+      "destination": "https://docs.zeliot.in/condense/introduction-to-condense/why-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/legal/end-user-license-agreement-eula",
+      "destination": "https://docs.zeliot.in/condense/legal/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/legal/privacy-policy",
+      "destination": "https://docs.zeliot.in/condense/legal/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/legal/support-terms",
+      "destination": "https://docs.zeliot.in/condense/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/legal/terms-and-conditions",
+      "destination": "https://docs.zeliot.in/condense/legal/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/legal/terms-of-use",
+      "destination": "https://docs.zeliot.in/condense/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/legal/usage-of-cookies",
+      "destination": "https://docs.zeliot.in/condense/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/overview/condense-documentation",
+      "destination": "https://docs.zeliot.in/condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/security",
+      "destination": "https://docs.zeliot.in/condense/security",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/social-media",
+      "destination": "https://docs.zeliot.in/condense/marketing-assets/social-media",
+      "permanent": true
+    },
+    {
+      "source": "/condense/legacy/wallpapers",
+      "destination": "https://docs.zeliot.in/condense/marketing-assets/wallpapers",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/apis/device-connector-apis",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/apis/device-connector-apis",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/apis/kafka-management-apis",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/apis/kafka-management-apis",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/apis/prometheus-apis",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/apis/prometheus-apis",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/certifications/iso-27001-2013",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/certifications/iso-27001-2013",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/certifications/iso-9001-2015",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/certifications/iso-9001-2015",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-app-getting-started",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-app-getting-started",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-app-getting-started/features-of-condense-app",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-app-getting-started/features-of-condense-app",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-app-getting-started/glossary",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-app-getting-started/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-app-getting-started/sso-single-sign-on-creating-an-account-logging-into-the-condense-app",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-app-getting-started/sso-single-sign-on-creating-an-account-logging-into-the-condense-app",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-app-getting-started/video-guide",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-app-getting-started/video-guide",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-console/create-your-organization",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-console/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-console/deploy-environments",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-console/deploy-environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-console/invite-members",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-console/invite-members",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-console/link-environments",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-console/link-environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-console/roles-and-permissions",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-console/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core/create-your-workspace",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core/create-your-workspace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core/deploy-a-custom-transform",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core/deploy-a-custom-transform",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core/deploy-an-input-connector",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core/deploy-an-input-connector",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core/deploy-an-output-connector",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core/deploy-an-output-connector",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core/monitor-grafana",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core/monitor-grafana",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/condense-guide/condense-core/understand-and-assign-roles",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/condense-guide/condense-core/understand-and-assign-roles",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/applications",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/applications",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/connectors",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/connectors-in-condense/custom-connectors",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/connectors/connectors-in-condense/custom-connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/connectors/available-connectors",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/connectors/available-connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/connectors/connectors-in-condense",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/connectors/connectors-in-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/connectors/connectors-in-condense/upcoming-connectors",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/connectors/connectors-in-condense/upcoming-connectors",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/deep-dive",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/pipelines",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/pipelines",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/deep-dive/transforms",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/deep-dive/transforms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka/kafka-administration",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/kafka-administration",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka/kafka-connect",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/kafka-connect",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka/kafka-management",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/kafka-management",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka/kafka-topics",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/kafka-topics",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka/schema-registry",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/schema-registry",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/fully-managed-kafka/securing-kafka",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/future-roadmap-and-development/whats-coming",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/future-roadmap-and-development/whats-coming",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/future-roadmap-and-development/whats-planned",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/future-roadmap-and-development/whats-planned",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/condense-architecture",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/condense-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/condense-architecture/additional-services",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/condense-architecture/additional-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/condense-architecture/components-and-services-within-the-kubernetes-cluster",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/condense-architecture/components-and-services-within-the-kubernetes-cluster",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/condense-architecture/detailed-component-breakdown",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/condense-architecture/detailed-component-breakdown",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/condense-use-cases",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/condense-use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/faqs",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/features-of-condense",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/features-of-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/introduction-to-condense",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/introduction-to-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/key-benefits-of-condense",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/key-benefits-of-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/what-is-condense",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/what-is-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/whats-new-in-v2-4-0",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/whats-new-in-v2.4.0",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/getting-started/why-condense",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/getting-started/why-condense",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/help-and-support/book-a-meeting",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/help-and-support/book-a-meeting",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/help-and-support/contact-sales",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/help-and-support/contact-sales",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/help-and-support/how-to-raise-a-ticket",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/help-and-support/how-to-raise-a-ticket",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/help-and-support/reach-out-via-email",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/help-and-support/reach-out-via-email",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/legal/end-user-license-agreement-eula",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/legal/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/legal/privacy-policy",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/legal/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/legal/support-terms",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/legal/terms-and-conditions",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/legal/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/legal/terms-of-use",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/legal/usage-of-cookies",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/other-features/activity-auditor",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/other-features/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/other-features/campaigns",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/other-features/campaigns",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/other-features/private-version-control",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/other-features/private-version-control",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/other-features/resource-utilization",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/other-features/resource-utilization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/other-features/settings",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/other-features/settings",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/other-features/workspace-trust-in-openvscode-server",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/other-features/workspace-trust-in-openvscode-server",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/build-your-first-pipeline",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/build-your-first-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/condense-upgradation-faq",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/upgrade/condense-upgradation-faq",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/deployment-from-aws-marketplace",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/deployment-from-aws-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/deployment-from-azure-marketplace",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/deployment-from-azure-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/deployment-from-gcp-marketplace",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/deployment-from-gcp-marketplace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/upgrade",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/upgrade",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/what-is-byoc",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/what-is-byoc",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/byoc/zeliots-cloud",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/byoc/zeliots-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/kafka-administration",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/fully-managed-kafka/kafka-administration",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/kafka-connect",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/fully-managed-kafka/kafka-connect",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/kafka-management",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/fully-managed-kafka/kafka-management",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/kafka-topics",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/kafka-topics",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/ksqldb",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/fully-managed-kafka/ksqldb",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/overview",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/fully-managed-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/schema-registry",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/fully-managed-kafka/schema-registry",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/fully-managed-kafka/securing-kafka",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/fully-managed-kafka/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/help-and-support",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/help-and-support",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/industry-use-cases",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/industry-use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/overview/roles-and-governance",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/overview/roles-and-governance",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/release-notes/july-2024-release",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/release-notes/july-2024-release",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/release-notes/june-2024-release",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/release-notes/june-2024-release",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/security",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/security",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/utilities/alert-utility",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/utilities/alert-utility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.0/utilities/split-utility",
+      "destination": "https://docs.zeliot.in/condense/v2.4.0/utilities/split-utility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/ai-agents/coding-agent/git-lab-integration",
+      "destination": "/runtime/ai/agents/coding-agent",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/apis/device-connector-apis",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/apis/kafka-management-apis",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/apis/prometheus-apis",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/certifications/iso-27001-2013",
+      "destination": "/runtime/admin/security/iso-27001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/certifications/iso-9001-2015",
+      "destination": "/runtime/admin/security/iso-9001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/condense-app-getting-started",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/demo-workspaces",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/features-of-condense-app",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/glossary",
+      "destination": "/runtime/reference/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/guided-tour",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/sso-single-sign-on-creating-an-account-logging-into-the-condense-app",
+      "destination": "/runtime/get-started/sign-up-and-sign-in",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-app/video-guide",
+      "destination": "/runtime/get-started/video-guides",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/create-your-organization",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/deploy-environments",
+      "destination": "/runtime/admin/environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/invite-members",
+      "destination": "/runtime/admin/invite-members",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/link-environments",
+      "destination": "/runtime/admin/environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/organization-management/creating-an-organization",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/organization-management/overview",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-console/roles-and-permissions",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core/create-your-workspace",
+      "destination": "/runtime/build/create-a-workspace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core/deploy-a-custom-transform",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core/deploy-an-input-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core/deploy-an-output-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core/monitor-grafana",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/condense-guide/condense-core/understand-and-assign-roles",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/applications",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/amazon-sqs-stream-input",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/amazons3-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/apache-kafka-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/apache-kafka-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/azure-blob-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/azure-events-hub-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/azure-events-hub-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/big-query-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/click-house-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/couchbase-outpurt-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/data-simulator-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/elastic-search-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/firebase-firestore-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/firebase-firestore-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/google-cloud-pubsub-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/google-cloud-pubsub-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/google-cloud-spanner-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/google-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/ibm-mq-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/ibm-mq-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/itriangle-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/jimi-concox-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/kinesis-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/kinesis-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/microsoft-sql-server-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/mongo-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/mongo-output",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/mysql-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/mysql-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/postgresql-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/postgresql-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/rabbitmq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/rabbitmq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/rio-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/sftp-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/snowflake-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/teltonika-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/available-connectors/volvo-trucks-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/connectors-in-condense",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/overview",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/connectors/upcoming-connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/pipelines",
+      "destination": "/runtime/build/pipelines",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/deep-dive/transforms",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/kafka-administration",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/kafka-connect",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/kafka-management",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/kafka-topics",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/ksqidb",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/schema-registry",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/condense-architecture",
+      "destination": "/runtime/reference/architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/condense-architecture/additional-services",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/condense-architecture/components-and-services-within-the-kubernetes-cluster",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/condense-architecture/detailed-component-breakdown",
+      "destination": "/runtime/reference/what-runs-inside",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/condense-use-cases",
+      "destination": "/runtime/why-condense/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/faqs",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/features-of-condense",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/introduction-to-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/key-benefits-of-condense",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/try-for-free/demo-workspaces/auto-twin",
+      "destination": "/runtime/tutorials/auto-twin",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/try-for-free/demo-workspaces/spot-the-fraudster",
+      "destination": "/runtime/tutorials/spot-the-fraudster",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/try-for-free/overview",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/try-for-free/trial-experience",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/what-is-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/whats-new-in-v2.4.1",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/getting-started/why-condense",
+      "destination": "/runtime/why-condense/what-it-solves",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/help-and-support/book-a-meeting",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/help-and-support/contact-sales",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/help-and-support/how-to-raise-a-ticket",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/help-and-support/reach-out-via-email",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/legal/end-user-license-agreement-eula",
+      "destination": "/legal/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/legal/privacy-policy",
+      "destination": "/legal/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/legal/support-terms",
+      "destination": "/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/legal/terms-and-conditions",
+      "destination": "/legal/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/legal/terms-of-use",
+      "destination": "/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/legal/usage-of-cookies",
+      "destination": "/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/marketing-assets/social-media",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/other-features/activity-auditor",
+      "destination": "/runtime/admin/security/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/other-features/campaigns",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/other-features/private-version-control",
+      "destination": "/runtime/build/applications/connect-github-or-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/other-features/resource-utilization",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/other-features/settings",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/other-features/workspace-trust-in-openvscode-server",
+      "destination": "/runtime/build/applications/browser-ide",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/build-your-first-pipeline",
+      "destination": "/runtime/get-started/build-your-first-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/deployment-from-aws-marketplace",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/deployment-from-azure-marketplace",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/deployment-from-gcp-marketplace",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/overview",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/upgrade",
+      "destination": "/runtime/admin/your-cloud/upgrade-a-deployment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/upgrade/condense-upgradation-faq",
+      "destination": "/runtime/admin/your-cloud/upgrade-a-deployment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/what-is-byoc",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/byoc/zeliots-cloud",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/consumer-group",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-administration/access-control-lists",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-administration/overview",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-administration/users-and-role-management",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-administration/users-and-role-management/resource-management",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-connect",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-management",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/kafka-topics",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/ksqldb",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/overview",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/schema-registry",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/help-and-support",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/industry-use-cases",
+      "destination": "/runtime/why-condense/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/overview/roles-and-governance",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/release-notes/july-2024-release",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/release-notes/june-2024-release",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/roadmap/whats-coming",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/roadmap/whats-planned",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/security",
+      "destination": "/runtime/admin/security/security-model",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/utilities/alert-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.1/utilities/split-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/ai-agents/coding-agent",
+      "destination": "/runtime/ai/agents/coding-agent",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/ai-agents/coding-agent/github-integration",
+      "destination": "/runtime/ai/agents/coding-agent-github",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/ai-agents/grafana-monitoring-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/ai-agents/kafka-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/ai-agents/kubernetes-monitoring-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/ai-agents/overview",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/apis/device-connector-apis",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/apis/kafka-management-apis",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/apis/prometheus-apis",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/billing-and-pricing/pricing-model",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/certifications/iso-27001-2013",
+      "destination": "/runtime/admin/security/iso-27001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/certifications/iso-9001-2015",
+      "destination": "/runtime/admin/security/iso-9001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started/demo-workspaces",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started/features-of-condense-app",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started/glossary",
+      "destination": "/runtime/reference/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started/guided-tour",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started/sso-single-sign-on-creating-an-account-logging-into-the-condense-app",
+      "destination": "/runtime/get-started/sign-up-and-sign-in",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-app-getting-started/video-guide",
+      "destination": "/runtime/get-started/video-guides",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/billing-and-pricing/flat-pricing",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/billing-and-pricing/frequently-asked-questions",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/billing-and-pricing/pricing-calculator",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/billing-and-pricing/tiered-pricing",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/create-your-organization",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/deploy-environments",
+      "destination": "/runtime/admin/environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/invite-members",
+      "destination": "/runtime/admin/invite-members",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/link-environments",
+      "destination": "/runtime/admin/environments",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/organization-management/creating-an-organization",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/organization-management/joining-an-organization",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/organization-management/overview",
+      "destination": "/runtime/admin/create-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-console/roles-and-permissions",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core/create-your-workspace",
+      "destination": "/runtime/build/create-a-workspace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core/deploy-a-custom-transform",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core/deploy-an-input-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core/deploy-an-output-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core/monitor-grafana",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/condense-guide/condense-core/understand-and-assign-roles",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/applications",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/amazon-sqs-stream-input",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/apache-kafka-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/apache-kafka-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/azure-blob-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/azure-events-hubs-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/azure-events-hubs-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/big-query-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/click-house-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/couchbase-outpurt-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/data-simulator",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/elastic-search",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/firebase-firesstore-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/firebase-firesstore-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/google-cloud-pub-sub",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/google-cloud-pub-sub-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/google-cloud-spanner-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/google-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/http-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/http-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/i-triangle",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/ibm-mq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/ibm-mq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/jimi-concox",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/kinesis-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/kinesis-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/microsoft-sql-server",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/mongo-db-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/mongo-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/mqtt-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/mysql-input-sore",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/mysql-output-sore",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/postgressql-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/postgressql-input-store/mqtt-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/postgressql-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/rabbitmq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/rabbitmq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/rio",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/s3",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/sftp",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/snowflake",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/teltonika-input-telematics-device",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/available-connectors/volvo-trucks-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/clone-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/connectors/connectors-in-condense/upcoming-connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/pipelines",
+      "destination": "/runtime/build/pipelines",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/deep-dive/transforms",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/kafka-administration",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/kafka-connect",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/kafka-management",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/kafka-topics",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/ksqldb",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/schema-registry",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/accessing-status-of-your-build",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/build-a-custom-transform-service-using-code-editor",
+      "destination": "/runtime/build/applications/browser-ide",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/connecting-with-github",
+      "destination": "/runtime/build/applications/connect-github-or-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/create-a-workspace",
+      "destination": "/runtime/build/create-a-workspace",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/deploy-your-build",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/select-a-custom-transform-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/select-an-input-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/fundamentals/getting-set-up/select-an-output-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/future-roadmap-and-development/whats-coming",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/future-roadmap-and-development/whats-planned",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/condense-architecture",
+      "destination": "/runtime/reference/architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/condense-architecture/additional-services",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/condense-architecture/components-and-services-within-the-kubernetes-cluster",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/condense-architecture/detailed-component-breakdown",
+      "destination": "/runtime/reference/what-runs-inside",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/condense-use-cases",
+      "destination": "/runtime/why-condense/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/faqs",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/features-of-condense",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/introduction-to-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/key-benefits-of-condense",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/try-for-free/demo-workspaces",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/try-for-free/demo-workspaces/auto-twin",
+      "destination": "/runtime/tutorials/auto-twin",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/try-for-free/demo-workspaces/spot-the-fraudster",
+      "destination": "/runtime/tutorials/spot-the-fraudster",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/try-for-free/evaluation-limits",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/try-for-free/faq",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/try-for-free/guided-walkthrough",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/what-is-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/getting-started/why-condense",
+      "destination": "/runtime/why-condense/what-it-solves",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/help-and-support/book-a-meeting",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/help-and-support/contact-sales",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/help-and-support/how-to-raise-a-ticket",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/help-and-support/reach-out-via-email",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/legal/end-user-license-agreement-eula",
+      "destination": "/legal/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/legal/privacy-policy",
+      "destination": "/legal/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/legal/support-terms",
+      "destination": "/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/legal/terms-and-conditions",
+      "destination": "/legal/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/legal/terms-of-use",
+      "destination": "/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/legal/usage-of-cookies",
+      "destination": "/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/other-features/activity-auditor",
+      "destination": "/runtime/admin/security/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/other-features/campaigns",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/other-features/private-version-control",
+      "destination": "/runtime/build/applications/connect-github-or-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/other-features/resource-utilization",
+      "destination": "/runtime/build/monitor/monitor-a-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/other-features/settings",
+      "destination": "/runtime/why-condense/features",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/other-features/workspace-trust-in-openvscode-server",
+      "destination": "/runtime/build/applications/browser-ide",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/build-your-first-pipeline",
+      "destination": "/runtime/get-started/build-your-first-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/deployment-from-aws-marketplace",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/deployment-from-azure-marketplace",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/deployment-from-gcp-marketplace",
+      "destination": "/runtime/admin/your-cloud/cloud-marketplaces",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/overview",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/upgrade",
+      "destination": "/runtime/admin/your-cloud/upgrade-a-deployment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/upgrade/condense-upgradation-faq",
+      "destination": "/runtime/admin/your-cloud/upgrade-a-deployment",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/what-is-byoc",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/byoc/zeliots-cloud",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/consumer-group",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-administration/access-control-lists",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-administration/overview",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-administration/users-and-role-management",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-administration/users-and-role-management/resource-management",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-connect",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-management",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/kafka-topics",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/ksqldb",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/overview",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/schema-registry",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/help-and-support",
+      "destination": "/runtime/admin/support/get-help",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/industry-use-cases",
+      "destination": "/runtime/why-condense/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/overview/roles-and-governance",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/release-notes/july-2024-release",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/release-notes/june-2024-release",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/security",
+      "destination": "/runtime/admin/security/security-model",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/utilities/alert-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.4.2/utilities/split-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/ai-agents/coding-agent-2",
+      "destination": "/runtime/ai/agents/coding-agent",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/ai-agents/coding-agent/github-integration",
+      "destination": "/runtime/ai/agents/coding-agent-github",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/ai-agents/grafana-monitoring-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/ai-agents/kafka-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/ai-agents/kubernetes-monitoring-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/billing-and-pricing/pricing-model",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/build-pipeline/connect-any-source",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/certifications/iso-9001-2015",
+      "destination": "/runtime/admin/security/iso-9001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/custom-application/build-test-and-deploy",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/custom-application/github-and-private-version-control",
+      "destination": "/runtime/build/applications/connect-github-or-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/custom-application/write-code-in-the-browser-ide",
+      "destination": "/runtime/build/applications/browser-ide",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/data-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/amazon-sqs-stream-input",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/apache-kafka-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/apache-kafka-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/azure-blob-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/azure-events-hubs-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/azure-events-hubs-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/big-query-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/click-house-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/couchbase-outpurt-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/data-simulator",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/elastic-search",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/firebase-firesstore-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/firebase-firesstore-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/google-cloud-pub-sub",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/google-cloud-pub-sub-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/google-cloud-spanner-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/google-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/http-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/http-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/i-triangle",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/ibm-mq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/ibm-mq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/jimi-concox",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/kinesis-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/kinesis-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/microsoft-sql-server",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/mongo-db-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/mongo-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/mqtt-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/mysql-input-sore",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/mysql-output-sore",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/postgressql-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/postgressql-input-store/mqtt-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/postgressql-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/rabbitmq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/rabbitmq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/rio",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/s3",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/scania-cloud-input",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/sftp",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/snowflake",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/teltonika-input-telematics-device",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/available-connectors/volvo-trucks-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/clone-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/connectors-in-condense",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/deep-dive/connectors/deploy-input-output-connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/kafka-administration",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/kafka-connect",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/kafka-management",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/kafka-topics",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/ksqldb",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/schema-registry",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/help-and-support/video-guide",
+      "destination": "/runtime/get-started/video-guides",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/introduction-to-condense/condense-architecture-2",
+      "destination": "/runtime/reference/architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/introduction-to-condense/condense-architecture/additional-services-2",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/introduction-to-condense/condense-architecture/detailed-component-breakdown-2",
+      "destination": "/runtime/reference/what-runs-inside",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/legal/end-user-license-agreement-eula",
+      "destination": "/legal/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/legal/privacy-policy",
+      "destination": "/legal/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/legal/support-terms",
+      "destination": "/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/legal/terms-and-conditions",
+      "destination": "/legal/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/legal/terms-of-use",
+      "destination": "/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/legal/usage-of-cookies",
+      "destination": "/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/merge-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/overview/build-your-first-pipeline-2",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/access-control-list",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/activity-auditor",
+      "destination": "/runtime/admin/security/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/certifications-and-data-privacy",
+      "destination": "/runtime/admin/security/certifications",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/legal-and-terms",
+      "destination": "/legal/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/security-and-architecture-packet",
+      "destination": "/runtime/admin/security/architecture-packet",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/security-and-compliance/security-model",
+      "destination": "/runtime/admin/security/security-model",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/splity-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/spotlight/ai-agents",
+      "destination": "/runtime/ai/vapr/what-is-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/spotlight/bring-your-own-cloud",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/spotlight/building-streaming-pipelines",
+      "destination": "/runtime/why-condense/what-it-solves",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/spotlight/explore-condense",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/spotlight/whats-new-in-v2",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/transform/transforms",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/understanding-Condense/industry/airport-and-aviation",
+      "destination": "/runtime/why-condense/airports-and-aviation",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/understanding-Condense/industry/automotive-oem",
+      "destination": "/runtime/why-condense/automotive-oem",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/understanding-Condense/industry/connected-mobility",
+      "destination": "/runtime/why-condense/connected-mobility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/understanding-Condense/industry/electric-vehicle",
+      "destination": "/runtime/why-condense/electric-vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/understanding-Condense/what-is-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.5.0/vapr-ai/what-is-vapr",
+      "destination": "/runtime/ai/vapr/what-is-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/ai-agents/coding-agent",
+      "destination": "/runtime/ai/agents/coding-agent",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/ai-agents/coding-agent/github-integration",
+      "destination": "/runtime/ai/agents/coding-agent-github",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/ai-agents/getting-started",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/ai-agents/grafana-monitoring-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/ai-agents/kafka-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/ai-agents/kubernetes-monitoring-agent",
+      "destination": "/runtime/ai/agents/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/alerts/observability-and-alerts",
+      "destination": "/runtime/build/monitor/runtime-alerts",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/alerts/smtp-configuration",
+      "destination": "/runtime/build/monitor/email-alerts",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/billing-and-pricing/pricing-model",
+      "destination": "/runtime/get-started/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/build-pipeline/connect-any-source",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/certifications/aicpa-soc-2",
+      "destination": "/runtime/admin/security/soc-2",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/certifications/iso-9001-2015",
+      "destination": "/runtime/admin/security/iso-9001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/certifications/iso-iec-27001-2022",
+      "destination": "/runtime/admin/security/iso-27001",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/condense-guide/condense-console/invite-members",
+      "destination": "/runtime/admin/invite-members",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/custom-application/build-test-and-deploy",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/custom-application/github-and-private-version-control",
+      "destination": "/runtime/build/applications/connect-github-or-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/custom-application/write-code-in-the-browser-ide",
+      "destination": "/runtime/build/applications/browser-ide",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/data-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/amazon-sqs-stream-input",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/apache-kafka-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/apache-kafka-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/azure-blob-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/azure-events-hubs-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/azure-events-hubs-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/big-query-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/click-house-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/couchbase-outpurt-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/data-simulator",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/elastic-search",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/firebase-firesstore-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/firebase-firesstore-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/google-cloud-pub-sub",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/google-cloud-pub-sub-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/google-cloud-spanner-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/google-storage-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/http-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/http-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/i-triangle",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/ibm-mq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/ibm-mq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/jimi-concox",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/kinesis-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/kinesis-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/microsoft-sql-server",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/mongo-db-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/mongo-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/mqtt-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/mqtt-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/mysql-input-sore",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/mysql-output-sore",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/postgressql-input-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/postgressql-output-store",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/rabbitmq-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/rabbitmq-output-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/rio",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/s3",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/scania-cloud-input",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/sftp",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/snowflake",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/teltonika-input-telematics-device",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/available-connectors/volvo-trucks-input-stream",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/clone-connector",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/connectors-in-condense",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/deep-dive/connectors/deploy-input-output-connectors",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/kafka-administration",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/kafka-connect",
+      "destination": "/runtime/connectors/catalog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/kafka-management",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/kafka-topics",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/ksqldb",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/schema-registry",
+      "destination": "/runtime/build/brokers/use-your-existing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/fully-managed-kafka/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/help-and-support/video-guide",
+      "destination": "/runtime/get-started/video-guides",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/introduction-to-condense/condense-architecture-2",
+      "destination": "/runtime/reference/architecture",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/introduction-to-condense/condense-architecture/additional-services-2",
+      "destination": "/runtime/reference/supporting-services",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/introduction-to-condense/condense-architecture/detailed-component-breakdown-2",
+      "destination": "/runtime/reference/what-runs-inside",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/legal/end-user-license-agreement-eula",
+      "destination": "/legal/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/legal/privacy-policy",
+      "destination": "/legal/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/legal/support-terms",
+      "destination": "/legal/support-terms",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/legal/terms-and-conditions",
+      "destination": "/legal/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/legal/terms-of-use",
+      "destination": "/legal/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/legal/usage-of-cookies",
+      "destination": "/legal/usage-of-cookies",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/merge-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/overview/build-your-first-pipeline-2",
+      "destination": "/runtime/build/applications/build-test-and-publish",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/access-control-list",
+      "destination": "/runtime/admin/roles-and-permissions",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/activity-auditor",
+      "destination": "/runtime/admin/security/activity-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/certifications-and-data-privacy",
+      "destination": "/runtime/admin/security/certifications",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/legal-and-terms",
+      "destination": "/legal/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/securing-kafka",
+      "destination": "/runtime/admin/security/securing-kafka",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/security-and-architecture-packet",
+      "destination": "/runtime/admin/security/architecture-packet",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/security-and-compliance/security-model",
+      "destination": "/runtime/admin/security/security-model",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/splity-utility",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/spotlight/ai-agents",
+      "destination": "/runtime/ai/vapr/what-is-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/spotlight/bring-your-own-cloud",
+      "destination": "/runtime/admin/your-cloud/bring-your-own-cloud",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/spotlight/building-streaming-pipelines",
+      "destination": "/runtime/why-condense/what-it-solves",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/spotlight/explore-condense",
+      "destination": "/runtime/get-started/product-tour",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/spotlight/whats-new-in-2-6-0",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/transform/transforms",
+      "destination": "/runtime/build/applications/overview",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/understanding-Condense/industry/airport-and-aviation",
+      "destination": "/runtime/why-condense/airports-and-aviation",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/understanding-Condense/industry/automotive-oem",
+      "destination": "/runtime/why-condense/automotive-oem",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/understanding-Condense/industry/connected-mobility",
+      "destination": "/runtime/why-condense/connected-mobility",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/understanding-Condense/industry/electric-vehicle",
+      "destination": "/runtime/why-condense/electric-vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/understanding-Condense/what-is-condense",
+      "destination": "/runtime/get-started/what-is-condense-runtime",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v2.6.0/vapr-ai/what-is-vapr",
+      "destination": "/runtime/ai/vapr/what-is-vapr",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/overview",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/install",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/sign-in",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/concepts",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/quickstart",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/environments-and-workspaces",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/deploy-and-move",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/monitor",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/manage",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/command-reference",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/targeting-and-configuration",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/output-and-scripting",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    },
+    {
+      "source": "/condense/v3.0.0/cli/troubleshooting",
+      "destination": "/runtime/reference/work-from-your-own-code",
+      "permanent": true
+    }
+  ]
+}

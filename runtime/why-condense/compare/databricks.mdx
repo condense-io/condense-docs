@@ -1,0 +1,58 @@
+---
+title: "Condense Runtime compared with Databricks"
+sidebarTitle: "Databricks"
+description: "How Condense Runtime and Databricks split streaming work: real-time operational pipelines on any message broker in your cloud, and lakehouse analytics."
+---
+
+Databricks is a lakehouse platform; its Structured Streaming runs streaming jobs with the same Spark APIs used for batch, and Lakeflow pipelines manage them. Condense Runtime runs real-time operational pipelines on Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue. You can use both: Condense Runtime acts on events as they arrive, and Databricks analyzes them at scale.
+
+## The short answer
+
+| Choose Condense Runtime for | Choose Databricks for |
+| --- | --- |
+| Acting on events as they arrive: routing, enriching and alerting. | Analytics, data engineering and machine learning on large history. |
+| Connecting vehicles, devices and operational systems. | Lakehouse tables and SQL over everything you keep. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="Operational pipelines on any broker" icon="server">
+    Use ready-made connectors from the [Library](/runtime/connectors/overview), or your own.
+  </Card>
+  <Card title="Your own logic in the pipeline" icon="code">
+    Add your own code without running a Spark cluster for every stream. See [Applications](/runtime/build/applications/overview).
+  </Card>
+  <Card title="Runs in your cloud account" icon="cloud">
+    We manage the platform. See [Bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud).
+  </Card>
+  <Card title="Vapr" icon="sparkles">
+    Drafts, deploys and load tests pipelines with your approval. See [Vapr](/runtime/ai/vapr/application-lifecycle).
+  </Card>
+</Columns>
+
+## Where Databricks fits better
+
+- Large-scale analytics and machine learning on lakehouse data.
+- One set of Spark APIs for batch and streaming, including a real-time mode with latency as low as five milliseconds.
+
+## How they work together
+
+There are two ways to get the data into Databricks:
+
+- **Through object storage.** Send processed events to object storage with a connector you build in the [browser IDE](/runtime/build/applications/browser-ide), where Databricks Auto Loader picks them up. Good for building lakehouse tables in batches.
+- **Straight from Kafka.** Databricks Structured Streaming reads the Kafka topics in Condense Runtime directly, using a Kafka user with read access. Good when Databricks needs the events as they arrive.
+
+## Sources
+
+- Databricks Structured Streaming concepts, docs.databricks.com, read 8 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Library" icon="plug-connected" href="/runtime/connectors/overview">
+    Ready-made connectors you deploy or change.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

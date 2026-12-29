@@ -1,0 +1,94 @@
+---
+title: "Condense Runtime features"
+sidebarTitle: "All features"
+description: "Every Condense Runtime feature in the order you use it: connect, process, add your code, deploy, monitor and scale, build with AI, run in your cloud."
+keywords: ["Condense Runtime features", "connectors", "transforms", "browser IDE", "alerts", "autoscaling", "Vapr", "Condense MCP", "bring your own cloud"]
+---
+
+Jump to a stage. Each feature links to the page that explains it in full.
+
+<div className="cds-flow">
+
+1. [Connect](#connect-your-data)
+2. [Your code](#write-your-own-logic)
+3. [Deploy](#deploy-and-organize)
+4. [Monitor and scale](#monitor-and-scale)
+5. [AI](#build-with-ai)
+6. [Terminal](#work-from-your-terminal)
+7. [Your cloud and security](#run-it-in-your-cloud-safely)
+
+</div>
+
+## Connect your data
+
+Bring data in from where it is produced and send it where it is used, without writing a connector.
+
+- **Library.** Ready-made connectors you deploy in a few clicks, or open as code and change. Their code is open on GitHub. See the [Library](/runtime/connectors/overview).
+- **Broker Registry.** Save the connection to each message broker once, test it before you save, and copy its details into a connector's settings when you deploy. It supports Kafka managed by Condense, Apache Kafka you run yourself, Confluent Cloud, NATS JetStream, and the embedded NATS JetStream broker that comes with Condense. See [Broker Registry](/runtime/build/brokers/overview).
+- **Your existing Kafka.** Keep it. Your topics, schemas and access control lists stay where they are. See [Use your existing Kafka](/runtime/build/brokers/use-your-existing-kafka).
+
+## Write your own logic
+
+Write your own transform and run it like any other part of the pipeline.
+
+- **Applications.** Your own code, published as a transform, an input connector or an output connector. See [Applications](/runtime/build/applications/overview).
+- **Browser IDE.** Create an application from a Git repository, write and test the code in the browser, and build it into a container image. See [Write code in the browser IDE](/runtime/build/applications/browser-ide).
+- **GitHub and GitLab.** Keep your code in GitHub, or in a private, self-hosted GitLab connected with OAuth 2.0. See [Connect GitHub or GitLab](/runtime/build/applications/connect-github-or-gitlab).
+- **Versions and rollback.** Publish each build as a version, deploy the one you want and roll back when needed. See [Build, test and publish](/runtime/build/applications/build-test-and-publish).
+- **Environment variables in bulk.** Upload many at once from a JSON file, review, validate and export them. See [Upload environment variables in bulk](/runtime/build/applications/environment-variables).
+
+## Deploy and organize
+
+Put the pieces together and keep each project separate.
+
+- **Workspaces.** One per project or team, with its own members. Clone a workspace to start from a setup that already works. See [Create a workspace](/runtime/build/create-a-workspace) and [Clone a workspace](/runtime/build/clone-a-workspace).
+- **Pipelines.** The live map of a workspace: every deployed connector and transform, the topics that join them, and their status. See [Pipelines](/runtime/build/pipelines).
+- **Deploy your way.** On the canvas, or by asking Vapr. See [Build your first pipeline](/runtime/get-started/build-your-first-pipeline).
+- **Example pipelines.** Auto Twin, a connected-vehicle twin, and Spot the Fraudster, which flags suspicious payments, open in the product tour with their sample repositories. See [Examples and guides](/runtime/tutorials/overview).
+
+## Monitor and scale
+
+See what every part is doing, hear about problems, and pay only for the capacity you use.
+
+- **Pipeline monitoring.** The status, logs, resource use, alerts and environment variables of each connector and transform, and start, stop or edit from the same place. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline).
+- **Alerts.** On CPU, memory, consumer lag and more, with the threshold and duration you choose. They appear in the app, and by email once you connect your own mail server. See [Runtime alerts](/runtime/build/monitor/runtime-alerts).
+- **Your own mail server.** Send alert emails through your own SMTP server. See [Send alert emails from your own mail server](/runtime/build/monitor/email-alerts).
+- **Autoscaling.** Condense adds and removes copies of your custom connector as the load changes. See [Autoscaling](/runtime/build/autoscaling/overview).
+- **Insights.** Tells you when the CPU and memory a connector reserves no longer fit what it uses, so you stop paying for idle capacity and avoid out-of-memory restarts. Apply a recommendation in one click. See [What Insights can tell you](/runtime/build/autoscaling/what-insights-can-tell-you).
+- **Troubleshooting.** Start from what you see, then check status, logs, lag and settings to find the part that fails. See [Troubleshoot a pipeline](/runtime/build/monitor/troubleshoot-a-pipeline).
+
+## Build with AI
+
+Let agents do the work while you approve each step, or bring the AI tool you already use.
+
+- **Vapr.** Describe the application you want. Vapr stays with it from the first idea to a deployed, tested application, in one conversation, and opens with one click on every page of Core. See [Vapr](/runtime/ai/vapr/application-lifecycle).
+- **Specialist agents.** The Coding Agent builds and tests, the Pipeline Agent deploys, the Testing Agent proves it works end to end and the Monitoring Agent watches it run. See [Meet the agents](/runtime/ai/vapr/meet-the-agents).
+- **Condense MCP.** Connect Claude, ChatGPT, Cursor, GitHub Copilot, Gemini CLI, Codex and other AI tools, and ask about your pipelines, connectors, logs and metrics in plain words. It offers 17 tools. See [Condense MCP](/runtime/ai/mcp/overview).
+- **AI governance.** Choose what AI tools may do in each environment, and pause, resume or disconnect any connection. See [AI Governance](/runtime/ai/mcp/ai-governance).
+- **Docs for agents.** llms.txt, a Markdown copy of every page and a docs MCP server. See [Use these docs from an AI agent](/runtime/ai/docs-for-agents).
+
+## Work from your terminal
+
+- **Any Kafka client.** Your own code can read and write your topics with a Kafka user of its own. See [Work from your own code](/runtime/reference/work-from-your-own-code).
+
+## Run it in your cloud, safely
+
+- **Bring your own cloud.** Every part of Condense Runtime runs in your own AWS, Microsoft Azure or Google Cloud account, with your data kept there, while Condense manages the platform. See [Bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud).
+- **Cloud marketplaces.** Deploy from the AWS, Azure or Google Cloud marketplace with your own cloud account. See [Deploy from a cloud marketplace](/runtime/admin/your-cloud/cloud-marketplaces).
+- **Upgrades you approve.** New versions reach a deployment in your cloud only after you approve, with a way to roll back. See [Upgrade a BYOC deployment](/runtime/admin/your-cloud/upgrade-a-deployment).
+- **Roles and permissions.** Organization roles in the Console, environment roles, and workspace roles in Core. Invite members and set their access before they sign up. See [Roles and permissions](/runtime/admin/roles-and-permissions).
+- **Activity Auditor.** Who did what in workspaces, pipelines, connectors and more. See [Activity Auditor](/runtime/admin/security/activity-auditor).
+- **Certifications.** ISO/IEC 27001:2022, ISO 9001:2015 and SOC 2. A security and architecture packet is available under NDA for your vendor review. See [Certifications and data privacy](/runtime/admin/security/certifications).
+- **Reliability.** Kafka kept available across zones, an uptime target, backups and a recovery process. See [Reliability](/runtime/reference/reliability-and-recovery).
+- **Support.** Raise a ticket from Core, email the support team or book a call. See [Get help](/runtime/admin/support/get-help).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="How it works" icon="route" href="/runtime/get-started/how-it-works">
+    The same features as one flow: how a source becomes a running pipeline, step by step.
+  </Card>
+  <Card title="4. Pricing" icon="receipt" href="/runtime/get-started/pricing">
+    Free to start, Hobby for solo developers, Team for growing teams, Enterprise priced for you.
+  </Card>
+</Columns>

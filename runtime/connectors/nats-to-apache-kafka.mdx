@@ -1,0 +1,60 @@
+---
+title: "NATS to Apache Kafka connector"
+sidebarTitle: "NATS to Apache Kafka"
+description: "Stream NATS messages into Apache Kafka topics: every setting for the NATS source and the Kafka destination."
+keywords: ["NATS to Apache Kafka", "NATS to Apache Kafka connector", "Condense connector"]
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=Q4bX8FP_tfQ" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/Q4bX8FP_tfQ/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">NATS to Apache Kafka</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Streams messages from NATS into external Apache Kafka topics for downstream processing. This is an **output** connector: it sends data out of your pipeline.
+
+## Before you start
+
+- You need the Environment Admin or Maintainer role to deploy a connector. See [Deploy a connector](/runtime/connectors/deploy-a-connector).
+- If you saved your broker in [Broker Registry](/runtime/build/brokers/overview), you can copy its details from there.
+
+## Settings
+
+The connector asks for a **Title** first: the name it has in your pipeline. In the deployment panel, the info icon next to each field explains what it expects.
+
+### Where it reads from (NATS)
+
+| Setting | Required | Example shown in the field |
+| --- | --- | --- |
+| NATS URL | Yes | `nats://localhost:4222` |
+| NATS Client Name | No | |
+| Stream Name | Yes | |
+| Stream Subjects | Yes | `orders.>` |
+| Consumer Name | Yes | |
+| NATS Authentication Mechanism | Yes | a list to choose from |
+| NATS TLS Enabled | Yes | a list to choose from |
+| NATS TLS Insecure Skip Verify | No | a list to choose from |
+| Batch Max Messages | No | `1000` |
+| NATS Deliver Policy | No | a list to choose from |
+
+### Where it writes to (Apache Kafka)
+
+| Setting | Required | Example shown in the field |
+| --- | --- | --- |
+| Kafka Bootstrap Servers | Yes | `broker1:9092,broker2:9092` |
+| Kafka Topic | Yes | |
+| Kafka TLS Enabled | Yes | a list to choose from |
+| Kafka TLS Insecure Skip Verify | No | a list to choose from |
+| Kafka Security Protocol | Yes | a list to choose from |
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy a connector" icon="rocket" href="/runtime/connectors/deploy-a-connector">
+    Open its card, fill in the settings and run it in your pipeline.
+  </Card>
+  <Card title="Change a connector's code" icon="code" href="/runtime/connectors/change-the-code">
+    Open it as your own application, change it and publish it.
+  </Card>
+</Columns>

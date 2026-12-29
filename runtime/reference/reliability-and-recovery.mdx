@@ -1,0 +1,74 @@
+---
+title: "Reliability, uptime and recovery"
+sidebarTitle: "Reliability and recovery"
+description: "How Condense Runtime keeps Kafka available across zones and regions, what it targets for uptime, what is backed up, and how recovery works."
+---
+
+In Condense Runtime, the loss of one node or one zone does not take Kafka down. This page covers the uptime target, how Kafka is spread across zones and regions, what is backed up and how messages are delivered.
+
+## Uptime
+
+<Columns cols={2}>
+  <Card title="99.95%" className="cds-stat">
+    Condense Runtime targets 99.95% uptime, for deployments in your own cloud and in ours.
+  </Card>
+  <Card title="3 zones" className="cds-stat">
+    Kafka runs on a node pool spread across three availability zones in a region.
+  </Card>
+</Columns>
+
+## Kafka is spread across availability zones
+
+Condense Runtime runs Kafka in KRaft mode (controller nodes manage the cluster metadata) on a dedicated node pool spread across three availability zones in a region. Node affinity and pod anti-affinity rules keep critical Kafka instances on separate nodes, so the loss of one node or one zone does not take Kafka down.
+
+## A second region for disaster recovery
+
+Kafka MirrorMaker 2 replicates your data to a Kafka cluster in a second region. It runs in one of two ways:
+
+<Columns cols={2}>
+  <Card title="One way" icon="arrow-right">
+    The second region is a standby that holds a copy of the data and takes over if the first region is lost.
+  </Card>
+  <Card title="Both ways" icon="arrows-exchange">
+    Both regions take traffic and stay in sync, and either one can carry everything if the other fails.
+  </Card>
+</Columns>
+
+## Backup
+
+Condense backs up:
+
+- The data in your Kafka topics.
+- Your schemas and configuration.
+- Your applications.
+
+For long retention, Kafka storage can be offloaded to your own Amazon S3, Google Cloud Storage or Azure Blob Storage buckets.
+
+## How messages are delivered
+
+<Columns cols={1}>
+  <Card title="At least once" icon="circle-check" horizontal>
+    Every message is delivered. After a failure, a message can arrive more than once, so make your consumers safe to run twice on the same message.
+  </Card>
+  <Card title="In order within a partition" icon="list-check" horizontal>
+    Messages with the same key go to the same partition and arrive in the order they were sent.
+  </Card>
+  <Card title="A dead-letter topic" icon="alert-triangle" horizontal>
+    A message that fails processing goes to a dead-letter topic instead of blocking the pipeline, so you can look at it later.
+  </Card>
+</Columns>
+
+## Who does what with bring your own cloud
+
+With [bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud), your data, storage and network stay in your account and under your policies, while we manage the platform, monitoring, upgrades and scaling. Backup and recovery therefore depend on both: your cloud account settings and the platform.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Performance and scale" icon="activity" href="/runtime/why-condense/performance-benchmark">
+    See what our 24-hour benchmark measured.
+  </Card>
+  <Card title="Bring your own cloud" icon="cloud" href="/runtime/admin/your-cloud/bring-your-own-cloud">
+    See what you own and what Condense manages.
+  </Card>
+</Columns>

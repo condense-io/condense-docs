@@ -1,0 +1,659 @@
+---
+title: "Connected mobility"
+description: "How connected mobility teams use Condense Runtime to ingest, process and act in real time on events from vehicles, drivers, fleets, apps and IoT devices."
+sidebarTitle: "Connected mobility"
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=paxKkKb6vJc" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/paxKkKb6vJc/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Why connected mobility companies need a vertical data platform</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Connected mobility links vehicles, drivers, fleets, mobile applications, IoT devices, infrastructure, enterprise systems and third-party mobility services. Together they generate a constant stream of events that you must ingest, process, correlate and act on in real time.
+
+<Frame>
+  ![Connected truck linked to OTA and vFOTA, an OEM war room, event-driven applications, connected solutions and BYOC deployment](/images/connected-mobility/connected-truck-linked-to-ota-and-vfota-an-oem-war-room-even.png)
+</Frame>
+
+Condense Runtime is a real-time data streaming and application platform for connected mobility. It adds mobility-specific connectors, protocols, integrations and application building blocks to streaming, processing, deployment, observability, governance and operations, all in one platform.
+
+You can build and operate mobility solutions for fleet operations, asset tracking, vehicle health, predictive maintenance, EV operations, rental and leasing, shared mobility, public transport and custom real-time applications.
+
+## Why real-time matters in connected mobility
+
+Connected mobility runs on continuous streams of vehicle, driver, asset and operational events. Capturing them is only the first step. They must also pass through processing, business logic, enterprise integrations and application workflows before anyone can act.
+
+For example, consider a panic-button event:
+
+<div className="cds-flow">
+
+1. Vehicle
+2. Telematics Device
+3. Data Ingestion
+4. Event Processing
+5. Business Logic
+6. Enterprise Integration
+7. Application Orchestration
+8. Operational Action
+
+</div>
+
+When each stage is implemented using a separate technology or service, the event can accumulate latency and operational dependencies before the final action is triggered.
+
+Condense provides a common real-time event foundation across these stages. Data can be connected, processed, enriched, orchestrated, and delivered to applications within the same platform.
+
+## A unified platform for connected mobility
+
+Condense supports the connected mobility lifecycle in four stages:
+
+```mermaid
+flowchart LR
+  n0["Connect"] --> n1["Process"] --> n2["Build"] --> n3["Deploy & Scale"]
+```
+
+### Connect
+
+Ingest real-time data from:
+
+<div className="cds-chips">
+
+- Vehicles
+- Fleets
+- Telematics devices
+- Mobile applications
+- IoT devices
+- Enterprise systems
+- Mobility infrastructure
+- Charging infrastructure
+- Third-party mobility ecosystems
+- Existing event streams
+
+</div>
+
+Condense combines general-purpose data connectivity with mobility-specific connectors, protocols, and integrations.
+
+### Process
+
+Transform, enrich, and orchestrate streaming data to create events that can drive operational workflows and mobility applications.
+
+Processing can include:
+
+<div className="cds-chips">
+
+- Filtering
+- Transformation
+- Normalization
+- Enrichment
+- Event routing
+- Event correlation
+- Business rules
+- Domain-specific transformations
+- Real-time orchestration
+
+</div>
+
+### Build
+
+Build mobility services and event-driven applications on top of the same streaming foundation.
+
+Examples include:
+
+<div className="cds-chips">
+
+- Fleet operations
+- Asset tracking
+- Public transport solutions
+- Rental management
+- Shared mobility
+- EV operations
+- Vehicle health applications
+- Predictive maintenance
+- Real-time analytics
+- Custom mobility services
+
+</div>
+
+### Deploy & scale
+
+Deploy Condense in the customer's cloud environment and scale workloads as data volume and application demand grow.
+
+The platform provides built-in capabilities for:
+
+<div className="cds-chips">
+
+- Deployment
+- Scaling
+- Observability
+- Governance
+- Automation
+- Application operations
+- Platform operations
+- Reliability
+
+</div>
+
+## Connected mobility architecture
+
+A connected mobility implementation can bring multiple sources into one real-time event foundation:
+
+```mermaid
+flowchart LR
+  c0["Condense<br/>Connect<br/>Managed Kafka<br/>Process<br/>Build<br/>Deploy & Scale<br/>Observe & Govern"]
+  s1["Vehicles"] --> c0
+  s2["Fleets"] --> c0
+  s3["Mobile Apps"] --> c0
+  s4["IoT Devices"] --> c0
+  s5["Enterprise Systems"] --> c0
+  s6["Infrastructure"] --> c0
+  c0 --> o1["Operations"]
+  c0 --> o2["Analytics"]
+  c0 --> o3["Applications"]
+```
+
+Multiple mobility applications can share the same event foundation instead of each building its own ingestion and processing stack.
+
+## Connected mobility use cases
+
+### Fleet operations and command center
+
+Condense can provide a real-time foundation for fleet operations by continuously processing events from vehicles, drivers, assets, and trips.
+
+Applications can provide visibility into:
+
+<div className="cds-chips">
+
+- Vehicles
+- Drivers
+- Assets
+- Trips
+- Utilization
+- Alerts
+- Operational KPIs
+
+</div>
+
+The resulting events can drive command-center applications and operational workflows.
+
+### Real-time asset tracking and visibility
+
+Track vehicles, containers, and mobile assets using continuously updated location and telemetry data.
+
+Typical capabilities include:
+
+<div className="cds-chips">
+
+- Real-time tracking
+- Geofencing
+- Route monitoring
+- ETA prediction
+- Location intelligence
+- Asset utilization
+- Movement monitoring
+
+</div>
+
+A typical flow is:
+
+```mermaid
+flowchart TD
+  n0["Asset / Vehicle"] --> n1["Location Event"] --> n2["Condense"] --> n3["Mobility Application"]
+  n2 -.- n2s0("Geofence")
+  n2 -.- n2s1("Route Monitoring")
+  n2 -.- n2s2("ETA")
+  n2 -.- n2s3("Location Intelligence")
+```
+
+### Predictive maintenance and asset health
+
+Connected assets continuously generate health, diagnostic, and operating-condition events.
+
+Condense can process these events to support:
+
+<div className="cds-chips">
+
+- Asset health monitoring
+- Diagnostics
+- Utilization analysis
+- Maintenance signals
+- Predictive maintenance workflows
+- Downtime reduction
+
+</div>
+
+Real-time processing allows maintenance applications to act on current asset conditions rather than relying only on periodic data extraction.
+
+### Mobility intelligence and analytics
+
+Streaming data can be transformed into actionable mobility intelligence across:
+
+<div className="cds-chips">
+
+- Operations
+- Customer behavior
+- Asset utilization
+- Efficiency metrics
+- Fleet performance
+- Mobility trends
+
+</div>
+
+Condense can process events before delivering them to analytics platforms, applications, and storage systems.
+
+### EV operations and energy management
+
+Connected electric vehicles and charging infrastructure introduce additional real-time data requirements.
+
+Condense can support workloads involving:
+
+<div className="cds-chips">
+
+- EV fleet monitoring
+- Charging infrastructure visibility
+- Battery analytics
+- Charging optimization
+- Energy consumption insights
+- Charging events
+- Vehicle and charger state
+
+</div>
+
+The same streaming foundation can connect vehicle, battery, charger, and enterprise events.
+
+### Rental, leasing, and shared mobility
+
+Mobility businesses require real-time coordination between vehicles, customers, applications, and operational systems.
+
+Condense can support:
+
+<div className="cds-chips">
+
+- Vehicle rental workflows
+- Leasing operations
+- Subscription services
+- Shared mobility
+- Asset utilization
+- Vehicle availability
+- Operational automation
+- Customer-facing mobility applications
+
+</div>
+
+## Mobility ecosystem
+
+Connected mobility depends on more than a streaming engine. Organizations also need domain-specific connectivity and capabilities for vehicles, telematics devices, IoT sensors, infrastructure, applications, and enterprise systems.
+
+Condense extends its streaming foundation with a mobility ecosystem.
+
+```mermaid
+flowchart TD
+  p0["Condense"] --> c0["Core Streaming Foundation"]
+  p0 --> e0["Mobility Ecosystem"]
+  c0 --- c1["Kafka<br/>Runtime<br/>Processing<br/>Operations"]
+  e0 --- e1["Connectors<br/>Protocols<br/>Integrations<br/>Building Blocks<br/>Applications"]
+```
+
+The core platform provides the common event foundation, while the mobility ecosystem provides specialized capabilities required for individual mobility workloads.
+
+### Mobility-ready connectivity
+
+The ecosystem can connect:
+
+<div className="cds-chips">
+
+- Vehicles
+- Telematics devices
+- IoT sensors
+- Mobile applications
+- Charging infrastructure
+- Enterprise applications
+- Third-party mobility platforms
+
+</div>
+
+This reduces the need to create and maintain every mobility integration independently.
+
+### Pre-built mobility building blocks
+
+Condense provides or can incorporate domain-specific building blocks for:
+
+<div className="cds-chips">
+
+- Fleet operations
+- Asset tracking
+- Geofencing
+- Predictive maintenance
+- Driver analytics
+- EV operations
+- Compliance workflows
+- Mobility integrations
+
+</div>
+
+These building blocks can be combined with custom processing and applications.
+
+## Application development
+
+Mobility applications frequently combine real-time events with domain-specific business logic.
+
+Condense provides an integrated development environment for building custom processing and application workloads on top of the streaming platform.
+
+Applications can use:
+
+<div className="cds-chips">
+
+- Custom transforms
+- Event-driven microservices
+- Mobility-specific building blocks
+- APIs
+- Enterprise integrations
+
+</div>
+
+The [Coding Agent](/runtime/ai/agents/coding-agent) can help you generate application logic and event-driven microservices.
+
+This allows teams to move from a real-time event to a deployable mobility application without creating a separate application infrastructure stack.
+
+## Development and runtime
+
+A connected mobility application requires more than source-code development. It also needs a runtime capable of deploying, scaling, observing, and managing the application after it is built.
+
+Condense integrates development and runtime capabilities so that mobility applications can move through their lifecycle within the same platform:
+
+<div className="cds-flow">
+
+1. Develop
+2. Test
+3. Deploy
+4. Scale
+5. Observe
+6. Operate
+
+</div>
+
+This reduces the separation between streaming infrastructure and the applications that consume and act on the stream.
+
+## Scale and operations
+
+Mobility workloads can change significantly as fleets grow, vehicle populations increase, new data sources are introduced, or applications experience demand spikes.
+
+Condense provides operational capabilities for:
+
+<div className="cds-chips">
+
+- Workload scaling
+- Platform monitoring
+- Application monitoring
+- Pipeline observability
+- Governance
+- Automation
+- Deployment management
+- Runtime management
+- Diagnostics
+- Reliability management
+
+</div>
+
+Condense targets **99.95% uptime** for production workloads.
+
+## BYOC deployment
+
+Condense follows a Bring Your Own Cloud model, allowing organizations to run the platform within their own cloud environment.
+
+Supported deployment environments include:
+
+- AWS
+- Microsoft Azure
+- Google Cloud
+
+The BYOC model allows organizations to retain control over:
+
+<div className="cds-chips">
+
+- Data
+- Governance
+- Security
+- Compliance
+- Cloud infrastructure
+- Data residency
+
+</div>
+
+Condense manages the platform while the customer's data and workloads remain within the customer's environment.
+
+## Deployment
+
+A complete production-ready Condense platform can be deployed through supported cloud marketplaces or on-premises infrastructure in approximately **1 to 2 hours**.
+
+## Without Condense
+
+Building a connected mobility platform independently can require separate technologies for:
+
+<div className="cds-chips">
+
+- Vehicle integrations
+- Telematics connectivity
+- IoT ingestion
+- Mobile applications
+- Charging infrastructure
+- Event streaming
+- Stream processing
+- Workflow orchestration
+- Analytics
+- Application development
+- Deployment
+- Observability
+- Operations
+
+</div>
+
+Every new asset type, partner integration, application, or data source can introduce additional development and maintenance requirements.
+
+This creates a fragmented architecture:
+
+```mermaid
+flowchart TD
+  s1["Vehicles"] --> i1["Custom Integration"]
+  s2["IoT"] --> i2["Custom Integration"]
+  s3["Mobile Apps"] --> i3["Custom Integration"]
+  i1 --> p1["Streaming Platform"]
+  i2 --> p1
+  i3 --> p1
+  p1 --> p2["Processing Stack"] --> p3["Application Platform"] --> p4["Operations Tools"]
+```
+
+## The Condense approach
+
+Condense brings these capabilities into a common platform:
+
+| Requirement | Condense approach |
+| --- | --- |
+| Mobility connectivity | Mobility-ready connectors, protocols, and integrations |
+| Event streaming | Managed streaming on Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue |
+| Event processing | Real-time transforms and processing |
+| Mobility workflows | Pre-built mobility building blocks |
+| Application development | Integrated development environment and custom microservices |
+| AI-assisted development | Coding Agent |
+| Deployment | Managed deployment in the customer's environment |
+| Scaling | Built-in scaling capabilities |
+| Observability | Integrated platform and application observability |
+| Governance | Built-in governance and access controls |
+| Operations | Centralized platform and application operations |
+
+The result is one platform for building, deploying, and operating connected mobility services.
+
+## Connected mobility lifecycle
+
+Condense can support mobility workloads from data generation through operational action:
+
+<div className="cds-flow">
+
+1. Data Sources
+2. Connect
+3. Stream
+4. Process
+5. Enrich
+6. Orchestrate
+7. Build Applications
+8. Deploy
+9. Scale & Observe
+10. Operational Action
+
+</div>
+
+This model allows organizations to use the same real-time foundation across multiple mobility services.
+
+## Mobility services that can be built with Condense
+
+Organizations can use Condense to build:
+
+<div className="cds-chips">
+
+- Fleet management platforms
+- Fleet command centers
+- Real-time tracking systems
+- Asset monitoring platforms
+- Geofencing systems
+- Predictive maintenance solutions
+- Driver analytics applications
+- EV fleet management
+- Charging and energy management
+- Rental platforms
+- Leasing platforms
+- Shared mobility services
+- Public transport solutions
+- Mobility analytics
+- Custom event-driven mobility applications
+
+</div>
+
+## Production references
+
+Condense has been used for large-scale mobility and commercial-vehicle workloads.
+
+VECV, a commercial vehicle maker, moved from IBM Event Streams to Condense. Its deployment processes data from more than 250,000 connected vehicles and unified six data sources with two-way synchronization.
+
+Another Condense deployment powers intelligent mining operations by processing data from vehicles, cameras, and sensors through specialized transforms for AI-driven fleet management.
+
+Together they show the same streaming foundation running in different mobility and asset-intensive settings.
+
+## Why connected mobility organizations choose Condense
+
+<Columns cols={2}>
+  <Card title="Unified platform">
+    Replace fragmented tools and technologies with a common platform for building, operating, and scaling connected mobility services.
+  </Card>
+  <Card title="Mobility ecosystem">
+    Use pre-built connectors, protocols, integrations, and industry-specific capabilities across vehicles, fleets, assets, devices, infrastructure, and mobility services.
+  </Card>
+  <Card title="Pre-built applications and accelerators">
+    Accelerate delivery with ready-to-use capabilities for fleet operations, asset tracking, vehicle health, rental management, EV operations, and real-time analytics.
+  </Card>
+  <Card title="Faster deployment">
+    Deploy a production-ready Condense platform through supported cloud marketplaces or on-premises infrastructure in approximately 1 to 2 hours.
+  </Card>
+  <Card title="Data control">
+    Run Condense in the customer's cloud environment while retaining control over data, governance, security, and compliance.
+  </Card>
+  <Card title="Reliability">
+    Security, observability and governance controls, and a 99.95% uptime target for production mobility operations.
+  </Card>
+</Columns>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="What is a connected mobility platform?">
+
+A connected mobility platform is a technology foundation that enables organizations to collect, process, and act on real-time data from vehicles, drivers, assets, IoT devices, enterprise systems, and mobility services. It can power fleet management, vehicle tracking, predictive maintenance, EV operations, rental and shared mobility, and mobility analytics.
+
+</Accordion>
+<Accordion title="Why is real-time data important in connected mobility?">
+
+Real-time data allows organizations to respond to operational events such as vehicle faults, route deviations, maintenance signals, safety incidents, and customer requests as they occur. This can improve operational efficiency, customer experience, asset utilization, and decision-making.
+
+</Accordion>
+<Accordion title="What are common connected mobility use cases?">
+
+Common use cases include fleet operations, command centers, real-time asset tracking, geofencing, route monitoring, predictive maintenance, driver analytics, EV fleet management, charging optimization, rental and leasing operations, shared mobility, and mobility intelligence.
+
+</Accordion>
+<Accordion title="How does Condense accelerate connected mobility development?">
+
+Condense combines real-time streaming with mobility-ready connectors, integrations, building blocks, processing capabilities, application development, deployment, scaling, observability, and operations in one platform.
+
+</Accordion>
+<Accordion title="Can Condense connect vehicles and other mobility data sources?">
+
+Yes. Condense can ingest data from vehicles, fleets, telematics devices, IoT devices, mobile applications, enterprise systems, infrastructure, charging systems, and third-party mobility ecosystems.
+
+</Accordion>
+<Accordion title="Can Condense support EV operations?">
+
+Yes. Condense can provide the streaming foundation for EV fleet monitoring, charging infrastructure visibility, battery analytics, charging optimization, and energy consumption workloads.
+
+</Accordion>
+<Accordion title="Can Condense support rental, leasing, and shared mobility?">
+
+Yes. The platform can support rental, leasing, subscription, and shared mobility workflows, including vehicle availability, utilization, tracking, and operational automation.
+
+</Accordion>
+<Accordion title="Can Condense be deployed in the customer's cloud?">
+
+Yes. Condense uses a BYOC model that allows organizations to deploy the platform within AWS, Azure, or Google Cloud while maintaining control over their data, governance, security, and compliance.
+
+</Accordion>
+<Accordion title="What technologies are required to build connected mobility applications?">
+
+Connected mobility applications typically require data connectivity, event streaming, stream processing, application development, enterprise integrations, cloud infrastructure, observability, security, governance, and scalable deployment. Condense brings these capabilities together in one platform.
+
+</Accordion>
+<Accordion title="What makes Condense different from a traditional mobility platform?">
+
+Condense combines real-time streaming with a mobility-specific ecosystem. This includes mobility connectors and integrations, pre-built building blocks, event processing, application development, deployment, scaling, observability, governance, and operations.
+
+</Accordion>
+<Accordion title="What types of applications can be built on Condense?">
+
+Organizations can build fleet management systems, command centers, tracking platforms, predictive maintenance applications, EV operations, rental and leasing platforms, shared mobility services, mobility analytics, and custom event-driven applications.
+
+</Accordion>
+</AccordionGroup>
+
+## Summary
+
+Connected mobility depends on the ability to continuously connect assets, process events, and turn real-time information into operational action.
+
+Condense provides the common foundation for that lifecycle:
+
+<div className="cds-flow">
+
+1. Connect
+2. Process
+3. Build
+4. Deploy & Scale
+5. Observe & Govern
+6. Operate
+
+</div>
+
+The platform combines real-time streaming with a mobility ecosystem. You can build and operate fleet, asset, EV, rental, leasing, shared mobility, public transport and other real-time mobility services without assembling and operating every layer yourself.
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=_ivmtlB74Xs" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/_ivmtlB74Xs/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Connected mobility in motion: a webinar with Bosch Mobility Platform and Solutions and BytEdge</span><span className="cds-video-meta">Webinar · Watch on YouTube</span></span>
+</a>
+</div>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Customer stories" icon="users" href="/runtime/why-condense/customer-stories">
+    See what Condense Runtime runs in production.
+  </Card>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    Go from no account to a running pipeline in six steps.
+  </Card>
+</Columns>

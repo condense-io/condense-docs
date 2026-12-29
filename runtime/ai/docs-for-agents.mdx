@@ -1,0 +1,42 @@
+---
+title: "Use these docs from an AI agent"
+sidebarTitle: "For AI agents"
+description: "Point Claude, ChatGPT, Cursor or any AI agent at the Condense Runtime docs: llms.txt, a Markdown copy of every page, and a docs MCP server."
+---
+
+If your AI agent answers questions about Condense Runtime, give it one of these three entry points. It then reads the current pages instead of guessing.
+
+## llms.txt
+
+A plain list of every page with its title and address: [docs.condense.io/llms.txt](https://docs.condense.io/llms.txt). Give it to an agent that should find its own way around the docs.
+
+## A Markdown copy of every page
+
+Add `.md` to the end of any page address to get the page as Markdown, which agents read more reliably than HTML. For example: `https://docs.condense.io/runtime/get-started/what-is-condense-runtime.md`.
+
+## The docs MCP server
+
+Connect your AI tool to `https://docs.condense.io/mcp` and it can search and read these docs directly. In a tool that takes an MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "condense-docs": { "url": "https://docs.condense.io/mcp" }
+  }
+}
+```
+
+<Note>
+The docs MCP server only reads public documentation. To let an AI tool work in your own environment, with your permissions, use [Condense MCP](/runtime/ai/mcp/overview).
+</Note>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Condense MCP" icon="terminal-2" href="/runtime/ai/mcp/overview">
+    Connect Claude, Cursor or GitHub Copilot to your environment.
+  </Card>
+  <Card title="Condense MCP quickstart" icon="rocket" href="/runtime/ai/mcp/quickstart">
+    Connect your first AI tool.
+  </Card>
+</Columns>

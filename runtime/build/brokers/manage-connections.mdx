@@ -1,0 +1,35 @@
+---
+title: "Manage your connections"
+description: "See what you have saved, change a connection, or disconnect one you no longer use."
+---
+
+## Your connections
+
+Each saved connection shows on its broker card with a **Connected** status, the alias and description you gave it, and its environment tag. Use **Search for broker connections** to find one. All your configured connections are also listed in the top bar, with the broker address, so you can look one up from anywhere.
+
+## Re-configure a connection
+
+Select **Re-Configure** on a card. The details you saved open so you can change them. Test the connection again before you save the change. This changes the saved connection only: connectors you already deployed keep the details you pasted into them, so update those too.
+
+## Disconnect a connection
+
+Select **Disconnect** on a card and confirm. To use this broker again, you must connect it again.
+
+<Frame caption="The Disconnect Broker confirmation shows the alias and the broker type.">
+![The Disconnect Broker confirmation shows the alias and the broker type.](/images/manage-connections/the-disconnect-broker-confirmation-shows-the-alias-and-the-b.png)
+</Frame>
+
+## Who sees your connections
+
+Only you. Each user has an independent registry, so a teammate with a higher role still sees only their own connections. If your team needs the same broker, each person adds it to their own registry.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Troubleshoot Broker Registry" icon="arrow-right" href="/runtime/build/brokers/troubleshooting">
+    What each message means and what to do.
+  </Card>
+  <Card title="Use a connection when you deploy" icon="arrow-right" href="/runtime/connectors/deploy-a-connector">
+    Copy a saved connection into a connector's settings.
+  </Card>
+</Columns>

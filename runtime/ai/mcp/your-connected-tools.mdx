@@ -1,0 +1,113 @@
+---
+title: "Your connected AI tools"
+description: "See the AI tools connected to your environments, change what each one can use, and disconnect one you no longer need."
+sidebarTitle: "Your connected tools"
+---
+
+The **AI Tools** page in Console lists the connections you made, with the status of each and the permissions you granted. You can narrow those permissions or disconnect a tool at any time.
+
+The page shows your own connections. Administrators see everyone's in [AI Access Management](/runtime/ai/mcp/allow-or-block-ai-tools).
+
+## Open the AI tools page
+
+1. Sign in to Console.
+2. In the navigation, open **Condense MCP**, then **AI Tools**.
+3. Choose the environment whose connections you want to see.
+4. Check the AI tools connected to that environment.
+
+<Frame caption="The AI Tools page: the AI tools connected to the environment on the left, and the permissions of the selected tool on the right.">
+  ![The AI Tools page in the Console, with the connected AI tools listed on the left and the selected tool's permission groups on the right](/images/your-connected-tools/the-ai-tools-page-in-the-console-with-the-connected-ai-tools.png)
+</Frame>
+
+If nothing is connected to the environment yet, the page is empty. Connect an AI tool first. See [Connect your AI tool](/runtime/ai/mcp/connect-your-ai-tool).
+
+## Usage and limits
+
+Usage of Condense MCP is limited per organization, so everyone in your organization shares the same limits. Two limits apply:
+
+- **5-hour limit.** It resets every 5 hours.
+- **Daily limit.** It resets every day.
+
+When your organization reaches a limit, you may not be able to make more calls until it resets. The limits are set by Condense and can change during the beta. Your administrator can tell you the current figures.
+
+The page shows your organization's usage for the last 5 hours and for today, so you can see how close the organization is to its limits. When the daily limit is reached, the page says so and shows when usage resets.
+
+## Connection status
+
+Each AI tool in your list shows a status.
+
+- **Active.** The AI tool is connected and working. You do not need to do anything.
+- **Expired.** The sign-in for this connection has expired. During the beta a sign-in lasts 30 minutes. Sign in again from your AI tool. See [Verify and reconnect](/runtime/ai/mcp/verify-and-reconnect).
+- **Paused by admin.** An administrator paused the AI tool. See [If an administrator paused a tool](#if-an-administrator-paused-a-tool).
+
+When you open a tool's permissions, a tool group that an administrator switched off in this environment shows **Disabled by Admin**. You cannot turn it on yourself. Ask your administrator.
+
+## Edit what an AI tool can use
+
+You can narrow what a connected AI tool may use at any time. You do not have to connect again.
+
+<Steps>
+  <Step title="Select the connection">
+    Select the AI tool you want to change.
+  </Step>
+  <Step title="Choose Edit Permissions">
+    The tool groups and the tools inside them become editable.
+  </Step>
+  <Step title="Review and change">
+    Review what the AI tool can use now, and clear what it no longer needs.
+  </Step>
+  <Step title="Save">
+    Select **Save Changes**. Select **Cancel** to leave the permissions as they were.
+  </Step>
+</Steps>
+
+<Frame caption="Editing permissions: select or clear what the AI tool may use, then select Save Changes.">
+  ![The AI Tools page in edit mode, with Cancel and Save Changes at the top right and a checkbox beside each tool](/images/your-connected-tools/the-ai-tools-page-in-edit-mode-with-cancel-and-save-changes.png)
+</Frame>
+
+After you save, Condense shows **AI Tool Updated: Permissions for this AI tool have been updated**.
+
+<Note>
+  You can only choose from what your Condense role and your administrator allow. If an environment is read-only, the tools are listed with no checkboxes and there is no **Edit Permissions** option.
+</Note>
+
+## Disconnect an AI tool
+
+Disconnect an AI tool when you no longer use it.
+
+<Steps>
+  <Step title="Select the AI tool">
+    Select the AI tool you want to remove.
+  </Step>
+  <Step title="Choose Disconnect Tool">
+    Condense asks you to confirm. The message explains that this turns off Condense access for that AI tool immediately, on every device where you signed in, and that you will need to connect it again to use it.
+  </Step>
+  <Step title="Confirm">
+    Confirm the removal. Condense shows **AI Tool disconnected: The AI tool connection has been removed**.
+  </Step>
+</Steps>
+
+To use the AI tool again, connect it again from the beginning. See [Sign in and approve access](/runtime/ai/mcp/sign-in-and-approve-access).
+
+To disconnect every AI tool at once, choose **Disconnect All**. It ends your connections to every AI tool listed for the environment you are viewing. Other members' connections are not affected.
+
+## If an administrator paused a tool
+
+An administrator can pause an AI tool. A paused tool stays in your list, marked as paused by an administrator, and shows **This tool is currently unavailable because it has been paused by your administrator**.
+
+- You cannot use it until an administrator resumes it.
+- You cannot edit its permissions while it is paused.
+- You can still disconnect it.
+
+When an administrator resumes the tool, it works again without you doing anything.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Scope and permissions" href="/runtime/ai/mcp/scope-and-permissions">
+    How your approval, your administrator and your role work together.
+  </Card>
+  <Card title="Errors and troubleshooting" href="/runtime/ai/mcp/errors-and-troubleshooting">
+    Fix a connection that stopped working.
+  </Card>
+</CardGroup>

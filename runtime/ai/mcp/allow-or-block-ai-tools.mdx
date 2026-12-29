@@ -1,0 +1,109 @@
+---
+title: "AI Access Management"
+description: "See every AI tool connection in your organization, by tool or by member, and pause, resume or disconnect access."
+sidebarTitle: "Allow or block AI tools"
+---
+
+**AI Access Management** gives administrators one view of the AI connections in the organization. You can see who has connected which AI tool and how much it is used, and you can pause, resume or disconnect access for a whole AI tool or for a single member.
+
+<Info>
+  AI Access Management is for Organization Admins who have access to it. Members do not see it. Members manage their own connections on the [AI Tools page](/runtime/ai/mcp/your-connected-tools).
+</Info>
+
+Open it in the Console, under **Condense MCP**, then **AI Access Management**. It has two tabs, which show the same connections cut two ways.
+
+- **Active Connections** is organized by AI tool. Use it to see which AI tools are connected, how many members use each, and how much they are used.
+- **Member Connections** is organized by member. Use it to see who has connected an AI tool, and which tools each person holds.
+
+## Pause, resume or disconnect
+
+These three actions work at every level on this page.
+
+- **Pause.** Keeps the connection and stops the AI tool serving calls. Members lose access for now. It asks for a reason. Nobody has to do anything afterwards: you resume it when you are ready.
+- **Resume.** Puts a paused tool back to work. It asks for nothing. Members can use the tool again immediately.
+- **Disconnect.** Ends the connection. Members lose access and must reconnect to use it again. It asks for a reason. The members connect again from their AI tool. You cannot undo a disconnect from this page.
+
+Use **Pause** when you expect to give access back, for example while you investigate. Use **Disconnect** when access should end. You have to give a reason to pause or disconnect, and you do not need one to resume.
+
+## Active connections
+
+<Steps>
+  <Step title="Open the Active Connections tab">
+    The list shows each connected AI tool, the number of members connected to it, and its tool calls.
+  </Step>
+  <Step title="Find the AI tool">
+    Search the list, or scroll to the tool.
+  </Step>
+  <Step title="Choose an action">
+    Pause, resume or disconnect the tool. The action applies to every member of the organization using that AI tool.
+  </Step>
+  <Step title="Give a reason, then confirm">
+    Condense tells you how many members are affected. To pause or disconnect, type a reason first. The box is labeled **Reason for pausing access** for a pause and **Reason for disconnecting** for a disconnect. Resume does not ask for one.
+  </Step>
+</Steps>
+
+<Frame caption="The Active Connections tab, with three AI tools selected. The bar at the bottom acts on all three.">
+  ![The Active Connections tab of AI Access Management, listing AI tools with their member counts and tool calls, and a bar showing 3 of 6 selected with Resume Access, Pause Access and Disconnect](/images/allow-or-block-ai-tools/the-active-connections-tab-of-ai-access-management-listing-a.png)
+</Frame>
+
+Each confirmation names the AI tool and says how many members are affected. For example, for Claude with 9 members:
+
+- **Disconnect.** Confirmation: "This will immediately disconnect Claude for 9 members using it. They will lose access and must reconnect to use it again. This action cannot be undone." Message afterwards: **AI Tool Disconnected.** Claude has been disconnected for all connected members.
+- **Pause.** Confirmation: "This will pause Claude for 9 members using it. They will temporarily lose access to the tool. You can resume it at any time." Message afterwards: **AI Tool Paused.** Claude has been paused for all connected members.
+- **Resume.** Confirmation: "This will restore access for the members who were previously connected. They can use the tool again immediately." Message afterwards: **AI Tool Resumed.** Claude is now available to all connected members.
+
+### Act on several AI tools at once
+
+Select more than one AI tool to act on them together. A bar shows how many you selected, for example **3 of 6 Selected**, with **Resume Access**, **Pause Access** and **Disconnect**. Condense asks you to confirm and says how many AI tools and members the action reaches.
+
+## Member connections
+
+<Steps>
+  <Step title="Open the Member Connections tab">
+    The list shows each member who has connected an AI tool, the AI tools they hold and how many environments each reaches.
+  </Step>
+  <Step title="Check each member's status">
+    A member shows as **Active**, **Partially Paused** (some of their tools are paused) or **Paused by Admin** (all of them).
+  </Step>
+  <Step title="Choose an action">
+    Pause, resume or disconnect a whole member, or one AI tool for that member.
+  </Step>
+  <Step title="Give a reason, then confirm">
+    Condense asks you to confirm. To pause or disconnect, type a reason first. When you disconnect a member, the box is labeled **Reason for revoking access**.
+  </Step>
+</Steps>
+
+<Frame caption="The Member Connections tab: each member with a status, and the AI tools they hold.">
+  ![The Member Connections tab of AI Access Management, listing members with their status, environments, AI tools and tool calls, and a bar showing 3 of 9 selected](/images/allow-or-block-ai-tools/the-member-connections-tab-of-ai-access-management-listing-m.png)
+</Frame>
+
+The scope of an action depends on where you start it.
+
+- An AI tool on the **Active Connections** tab reaches every member using that AI tool.
+- A member on the **Member Connections** tab reaches that member, across every AI tool they hold.
+- One AI tool inside a member's row reaches that member and that AI tool only.
+
+Disconnecting a member's access reads like this: **This disconnects access to this user across the selected AI tools on every device. They will need to connect it again.**
+
+<Frame caption="Disconnecting a member's access asks for a reason.">
+  ![The Disconnect AI Tool dialog on the Member Connections tab, with a Reason for revoking access box and Cancel and Disconnect buttons](/images/allow-or-block-ai-tools/the-disconnect-ai-tool-dialog-on-the-member-connections-tab.png)
+</Frame>
+
+You can also select several members to act on them together. The bar shows how many you selected, for example **3 of 9 Selected**.
+
+## What members see
+
+- A paused AI tool shows as paused by an administrator on the member's AI Tools page. It cannot be used until you resume it.
+- A member can reconnect a disconnected AI tool themselves. If you paused or revoked the member's access, they may need you to restore it before reconnecting works.
+- If nobody has connected an AI tool yet, both tabs are empty. Connected tools appear as members start using them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="AI Governance" href="/runtime/ai/mcp/ai-governance">
+    Set what AI tools may do in each environment.
+  </Card>
+  <Card title="Security and data handling" href="/runtime/ai/mcp/security-and-data-handling">
+    Recommendations for running AI tools safely.
+  </Card>
+</CardGroup>

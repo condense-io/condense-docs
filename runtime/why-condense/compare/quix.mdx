@@ -1,0 +1,59 @@
+---
+title: "Condense Runtime compared with Quix"
+sidebarTitle: "Quix"
+description: "Condense Runtime compared with Quix: a full pipeline platform with vehicle connectors, against a Python platform for test and sensor data."
+---
+
+Quix is a data platform for consolidating measurement data, configuration and test parameters from test rigs, simulations and sensors, with Quix Streams, an open-source Python library, for building pipelines. Condense Runtime runs connectors, transforms and your own code as one platform for production data pipelines, on the broker you already run.
+
+## The short answer
+
+| Choose Condense Runtime if | Choose Quix if |
+| --- | --- |
+| You run production pipelines from vehicles, devices and business systems. | Your work centers on test rigs, simulation and sensor measurement data. |
+| You want Kafka managed for you in your cloud account. | Your team builds pipelines in Python with Quix Streams. |
+
+## Where Condense Runtime gives you more
+
+<Columns cols={2}>
+  <Card title="Kafka managed for you" icon="server">
+    Kafka runs inside your cloud account, managed for you.
+  </Card>
+  <Card title="Open-source connectors you can change" icon="plug">
+    Ready-made connectors in the [Library](/runtime/connectors/overview), with their code on GitHub. Deploy one as it is, or open its code and change it.
+  </Card>
+  <Card title="Your own code in the browser" icon="code">
+    Write a transform in the browser IDE, keep it in Git and run it next to your connectors.
+  </Card>
+  <Card title="Vapr" icon="sparkles">
+    Drafts, deploys and load tests pipelines with your approval. See [Vapr](/runtime/ai/vapr/application-lifecycle).
+  </Card>
+</Columns>
+
+## Where Quix fits better
+
+- Measurement and test data from engineering test rigs and simulations.
+- A Python-native library for stream processing.
+
+## How they differ
+
+| | Condense Runtime | Quix |
+| --- | --- | --- |
+| Focus | Production data pipelines | Test, simulation and sensor data |
+| Building logic | Your own code in the browser IDE | Python with Quix Streams |
+| Kafka | Your own Kafka or Confluent Cloud | Quix Cloud, or bring your own Kafka cluster |
+
+## Sources
+
+- Quix documentation, quix.io/docs, read 8 November 2026.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Use your existing Kafka" icon="server" href="/runtime/build/brokers/use-your-existing-kafka">
+    Keep your Kafka and connect it to Condense Runtime through Broker Registry.
+  </Card>
+  <Card title="Compare platforms" icon="list-details" href="/runtime/why-condense/compare/overview">
+    See how Condense Runtime compares with other platforms.
+  </Card>
+</Columns>

@@ -1,0 +1,86 @@
+---
+title: "What runs inside a deployment"
+sidebarTitle: "What runs inside"
+description: "What Condense provisions in your cloud account: VPC, private Kubernetes cluster, container registry, management VM, Bastion host, Postgres and load balancer."
+---
+
+Within your cloud environment, Condense provisions these resources to ingest your data and run its services.
+
+```mermaid
+flowchart TB
+  dev["Devices"] -- "send data" --> lb["Load balancer<br/>public static IPs"]
+  ops["Authorized personnel"] -- "maintenance access" --> bh
+  subgraph vpc["Your VPC"]
+    direction TB
+    bh["Bastion host"] --> vm["Management VM"]
+    vm -- "manages deployments" --> k8s["Kubernetes cluster<br/>Condense services"]
+    reg["Container registry"] -- "container images" --> k8s
+    k8s -- "configuration and<br/>pipeline data" --> pg["Postgres database"]
+  end
+  lb -- "to the Condense<br/>application" --> k8s
+```
+
+## Virtual private cloud (VPC) with subnets
+
+Condense establishes a dedicated VPC with segmented subnets, for security and resource management.
+
+| Subnet | What it holds |
+| --- | --- |
+| Kubernetes cluster subnet | The Kubernetes cluster that runs Condense services, privately and securely. |
+| Virtual machine subnet | The virtual machine that acts as the Condense management server. |
+| Bastion host subnet | A secure jump point for accessing the virtual machine for maintenance. |
+| Database subnet | Isolates the Postgres database Condense uses to store configuration and pipeline data. |
+| Container registry subnet | Secures the container registry that holds the images for your Condense instance. |
+
+<Info>
+  For background on virtual private clouds, read the Zeliot article [Revitalizing the Ideality of Virtual Private Clouds](https://www.zeliot.in/blog/revitalizing-enterprises-the-ideality-of-virtual-private-clouds).
+</Info>
+
+## The components
+
+<Columns cols={2}>
+  <Card title="Kubernetes cluster" icon="components">
+    Condense runs its services on a private Kubernetes cluster. This keeps containerized deployments secure and allocates resources efficiently.
+  </Card>
+  <Card title="Container registry" icon="package">
+    Stores the Docker container images that Condense services need. This gives you version control over the images and simpler deployments.
+  </Card>
+  <Card title="Bastion host" icon="shield-lock">
+    A secure gateway for accessing the management VM. It improves security by removing direct internet access to the VM.
+  </Card>
+  <Card title="Load balancer and public static IPs" icon="world">
+    The interface that devices use to transmit data securely to the Condense application.
+  </Card>
+</Columns>
+
+### Management virtual machine (VM)
+
+Condense provisions a virtual machine that serves as the management server. This VM runs the scripts for deployment and configuration, and it:
+
+- Manages Condense deployments and interacts with the Kubernetes cluster.
+- Performs release checks and health monitoring.
+- Provides a secure access point for authorized personnel, through the Bastion host.
+
+### Postgres database
+
+Condense uses a Postgres database to store critical information, including:
+
+- User credentials for accessing the configuration dashboard.
+- Master data such as connector and transform configurations, device information and pipeline details.
+- System configuration data for Condense services.
+- A limited amount of Redis data, synchronized periodically for disaster recovery.
+
+<Card title="Zeliot blog" icon="book" href="https://www.zeliot.in/blog" horizontal>
+  We regularly write articles and developer blogs for the community at zeliot.in/blog. To be notified every time we publish a new article, subscribe to our newsletter from the footer of the website.
+</Card>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Additional services" icon="server" href="/runtime/reference/supporting-services">
+    See the supporting services that run in every deployment.
+  </Card>
+  <Card title="Bring your own cloud" icon="cloud" href="/runtime/admin/your-cloud/bring-your-own-cloud">
+    See what you own and what Condense manages.
+  </Card>
+</Columns>

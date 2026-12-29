@@ -1,0 +1,40 @@
+---
+title: "Limits and figures"
+description: "The numbers worth knowing about Insights: the highest values the form accepts, what each situation compares, and what one accept costs."
+---
+
+This page lists the figures that the other Autoscaling pages mention, in one place.
+
+## What the form accepts
+
+- **Requests for CPU and Limits for CPU:** up to 2000 m.
+- **Requests for RAM and Limits for RAM:** up to 8000 Mib.
+
+A request cannot be larger than its own limit, and the new figures have to fit on a node.
+
+## When Insights speaks, and when it stays quiet
+
+- **Requests for RAM below the recommended memory:** you are shown a recommendation to raise it.
+- **Requests for RAM above the recommended memory:** you are shown a recommendation to lower it.
+- **Requests for CPU below the recommended CPU:** you are shown a recommendation to raise it.
+- **Requests for CPU above three times the recommended CPU:** you are shown a recommendation to lower it. The factor of three is fixed.
+- **Stopped for running out of memory after 10 minutes or less of running:** you are shown a recommendation with a warning.
+- **How much history the recommended size is built from:** eight days, with recent days counting for more.
+- **Before the first recommendation:** about 8 minutes of the connector's activity. The Insights tab says when to expect it.
+
+## What one recommendation does
+
+- **Restarts caused by accepting:** one, however many fields are listed.
+- **Restarts caused by Condense on its own:** none.
+- **A dismissed recommendation returns when:** the recommended figure changes from the one you dismissed.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Best practices and pitfalls" href="/runtime/build/autoscaling/best-practices">
+    How to use all of this well.
+  </Card>
+  <Card title="Glossary" href="/runtime/build/autoscaling/glossary">
+    The words used on these pages.
+  </Card>
+</CardGroup>

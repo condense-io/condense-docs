@@ -1,0 +1,89 @@
+---
+title: "Broker types and authentication"
+description: "Each broker type asks for different details, and each way of signing in asks for different keys."
+sidebarTitle: "Broker types"
+---
+
+## What is the same everywhere
+
+- Passwords, secrets, private keys and tokens are **masked**. Use the eye icon to show what you typed.
+- Certificates, keys and credential files can be **pasted** or **uploaded**. Use the Paste Content and Upload File switch. A file larger than **12 MB** is refused.
+- Fields marked with an asterisk are required.
+
+<Frame caption="Mutual TLS. A file over the size limit is rejected, with a message under the field.">
+![Mutual TLS. A file over the size limit is rejected, with a message under the field.](/images/broker-types/mutual-tls-a-file-over-the-size-limit-is-rejected-with-a-mes.png)
+</Frame>
+
+## Broker by broker
+
+<div className="cds-player-grid">
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=KtLpszFK70o" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/KtLpszFK70o/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Connect a managed NATS JetStream broker</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=ci-GWnMS4fw" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/ci-GWnMS4fw/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Connect your own NATS JetStream</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=3kt3DV_R0Ns" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/3kt3DV_R0Ns/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Connect Confluent Cloud</span><span className="cds-video-meta">2 min · Watch on YouTube</span></span>
+</a>
+</div>
+</div>
+
+<AccordionGroup>
+<Accordion title="NATS: Embedded NATS JetStream Broker and NATS & JetStream Broker">
+- **Server URL(s)** (required): one or more addresses, for example `nats://connect.ngs.global:4222`.
+- **Cluster Name / ID** (optional), up to 64 characters.
+
+**Authentication Method**, one of:
+
+- **User Credentials**: the NATS credentials content, which holds the JWT and the NKey seed. Paste it or upload the file.
+- **NKey**: the NATS seed.
+- **Token**: a NATS authentication token.
+- **Username & Password**.
+- **Mutual TLS**: a client certificate and a client private key (both required), and a CA certificate (optional).
+</Accordion>
+
+<Accordion title="Apache Kafka (self managed)">
+- **Bootstrap servers** (required): `host:port`, separated by commas for several.
+- **Security protocol**: PLAINTEXT, SSL, SASL_PLAINTEXT or SASL_SSL.
+- **SASL mechanism** when the protocol uses SASL: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, GSSAPI (Kerberos) or OAUTHBEARER.
+
+Depending on what you choose:
+
+- **TLS**: a CA certificate, and optionally a client certificate with its key and key password. A switch skips certificate verification. Use it only for testing, because it removes a safety check.
+- **PLAIN or SCRAM**: a SASL username and password.
+- **Kerberos**: principal, realm, a keytab file, an optional `krb5.conf`, and the service name (default `kafka`).
+- **OAUTHBEARER**: token endpoint URL, client ID, client secret and an optional scope.
+- **Schema Registry** (optional): its URL and how to sign in to it. Choose none, basic (username and password) or a bearer token.
+</Accordion>
+
+<Accordion title="Confluent Cloud">
+- **Bootstrap server URL** (required): for example `pkc-abcd1.us-east-2.aws.confluent.cloud:9092`.
+
+**Authentication Method**, one of:
+
+- **API Key and Secret**: the Confluent API key (16 characters) and secret (32 to 64 characters).
+- **OAuth 2.0 / OIDC**: token endpoint URL (https), client ID, client secret and an optional scope.
+
+Optionally switch on **Schema Registry** and give its endpoint (https), API key and secret.
+</Accordion>
+</AccordionGroup>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Test your connection" icon="arrow-right" href="/runtime/build/brokers/test-a-connection">
+    Check that Condense can reach the broker and sign in.
+  </Card>
+  <Card title="Troubleshoot Broker Registry" icon="arrow-right" href="/runtime/build/brokers/troubleshooting">
+    What each message means and what to do.
+  </Card>
+</Columns>

@@ -1,0 +1,87 @@
+---
+title: "When Insights has nothing to say"
+description: "Why a connector can have no recommendation, which is usually good news, and what to do in each case."
+sidebarTitle: "Nothing to recommend"
+---
+
+A quiet Insights tab is a normal state, and usually the right one. It often means none of the five situations is true for your connector right now, but not always. These are the reasons you might see nothing, in the order worth checking.
+
+<Frame caption="Nothing to change: the figures fit what the connector uses.">
+  ![The Insights tab showing Nothing to Change on this Service, with the time of the last measurement](/images/overview/the-insights-tab-of-a-connector-showing-the-message-nothing.png)
+</Frame>
+
+<AccordionGroup>
+  <Accordion title="You deployed the connector recently">
+    **What you see:** a message that Insights is still gathering, with the time you deployed and when to expect recommendations.
+
+    **What to do:** wait. Watching starts when the connector starts, and the first recommendations come after about 8 minutes of the connector's activity.
+
+    <Frame caption="Still gathering: the tab says when to expect recommendations.">
+      ![The Insights tab showing Still Gathering Insights](/images/how-insights-works/the-insights-tab-showing-still-gathering-insights-the-deploy.png)
+    </Frame>
+  </Accordion>
+  <Accordion title="Insights is preparing your first recommendations">
+    **What you see:** a message that Insights is collecting data, and that recommendations will appear shortly.
+
+    **What to do:** wait. They appear on their own.
+
+    <Frame caption="Collecting data: recommendations will appear shortly.">
+      ![The Insights tab showing Collecting Data for Recommendations](/images/nothing-to-recommend/the-insights-tab-showing-collecting-data-for-recommendations.png)
+    </Frame>
+  </Accordion>
+  <Accordion title="Your figures already fit">
+    **What you see:** the message that there is nothing to change on this connector, and when it was last measured.
+
+    **What to do:** nothing. This is the ordinary case for a connector that was sized sensibly. Insights keeps watching and will tell you if that changes.
+  </Accordion>
+  <Accordion title="The connector is stopped">
+    **What you see:** a message that no insights are available while the connector is stopped.
+
+    **What to do:** start the connector, and insights come back. A stopped connector runs no copies, so nothing it does while working is being measured, and a figure worked out from an idle spell would under-size it on its first real traffic.
+
+    <Frame caption="Stopped: no insights until the connector runs again.">
+      ![The Insights tab showing Connector is Stopped](/images/nothing-to-recommend/the-insights-tab-showing-connector-is-stopped.png)
+    </Frame>
+  </Accordion>
+  <Accordion title="The connector was stopped for more than eight days">
+    **What you see:** the connector being gathered again, with no recommendations.
+
+    **What to do:** wait. Memory history covers eight days, so a connector idle for longer than that is treated as a new one and waits for its first figures.
+  </Accordion>
+  <Accordion title="A field is already at the highest value the form accepts">
+    **What you see:** the field listed with its current value written as text, and no suggestion.
+
+    **What to do:** nothing on this screen. The recommendation says the field is where it should be rather than offering a change.
+  </Accordion>
+  <Accordion title="Somebody dismissed it">
+    **What you see:** nothing on the tab for that connector.
+
+    **What to do:** the recommendation comes back when the recommended figure changes. Until then, ask whoever dismissed it, or set the figures you want in Resource Configurations.
+  </Accordion>
+  <Accordion title="You cloned the connector">
+    **What you see:** the cloned connector being gathered, even though the original has recommendations or says there is nothing to change.
+
+    **What to do:** wait. A clone starts again as a new connector and is measured on its own. Its recommendations do not affect the original's, and the original's do not carry over.
+  </Accordion>
+  <Accordion title="You deleted the connector and deployed it again with the same name">
+    **What you see:** the connector being gathered, with nothing under it.
+
+    **What to do:** wait. It starts again as a new connector, and nothing anybody dismissed before carries over.
+  </Accordion>
+  <Accordion title="Your role can read but not deploy this connector">
+    **What you see:** the recommendation and both figures, with no Accept and no Dismiss, and one line saying why.
+
+    **What to do:** ask a teammate with the role that deploys it, which is Maintainer or Environment Admin.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="How Insights follows your connector" href="/runtime/build/autoscaling/how-insights-works">
+    The whole journey, from deployment on.
+  </Card>
+  <Card title="Limits and figures" href="/runtime/build/autoscaling/limits-and-figures">
+    The numbers behind these messages.
+  </Card>
+</CardGroup>

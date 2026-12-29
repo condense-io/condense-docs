@@ -1,0 +1,62 @@
+---
+title: "Vapr across your application's lifecycle"
+description: "Describe an application in plain language. Vapr takes it from idea to a deployed, tested application in one conversation, and you approve each step."
+sidebarTitle: "Lifecycle overview"
+---
+
+<p className="cds-added">Added 29 October 2026. See the [changelog](/changelog).</p>
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=S4XCwre2-DY" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/S4XCwre2-DY/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Build and deploy a real-time pipeline from scratch with Vapr</span><span className="cds-video-meta">15 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Building a streaming application usually means moving between an editor, a pipeline console, test tools and log viewers. With Vapr you stay in one chat. Vapr hands each phase to a specialist agent, takes the conversation back when the agent is done, and never deploys or tests without your yes.
+
+## Three ideas hold it together
+
+- **One conversation, the whole lifecycle**: Build, deploy, test and monitor all happen in the same chat.
+- **Specialists do the work, Vapr orchestrates**: Each phase has its own agent with its own tools and context. Vapr routes you to the right one and brings you back.
+- **You own the gates**: Vapr proposes the next step, for example *Do you want me to deploy this?*, and nothing happens until you say yes.
+
+## The lifecycle
+
+```mermaid
+flowchart LR
+A["Describe<br/>your idea"] --> B["Draft app<br/>with tests"]
+B -- your yes --> C["Deploy"]
+C -- your yes --> D["Test<br/>end to end"]
+D --> E["Monitor"]
+```
+
+The Coding Agent runs test cases while it builds, inside the application's dev container, an isolated environment kept separate from every other application. The end-to-end test comes after the application is deployed, because it sends messages through the running pipeline.
+
+Monitoring stays on once the application is running, so you can ask about it at any time.
+
+## In this section
+
+<CardGroup cols={2}>
+<Card title="Open Vapr" href="/runtime/ai/vapr/open-vapr">
+  The side panel, the full-screen chat and your conversations.
+</Card>
+<Card title="Meet the agents" href="/runtime/ai/vapr/meet-the-agents">
+  Who does what.
+</Card>
+<Card title="Build a draft application" href="/runtime/ai/vapr/build-a-draft-application">
+  From your description to tested code.
+</Card>
+<Card title="Deploy with Vapr" href="/runtime/ai/vapr/deploy">
+  The Pipeline Agent and your approval.
+</Card>
+<Card title="Test your application" href="/runtime/ai/vapr/test">
+  Prove it works end to end.
+</Card>
+<Card title="Monitor a running application" href="/runtime/ai/vapr/monitor">
+  Ask about logs and health.
+</Card>
+<Card title="Stay in control" href="/runtime/ai/vapr/stay-in-control">
+  Gates, isolation and checking the results.
+</Card>
+</CardGroup>

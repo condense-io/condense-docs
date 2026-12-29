@@ -1,0 +1,29 @@
+---
+title: "Troubleshoot a pipeline"
+description: "Find out why a connector is failing, silent or broken: start from what you see, check status, logs, lag and settings, then fix the part that fails."
+---
+
+This page maps what you see to where to look. Where a row links to a page, that page explains the fix. If you are still stuck, Vapr and the support team can help.
+
+## Start from what you see
+
+| What you see | What to check |
+| --- | --- |
+| A connector shows Stopped | Its **Logs** tab and its **Environment Variables**. Fix the setting and start it again. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline). |
+| No data reaches the destination | The topic between the nodes, then the output connector's logs. Check the destination's address and credentials. |
+| Data arrives late and lag keeps growing | Consumer lag on the connector's **Observability** tab, then CPU and memory. See [Autoscaling Insights](/runtime/build/autoscaling/overview). |
+| A connection to your broker fails | The broker details in the connector's settings, and the saved connection you copied them from. See [Troubleshoot Broker Registry](/runtime/build/brokers/troubleshooting). |
+| Your AI tool cannot reach Condense Runtime | The connection settings in your AI tool. See [Condense MCP errors](/runtime/ai/mcp/errors-and-troubleshooting). |
+| Insights shows no recommendation | How long the connector has run. See [When Insights has nothing to say](/runtime/build/autoscaling/nothing-to-recommend). |
+
+## Ask Vapr
+
+Open Vapr in Core and describe the problem. The Monitoring Agent pulls the logs and observability data for a running application and answers in the same conversation. See [AI agents](/runtime/ai/agents/overview).
+
+## Write it down
+
+When a fix works, record the symptom, the cause and the fix where your team keeps its runbooks, titled by the symptom. The next person will search for what they see, not for the cause.
+
+## If you are still stuck
+
+Raise a ticket with the symptom, when it started, the workspace and connector, and what you already tried. See [Raise a support ticket](/runtime/admin/support/raise-a-ticket).

@@ -1,0 +1,55 @@
+---
+title: "Deploy from a cloud marketplace"
+sidebarTitle: "Cloud marketplaces"
+description: "Deploy Condense Runtime into your own cloud account from the AWS, Microsoft Azure or Google Cloud marketplace, with the steps for each."
+---
+
+Condense Runtime is listed on the AWS, Microsoft Azure and Google Cloud marketplaces. Subscribing through your cloud's marketplace deploys it into your own cloud account, so your data stays there. See [Bring your own cloud](/runtime/admin/your-cloud/bring-your-own-cloud).
+
+## AWS Marketplace
+
+Sign in to your AWS account first.
+
+1. Open [Condense on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-4pjobn3awayyw).
+2. Select **Continue to Subscribe**, then **Continue to Configuration**, then **Continue to Launch**, and **Launch**.
+3. AWS opens CloudFormation, which deploys Condense Runtime from a template. Select **Next**.
+4. Fill in the stack details:
+   - **Stack Name**: letters and numbers, up to 128 characters.
+   - **VPC and subnet**: filled in for you. Check the CIDR ranges before you go on.
+   - **Instance Type**: `r6a.xlarge` unless you change it.
+   - **Email Address**: required. We send your sign-in details here.
+5. Select **Next**, then **Submit**.
+
+When the deployment finishes, we email you the sign-in details.
+
+## Microsoft Azure Marketplace
+
+1. Open [Condense on Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/zeliotconnectedservicespvtltd1659075955625.zeliottelematicshub).
+2. Select **Get it Now**.
+3. Choose a plan and select **Create**.
+4. Choose a resource group that is new or empty.
+5. Check the VPC, subnet, server size and cluster size. They are filled in for you, and you can change them. Enter the Kubernetes version and an admin email address for our messages.
+
+## Google Cloud Marketplace
+
+1. Open [Condense on Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/zeliot-public/condense).
+2. Select **Subscribe**.
+3. Set the timeframe, review the terms and select **Subscribe**.
+4. Select **Sign Up with Zeliot INC** and sign up.
+
+The listing then shows **Manage on Provider**, and we email the link to Condense Runtime to your registered address.
+
+## A quote for your business
+
+For custom pricing, [contact our sales team](/runtime/admin/support/contact-sales).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Upgrade a BYOC deployment" icon="arrow-right" href="/runtime/admin/your-cloud/upgrade-a-deployment">
+    How a deployment in your cloud moves to a new version.
+  </Card>
+  <Card title="Bring your own cloud" icon="arrow-right" href="/runtime/admin/your-cloud/bring-your-own-cloud">
+    What runs in your cloud and what Condense manages.
+  </Card>
+</Columns>

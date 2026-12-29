@@ -1,0 +1,37 @@
+---
+title: "Clone a workspace"
+description: "Clone a Condense Runtime workspace to start from a setup that already works: what the copy includes, that its pipelines start stopped, and what to check after."
+---
+
+Cloning copies a workspace, so a new project, test setup or customer can start from a setup that already works. The original does not change.
+
+## Clone a workspace
+
+1. On Core Home, open the workspace card's menu (**...**).
+2. Select **Clone Workspace**.
+3. Enter a name for the copy, read what will be copied, then select **Proceed**.
+
+## What the copy includes
+
+- All published connectors and transforms, ready to use in the new workspace.
+- The pipelines. They stay stopped until you start them.
+- All current members, with the same permissions. To change who can open the copy, go to **Settings**, **Members**.
+
+## After cloning
+
+- Check environment variables, such as connection details and credentials, before you start anything that writes to a live system.
+- Start what you need. Select each connector or transform and use the control next to its status. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline).
+- Remove members who should not have access to the copy.
+
+Environment Admins and Maintainers can clone a workspace.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Pipelines" icon="arrow-right" href="/runtime/build/pipelines">
+    See the canvas of the copy and what each node shows.
+  </Card>
+  <Card title="Monitor a running pipeline" icon="arrow-right" href="/runtime/build/monitor/monitor-a-pipeline">
+    Start, stop and check connectors and transforms.
+  </Card>
+</Columns>

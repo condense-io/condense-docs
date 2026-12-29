@@ -1,0 +1,225 @@
+---
+title: "Sign up and sign in"
+description: "Create your Condense account, set up your organization and sign back in."
+---
+
+Create your account, name your organization and land in a workspace where Vapr is already open, ready to help you build your first application.
+
+## Where to sign up and sign in
+
+Both are in the **Console**, where you create your account, manage your organization and open your environments.
+
+<Columns cols={2}>
+  <Card title="Sign up" icon="user-plus" href="https://console.condense.zeliot.in/signUp" horizontal>
+    console.condense.zeliot.in/signUp
+  </Card>
+  <Card title="Sign in" icon="key" href="https://console.condense.zeliot.in/signIn" horizontal>
+    console.condense.zeliot.in/signIn
+  </Card>
+</Columns>
+
+## Key terms
+
+- **Organization:** the top-level container for your account. It holds your environments, members, roles and billing.
+- **Environment:** a place where your pipelines run. Your first one is called **Sandbox**.
+- **Workspace:** a space inside an environment that organizes your applications and pipelines.
+- **Console:** where you manage your organization. Its menu has **Environments**, **Members**, **Billing**, **Domain Verification** and **Software Updates**, with **Contact Us** under Support.
+- **Core:** where you work inside one environment: your workspaces, Applications, pipelines, Library and Settings. Open it from the Console with **Open Sandbox** or **Access Environment**.
+
+## What you get
+
+<Columns cols={2}>
+  <Card title="An organization" icon="building">
+    With you as its administrator. You start as Organization Admin, Billing Admin and Account Admin, and as Environment Admin of your Sandbox.
+  </Card>
+  <Card title="A Sandbox environment" icon="box">
+    A ready environment called **Sandbox**, your working space to build, publish and test applications.
+  </Card>
+  <Card title="A default workspace" icon="layout-dashboard">
+    It opens on the **Applications** page, with **Vapr** open beside it.
+  </Card>
+  <Card title="A 7-day free trial" icon="calendar">
+    Try Condense before you choose a plan. The indicator in the top bar shows how much of it is left.
+  </Card>
+</Columns>
+
+<Info>
+The screens in this documentation are illustrations. Names, dates and amounts in them are examples.
+</Info>
+
+## Sign up
+
+<Tabs>
+  <Tab title="With email and a password" icon="mail">
+    <Steps>
+      <Step title="Open the sign-up page">
+        Open [console.condense.zeliot.in/signUp](https://console.condense.zeliot.in/signUp). It is headed **Create your account**.
+
+        <Frame caption="The sign-up page">
+          ![The sign-up page](/images/sign-up-and-sign-in/the-sign-up-page.png)
+        </Frame>
+      </Step>
+      <Step title="Enter your email address" />
+      <Step title="Create a password">
+        The page checks it as you type, and the eye icon shows or hides what you typed. A password needs at least 8 characters, 1 number, 1 special character and 1 uppercase letter.
+
+        <Frame caption="Password rules appear as you type">
+          ![Password rules appear as you type](/images/sign-up-and-sign-in/password-rules-appear-as-you-type.png)
+        </Frame>
+      </Step>
+      <Step title="Select Sign Up">
+        By continuing you agree to the Terms & Conditions and the Privacy Policy.
+      </Step>
+      <Step title="Verify your email">
+        Enter the 6-digit code that Condense emails you, then select **Verify OTP**. The code expires after 30 minutes. If it has not arrived, select **Resend Code**. To use another method, select **Choose a different sign up method**.
+
+        <Frame caption="Email verification">
+          ![Email verification](/images/sign-up-and-sign-in/email-verification.png)
+        </Frame>
+      </Step>
+    </Steps>
+
+    <Accordion title="What happens if I enter the wrong code?">
+    You have three tries for each code. After a wrong code, Condense tells you the code is incorrect and how many tries are left. After the third wrong code, that code is no longer valid. Select **Resend Code** to get a fresh one.
+    </Accordion>
+  </Tab>
+  <Tab title="With Google or Microsoft" icon="user-check">
+    Choose **Google** or **Microsoft** at the top of the page and approve access in the window that opens. There is no password to create and no code to enter. Condense takes your name from the account and does not ask for a phone number. You can add one later in your settings.
+  </Tab>
+</Tabs>
+
+<AccordionGroup>
+<Accordion title="I am told an account already exists">
+Condense tells you that an account with this email already exists and suggests signing in. Select **Sign In** at the bottom of the page and use your existing account.
+</Accordion>
+<Accordion title="Please enter a valid email address">
+You see *Please enter a valid email address.* in red under the form when the address is not in a valid format, and **Sign Up** stays pale. Check the address for typing mistakes.
+</Accordion>
+</AccordionGroup>
+
+## Tell us about your organization
+
+After you verify your email, or approve Google or Microsoft, one short form sets up your organization and your first environment.
+
+- **Organization Name** (required): the name your teammates see. Spaces alone are not accepted.
+- **Role** (required): choose the role that best describes you.
+- **Environment Region** (required): your environment is deployed in the region you select.
+- **Subscribe to product updates and newsletters** (optional).
+
+<Frame caption="Organization details">
+  ![Organization details](/images/sign-up-and-sign-in/organization-details.png)
+</Frame>
+
+Select **Next** to finish. Your organization is created and you become its Organization Admin, Billing Admin and Account Admin, and the Environment Admin of your Sandbox. Your **Sandbox** environment is set up in the region you chose. Each time you add another environment later, you choose its region again in the Add Environment window.
+
+<Info>
+If your environment is still being prepared when you arrive, Condense finishes the setup in the background and has it ready shortly.
+</Info>
+
+## Your first environment and workspace
+
+You land on the **Applications** page of your default workspace, with **Vapr** open. A new workspace shows **No Applications Found** and a **Create Application** button, and the Vapr panel suggests three prompts to start with.
+
+<Frame caption="The Applications page after sign-up, with Vapr open">
+  ![The Applications page after sign-up, with Vapr open](/images/sign-up-and-sign-in/the-applications-page-after-sign-up-with-vapr-open.png)
+</Frame>
+
+Your first environment is called **Sandbox**: the working space to build, publish and test applications. When you are ready, you can move them to your production environments. Open it from the Environments page with **Open Sandbox**.
+
+<Frame caption="The Environments page in the Console">
+  ![The Environments page in the Console](/images/sign-up-and-sign-in/the-environments-page-in-the-console.png)
+</Frame>
+
+The indicator in the top bar of the Console and of Core shows the days left in your free trial. You can close the Vapr panel at any time and open it again from the Ask Vapr icon in the top bar. For what Vapr can do for an application, see [Vapr across your application's lifecycle](/runtime/ai/vapr/application-lifecycle).
+
+## Sign in
+
+<Steps>
+  <Step title="Open the sign-in page">
+    Open [console.condense.zeliot.in/signIn](https://console.condense.zeliot.in/signIn). It is headed **Sign in to your account**.
+  </Step>
+  <Step title="Choose how to sign in">
+    Choose **Google** or **Microsoft**, or enter your email and password.
+  </Step>
+  <Step title="Select Sign In" />
+</Steps>
+
+<Frame caption="The sign-in page">
+  ![The sign-in page](/images/sign-up-and-sign-in/the-sign-in-page.png)
+</Frame>
+
+A wrong password is reported on the page, and you can try again. If the email is not registered, use **Sign Up** to create an account.
+
+### If you forgot your password
+
+<Steps>
+  <Step title="Select Forgot your password?">
+    Select **Forgot your password?** on the sign-in page.
+  </Step>
+  <Step title="Enter the code">
+    Enter the 6-digit code that Condense emails you. It expires after 30 minutes.
+
+    <Frame caption="Password reset, code step">
+      ![Password reset, code step](/images/sign-up-and-sign-in/password-reset-code-step.png)
+    </Frame>
+  </Step>
+  <Step title="Choose a new password">
+    Enter a new password that meets the same four rules as on sign-up, then select **Change Password**.
+
+    <Frame caption="Password reset, choosing a new password">
+      ![Password reset, choosing a new password](/images/sign-up-and-sign-in/password-reset-choosing-a-new-password.png)
+    </Frame>
+  </Step>
+</Steps>
+
+### If you belong to more than one organization
+
+After you sign in, the **Your Organizations** page lists them. Select one to open its environments.
+
+<Frame caption="Your Organizations">
+  ![Your Organizations](/images/sign-up-and-sign-in/your-organizations.png)
+</Frame>
+
+<Info>
+To switch to a different organization, log out and sign in again. You choose the organization on this page.
+</Info>
+
+## When your free trial has ended
+
+After your trial has ended, signing in or signing up again with the same email address opens the **Upgrade plan** window straight away instead of starting a new trial. The window stays open until you choose how to continue. See [Plans and upgrading](/runtime/admin/plans/overview). Access to the organization through Condense MCP stops when the trial ends.
+
+<Frame caption="The Upgrade plan window">
+  ![The Upgrade plan window](/images/sign-up-and-sign-in/the-upgrade-plan-window.png)
+</Frame>
+
+## Questions and answers
+
+<AccordionGroup>
+<Accordion title="I did not receive my code">
+The code expires 30 minutes after it is sent. Check that you typed your address correctly, then select **Resend Code**. If you still cannot use email, select **Choose a different sign up method**.
+</Accordion>
+<Accordion title="Can I sign up on my phone?">
+You can start, but Condense is built for desktop work. After you enter your details on a phone you see **Continue on Desktop**. You can open the documentation from that screen with **Explore Docs**, or select **Contact Us**. If your environment is still being provisioned, Condense finishes the setup in the background.
+
+<Frame>
+  ![Continue on Desktop on a phone](/images/sign-up-and-sign-in/continue-on-desktop-on-a-phone.png)
+</Frame>
+</Accordion>
+<Accordion title="Why am I not asked for a phone number?">
+Sign-up does not ask for one. You can add a phone number later in your settings, where it is empty by default.
+</Accordion>
+<Accordion title="Someone invited me. Do I sign up?">
+Use the link in the invitation. If you already have a Condense account, you are taken to sign in. After a verified invitation you land on the Your Organizations page. See [Invite Members](/runtime/admin/invite-members).
+</Accordion>
+</AccordionGroup>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Build your first pipeline" icon="rocket" href="/runtime/get-started/build-your-first-pipeline">
+    Add an input connector, a transform and an output connector, and watch data flow.
+  </Card>
+  <Card title="Invite members" icon="users" href="/runtime/admin/invite-members">
+    Invite people and choose their roles and environments before they sign up.
+  </Card>
+</Columns>

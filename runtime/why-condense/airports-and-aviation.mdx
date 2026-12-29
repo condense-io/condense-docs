@@ -1,0 +1,797 @@
+---
+title: "Airport and aviation"
+description: "How airports use Condense Runtime to move flight, passenger, baggage, security and ground events between airport systems, airlines and services."
+sidebarTitle: "Airport and aviation"
+---
+
+
+Airports and aviation operations depend on the continuous exchange of information between airport systems, airlines, passengers, ground teams, security systems, baggage operations, terminal infrastructure, and third-party aviation services.
+
+Every passenger check-in, security clearance, flight update, gate allocation, baggage movement, vehicle dispatch, boarding announcement, and aircraft turnaround generates an operational event. When these events move through disconnected systems, delays and operational inefficiencies can occur.
+
+<Frame>
+  ![Connected truck linked to OTA and vFOTA, an OEM war room, event-driven applications, connected solutions and BYOC deployment](/images/automotive-oem/connected-truck-linked-to-ota-and-vfota-an-oem-war-room-even.png)
+</Frame>
+
+Condense Runtime is a real-time platform for connecting airport, airline and operational systems, processing their events, and building and running applications in production. It brings event streaming, workflow automation, enterprise integration, application development, observability, governance and secure deployment together.
+
+## The airport operations challenge
+
+Modern airports operate across dozens of systems. A single operational change may need to reach passengers, airport staff, airline teams, ground handlers, digital signage, and other systems before the required action is complete.
+
+Consider a flight gate change:
+
+```mermaid
+flowchart TD
+  n0["Flight System"] --> n1["Gate Change Event"] --> n2["Event Processing"]
+  n2 -.- n2s0("Passenger Notifications")
+  n2 -.- n2s1("Digital Signage")
+  n2 -.- n2s2("Mobile Applications")
+  n2 -.- n2s3("Staff Alerts")
+  n2 -.- n2s4("Operational Systems")
+```
+
+When these destinations are connected through independent processing and integration layers, each stage can add latency and operational dependencies.
+
+Connecting systems is not enough. An intelligent airport needs a continuous event platform that streams data, processes events, orchestrates workflows and integrates enterprise systems. It also needs application development support, observability and governance.
+
+## Unified platform for airport operations
+
+Condense provides a common platform across four stages:
+
+```mermaid
+flowchart LR
+  n0["Connect"] --> n1["Process"] --> n2["Build"] --> n3["Deploy & Scale"]
+```
+
+### Connect
+
+Ingest real-time data from airport and aviation systems, including:
+
+<div className="cds-chips">
+
+- Airport Operational Database (AODB)
+- Flight Information Display Systems (FIDS)
+- Baggage Handling Systems (BHS)
+- CCTV
+- Access control systems
+- IoT sensors
+- Flight systems
+- Vehicles
+- Mobile applications
+- CRM systems
+- Third-party aviation services
+
+</div>
+
+Condense can integrate legacy airport systems, IoT devices, enterprise applications, and third-party services through connectors and APIs.
+
+### Process
+
+Transform, enrich, correlate, and orchestrate streaming events to support airport workflows.
+
+Processing can be used for:
+
+<div className="cds-chips">
+
+- Flight events
+- Gate changes
+- Passenger notifications
+- Baggage events
+- Security events
+- Workforce events
+- Asset events
+- Resource optimization
+- Operational alerts
+- Workflow automation
+
+</div>
+
+### Build
+
+Build airport applications and services on top of the same real-time streaming foundation.
+
+Examples include:
+
+<div className="cds-chips">
+
+- Airport Operations Control Center (AOCC) applications
+- Passenger notification services
+- Flight information applications
+- Baggage monitoring
+- Digital signage
+- Digital advertising
+- Vehicle tracking
+- Workforce management
+- Custom aviation services
+
+</div>
+
+### Deploy & scale
+
+Deploy applications within the customer's cloud environment and operate them using built-in platform capabilities for:
+
+<div className="cds-chips">
+
+- Scaling
+- Observability
+- Governance
+- Automation
+- Runtime management
+- Platform operations
+- Reliability
+
+</div>
+
+A complete production-ready Condense platform can be deployed through supported cloud marketplaces or on-premises infrastructure in approximately **1 to 2 hours**.
+
+## Airport and aviation architecture
+
+A modern airport can bring operational, passenger, infrastructure, and enterprise events into a common event platform:
+
+```mermaid
+flowchart LR
+  c0["Condense<br/>Connect<br/>Kafka<br/>Process<br/>Build<br/>Deploy<br/>Observe"]
+  s1["AODB"] --> c0
+  s2["FIDS"] --> c0
+  s3["BHS"] --> c0
+  s4["CCTV"] --> c0
+  s5["Access Control"] --> c0
+  s6["IoT / Infrastructure"] --> c0
+  s7["Flight Systems"] --> c0
+  s8["Vehicles"] --> c0
+  s9["Mobile Apps"] --> c0
+  s10["CRM"] --> c0
+  s11["Third-Party Aviation Services"] --> c0
+  c0 --> o1["Passenger Services"]
+  c0 --> o2["Airport Ops"]
+  c0 --> o3["Airline Operations"]
+```
+
+Multiple airport applications can share the same event foundation instead of each maintaining its own integration and processing stack.
+
+## Airport and aviation use cases
+
+### Flight information and passenger experience
+
+Flight and passenger information changes continuously throughout an airport journey.
+
+Condense can process events such as:
+
+<div className="cds-chips">
+
+- Flight schedules
+- Gate changes
+- Flight delays
+- Boarding updates
+- Baggage updates
+
+</div>
+
+These events can be distributed to:
+
+<div className="cds-chips">
+
+- Mobile applications
+- Kiosks
+- Digital signage
+- Airport displays
+- Passenger notification systems
+- Operational applications
+
+</div>
+
+A flight event can therefore be transformed into coordinated updates across multiple passenger and operational channels.
+
+### DigiYatra and passenger journey
+
+Passenger journeys involve identity verification, self-service, security, boarding, and movement through the airport.
+
+Condense can integrate:
+
+<div className="cds-chips">
+
+- DigiYatra
+- Facial recognition systems
+- Biometric verification
+- Self-service kiosks
+- Passenger flow systems
+- E-gates
+- Passenger notifications
+- Flight updates
+- Digital signage
+- Wayfinding systems
+
+</div>
+
+Real-time event processing can coordinate these systems for identity verification and contactless airport journeys.
+
+### Airport operations control center
+
+An AOCC needs a unified view of airport operations.
+
+Condense can bring together real-time information about:
+
+<div className="cds-chips">
+
+- Flights
+- Gates
+- Terminals
+- Alerts
+- Incidents
+- Assets
+- Airport-wide KPIs
+
+</div>
+
+The resulting events can feed operational dashboards and command-center applications.
+
+```mermaid
+flowchart TD
+  n0["Airport Systems"] --> n1["Real-Time Events"] --> n2["Condense"] --> n3["AOCC Applications"]
+  n2 -.- n2s0("Flights")
+  n2 -.- n2s1("Gates")
+  n2 -.- n2s2("Terminals")
+  n2 -.- n2s3("Incidents")
+  n2 -.- n2s4("Assets")
+  n2 -.- n2s5("Alerts")
+```
+
+### Ground staff and workforce management
+
+Airport operations depend on ground staff, contractors, security teams, housekeeping, maintenance personnel, and other operational teams.
+
+Condense can process real-time workforce and operational events to support:
+
+<div className="cds-chips">
+
+- Workforce tracking
+- Staff utilization
+- Task coordination
+- Response-time monitoring
+- Operational alerts
+- Resource allocation
+
+</div>
+
+This enables workforce applications to respond to current airport conditions rather than relying only on periodic updates.
+
+### Airside vehicle and equipment tracking
+
+Airside operations involve vehicles and equipment such as:
+
+<div className="cds-chips">
+
+- Baggage carts
+- Fuel trucks
+- Shuttle buses
+- Pushback tractors
+- Maintenance vehicles
+
+</div>
+
+Condense can process their real-time location and operational events to support:
+
+<div className="cds-chips">
+
+- Live tracking
+- Utilization analytics
+- Geofencing
+- Asset monitoring
+- Operational coordination
+
+</div>
+
+A typical flow is:
+
+```mermaid
+flowchart TD
+  n0["Airside Asset"] --> n1["Location / Telemetry"] --> n2["Condense"] --> n3["Airport Operations"]
+  n2 -.- n2s0("Tracking")
+  n2 -.- n2s1("Geofencing")
+  n2 -.- n2s2("Utilization")
+  n2 -.- n2s3("Alerts")
+```
+
+### Restricted zone and access management
+
+Airports contain restricted zones including terminals, runways, hangars, and cargo facilities.
+
+Condense can process access-control and security events to support:
+
+<div className="cds-chips">
+
+- Unauthorized access alerts
+- Policy violation detection
+- Restricted-zone monitoring
+- Security workflows
+- Operational notifications
+
+</div>
+
+These events can be correlated with other airport events before being routed to security or operations applications.
+
+### Smart baggage operations
+
+Baggage moves through multiple stages:
+
+<div className="cds-flow">
+
+1. Check-in
+2. Screening
+3. Sorting
+4. Loading
+5. Transfer
+6. Arrival
+
+</div>
+
+Condense can provide the real-time event foundation for tracking baggage across these stages.
+
+Baggage events can support:
+
+<div className="cds-chips">
+
+- Baggage visibility
+- Exception handling
+- Transfer monitoring
+- Operational alerts
+- Baggage status applications
+
+</div>
+
+This can help airports improve baggage visibility and reduce mishandled baggage.
+
+### Digital signage and advertising
+
+Airport displays need to respond to real-time operational conditions.
+
+Condense can connect operational events to:
+
+<div className="cds-chips">
+
+- Passenger information boards
+- Digital displays
+- Retail advertisements
+- Contextual announcements
+- Airport media systems
+
+</div>
+
+For example:
+
+```mermaid
+flowchart TD
+  n0["Flight Event"] --> n1["Condense"]
+  n1 -.- n1s0("Passenger Information")
+  n1 -.- n1s1("Gate Display")
+  n1 -.- n1s2("Announcement")
+  n1 -.- n1s3("Contextual Advertisement")
+```
+
+This allows digital content to be driven by current airport events.
+
+### Predictive airport maintenance
+
+Airport infrastructure continuously generates operational and equipment data.
+
+Condense can process events from:
+
+<div className="cds-chips">
+
+- Elevators
+- Escalators
+- HVAC systems
+- Baggage conveyors
+- Boarding bridges
+- Generators
+- Other airport infrastructure
+
+</div>
+
+Real-time processing can support:
+
+<div className="cds-chips">
+
+- Anomaly detection
+- Equipment monitoring
+- Maintenance alerts
+- Service scheduling
+- Asset health workflows
+
+</div>
+
+## Airport ecosystem
+
+Airport operations require integration across airport systems, airlines, ground handling, baggage, security, infrastructure, and third-party aviation services.
+
+Condense provides an airport-ready ecosystem around the common streaming platform.
+
+```mermaid
+flowchart TD
+  p0["Condense"] --> c0["Core Streaming Foundation"]
+  p0 --> e0["Airport Ecosystem"]
+  c0 --- c1["Kafka<br/>Runtime<br/>Processing<br/>Operations"]
+  e0 --- e1["Connectors<br/>Integrations<br/>Aviation Services<br/>Building Blocks<br/>Applications"]
+```
+
+The ecosystem provides domain-specific capabilities while the core Condense platform provides the streaming and operational foundation.
+
+### Airport system integration
+
+Condense can connect:
+
+<div className="cds-chips">
+
+- AODB
+- FIDS
+- BHS
+- DigiYatra
+- Biometric systems
+- Access control
+- CCTV
+- Airline platforms
+- Airport resource management systems
+- IoT devices
+- Enterprise applications
+- Passenger-facing services
+- Third-party aviation services
+
+</div>
+
+This allows airport teams to build event-driven workflows across systems that were previously operated independently.
+
+## Airport application development
+
+Airport applications frequently combine operational events with business rules, passenger information, workforce workflows, and enterprise integrations.
+
+Condense provides an integrated development environment for creating custom processing and application workloads.
+
+Applications can include:
+
+<div className="cds-chips">
+
+- Passenger journey applications
+- AOCC dashboards
+- Baggage applications
+- Flight information services
+- Digital signage services
+- Workforce management
+- Vehicle tracking
+- Airport analytics
+- Custom aviation services
+
+</div>
+
+Developers can build custom event-driven services and processing logic on the same platform used to operate the underlying streams.
+
+The [Coding Agent](/runtime/ai/agents/coding-agent) can also help you generate application logic.
+
+## Airport workflow orchestration
+
+Airport operations depend on coordinated workflows across multiple systems.
+
+A single operational event can require several downstream actions.
+
+For example:
+
+```mermaid
+flowchart TD
+  n0["Gate Change"] --> n1["Condense"]
+  n1 -.- n1s0("Update FIDS")
+  n1 -.- n1s1("Notify Passenger")
+  n1 -.- n1s2("Update Mobile App")
+  n1 -.- n1s3("Alert Ground Staff")
+  n1 -.- n1s4("Update Digital Signage")
+```
+
+Condense provides the event processing and workflow orchestration layer required to coordinate these actions.
+
+## Deployment and runtime
+
+Airport systems can be operationally critical and may need to run continuously.
+
+Condense supports deployment within the customer's cloud environment using a Bring Your Own Cloud (BYOC) model.
+
+Supported cloud environments include:
+
+- AWS
+- Microsoft Azure
+- Google Cloud
+
+The BYOC model allows airport and aviation organizations to maintain control over:
+
+<div className="cds-chips">
+
+- Operational data
+- Security
+- Governance
+- Compliance
+- Data residency
+- Cloud infrastructure
+
+</div>
+
+Condense manages the platform while the airport's workloads and data remain within the customer's environment.
+
+## Observability and governance
+
+Airport operations require visibility into both infrastructure and application behavior.
+
+Condense provides capabilities for:
+
+<div className="cds-chips">
+
+- Platform observability
+- Application observability
+- Pipeline monitoring
+- Operational diagnostics
+- Governance
+- Access control
+- Deployment management
+- Runtime management
+
+</div>
+
+These capabilities allow airport teams to monitor event flows, applications, and platform health from a common environment.
+
+## Reliability
+
+Condense supports production airport and aviation workloads. The platform targets **99.95% uptime** and includes built-in observability, governance, automation, deployment and operations.
+
+## Without Condense
+
+Building an intelligent airport platform independently can require airport teams to develop and maintain separate solutions for:
+
+<div className="cds-chips">
+
+- AODB integration
+- FIDS integration
+- BHS integration
+- DigiYatra
+- Access control
+- CCTV
+- Airline systems
+- Airport infrastructure
+- IoT
+- Passenger services
+- Notifications
+- Digital signage
+- Baggage visibility
+- Workforce management
+- Airport analytics
+- Monitoring
+- Application development
+
+</div>
+
+Each additional airport system or workflow introduces another integration and operational dependency.
+
+This can result in:
+
+```text wrap
+Airport Systems
+      |
+      +---- Integration Layer
+      |
+      +---- Streaming Layer
+      |
+      +---- Processing Layer
+      |
+      +---- Application Layer
+      |
+      +---- Analytics Layer
+      |
+      +---- Monitoring Layer
+      |
+      +---- Operations Layer
+```
+
+The airport team becomes responsible for maintaining the relationships between each layer.
+
+## The Condense approach
+
+Condense combines these capabilities into one platform.
+
+| Requirement | Condense approach |
+| --- | --- |
+| Airport integrations | Airport-ready connectors, integrations, and APIs |
+| Event streaming | Managed streaming on Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue |
+| Event processing | Real-time transformation, enrichment, and routing |
+| Workflow automation | Event-driven workflow orchestration |
+| Passenger services | Pre-built and custom passenger applications |
+| Airport operations | AOCC and operational applications |
+| Baggage | Real-time baggage event processing |
+| Workforce | Real-time workforce and resource workflows |
+| Airside assets | Vehicle and equipment tracking |
+| Security | Access and restricted-zone event workflows |
+| Infrastructure | IoT and infrastructure event processing |
+| Application development | Integrated development environment |
+| AI-assisted development | AI-powered application development |
+| Deployment | Customer-cloud deployment |
+| Scaling | Built-in scaling capabilities |
+| Observability | Integrated platform and application observability |
+| Governance | Built-in governance and access control |
+| Operations | Unified platform and application operations |
+
+## Airport modernization
+
+Airport modernization often requires long integration, testing, validation, and operational-readiness cycles.
+
+Condense is designed to reduce the number of independent technology layers required to introduce new real-time airport services.
+
+The modernization model can be represented as:
+
+<div className="cds-flow">
+
+1. Existing Airport Systems
+2. Connect
+3. Stream
+4. Process
+5. Build
+6. Deploy
+7. Observe
+8. Operate
+
+</div>
+
+This allows airports to modernize existing operational environments without requiring every legacy system to be replaced.
+
+## Pre-built airport accelerators
+
+Condense can accelerate delivery through reusable airport capabilities and applications.
+
+Examples include:
+
+<div className="cds-chips">
+
+- AOCC dashboards
+- Passenger journey applications
+- Baggage tracking
+- Flight information services
+- Digital signage
+- Workforce management
+- Airport analytics
+- Real-time operational workflows
+
+</div>
+
+These accelerators can be combined with custom applications and integrations for airport-specific requirements.
+
+## Connected airport architecture
+
+A complete intelligent airport architecture can be represented as:
+
+```mermaid
+flowchart LR
+  r0["AIRPORT"] --> g1["Flights"]
+  r0 --> g2["Passengers"]
+  r0 --> g3["Assets"]
+  g1 --> d1["AODB/FIDS"]
+  g2 --> d2["DigiYatra<br/>Mobile Apps"]
+  g3 --> d3["Vehicles<br/>Equipment"]
+  c0["Condense<br/>Connect<br/>Kafka<br/>Process<br/>Build<br/>Deploy<br/>Observe"]
+  d1 --> c0
+  d2 --> c0
+  d3 --> c0
+  b1["BHS"] --> c0
+  b2["Security"] --> c0
+  b3["Infrastructure"] --> c0
+  c0 --> o1["Passenger Services"]
+  c0 --> o2["Airport Operations"]
+  c0 --> o3["Airline Operations"]
+```
+
+## Why airports and aviation organizations use Condense
+
+<Columns cols={2}>
+  <Card title="Unified aviation ecosystem">
+    Connect airport, airline, air traffic control (ATC), ground handling, baggage, security and operational systems through a common real-time platform.
+  </Card>
+  <Card title="Real-time event-driven operations">
+    Respond to flight, gate, baggage, passenger, security, and infrastructure events as they occur.
+  </Card>
+  <Card title="End-to-end operational visibility">
+    Create a unified view across passenger journeys, flight movements, baggage, terminal assets, and airport operations.
+  </Card>
+  <Card title="Integration with existing systems">
+    Integrate legacy airport systems, IoT devices, enterprise applications, and third-party services through connectors and APIs.
+  </Card>
+  <Card title="Application development">
+    Build airport applications, workflows, and services using the same platform that manages the underlying event streams.
+  </Card>
+  <Card title="Faster delivery">
+    Use reusable airport capabilities and AI-assisted development to build new operational applications faster.
+  </Card>
+  <Card title="Deployment flexibility">
+    Deploy Condense within the airport organization's cloud environment or supported on-premises infrastructure.
+  </Card>
+  <Card title="Operations">
+    Operate applications and streaming workloads with observability, governance, automation, and a 99.95% uptime target.
+  </Card>
+</Columns>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="What is an airport operations platform?">
+
+An Airport Operations Platform is a digital foundation that connects airport systems, airline operations, passenger services, ground handling, security, baggage management, and terminal infrastructure. It enables airports to monitor, coordinate, and automate operational workflows.
+
+</Accordion>
+<Accordion title="Why is real-time data important in airport operations?">
+
+Airports generate continuous events including flight updates, passenger movement, baggage status, gate assignments, security alerts, and airside operations. Processing these events in real time can help reduce delays, improve turnaround times, optimize resources, automate workflows, and provide timely information to passengers and operational teams.
+
+</Accordion>
+<Accordion title="What systems need to be integrated in a modern airport?">
+
+Modern airports typically integrate AODB, FIDS, BHS, DigiYatra, biometric systems, access control, CCTV, airport resource management, airline systems, IoT devices, parking systems, enterprise applications, and passenger-facing digital services.
+
+</Accordion>
+<Accordion title="What are the key use cases of airport digital transformation?">
+
+Airport digital transformation can support passenger journey orchestration, AOCC, baggage visibility, airside vehicle tracking, workforce management, predictive maintenance, digital signage, security monitoring, commercial operations, resource optimization, and real-time operational analytics.
+
+</Accordion>
+<Accordion title="How does an event-driven platform improve airport operations?">
+
+An event-driven platform enables airport systems to respond to operational events such as flight delays, gate changes, baggage exceptions, security incidents, and passenger notifications. By coordinating workflows across connected systems, airports can reduce manual intervention and improve operational responsiveness.
+
+</Accordion>
+<Accordion title="How does Condense help modernize airport operations?">
+
+Condense provides a unified event-driven platform for connecting operational systems, processing real-time events, and building applications for passenger services, airport operations, baggage handling, security, ground operations, and other aviation workflows.
+
+</Accordion>
+<Accordion title="Which airport systems can Condense integrate with?">
+
+Condense can integrate with AODB, FIDS, BHS, DigiYatra, access control systems, CCTV, airline platforms, airport resource management systems, IoT devices, enterprise applications and third-party aviation services.
+
+</Accordion>
+<Accordion title="Can Condense support passenger journey and DigiYatra initiatives?">
+
+Yes. Condense can support passenger journey applications by integrating DigiYatra, biometric verification, self-service kiosks, e-gates, passenger notifications, flight updates, digital signage, and wayfinding systems through real-time event processing.
+
+</Accordion>
+<Accordion title="Can Condense be deployed within an airport's existing cloud infrastructure?">
+
+Yes. Condense supports a BYOC deployment model, allowing airports and aviation organizations to deploy the platform within their AWS, Azure, or Google Cloud environments while maintaining control over operational data, governance, compliance, and security.
+
+</Accordion>
+<Accordion title="What makes Condense different from traditional airport integration platforms?">
+
+Traditional integration platforms can focus primarily on connecting systems. Condense combines event streaming, application development, workflow orchestration, deployment automation, observability, governance, and an airport-ready ecosystem on a common platform.
+
+</Accordion>
+</AccordionGroup>
+
+## Summary
+
+Modern airport operations depend on continuous coordination between flights, passengers, baggage, security, workforce, vehicles, infrastructure, and enterprise systems.
+
+Condense provides the real-time foundation for connecting these systems, processing their events, building applications, and operating them at scale.
+
+<div className="cds-flow">
+
+1. Connect
+2. Process
+3. Build
+4. Deploy & Scale
+5. Observe & Govern
+6. Operate
+
+</div>
+
+The result is a common platform for passenger services, flight information, airport operations, baggage management, ground handling, workforce management, airside assets, security, digital infrastructure, predictive maintenance, and other event-driven aviation applications.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Customer stories" icon="users" href="/runtime/why-condense/customer-stories">
+    See what Condense Runtime runs in production.
+  </Card>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    Go from no account to a running pipeline in six steps.
+  </Card>
+</Columns>

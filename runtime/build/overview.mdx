@@ -1,0 +1,35 @@
+---
+title: "Build and run on Condense Runtime"
+sidebarTitle: "Overview"
+description: "Where to start when you build, deploy and run real-time pipelines in Condense Runtime: workspaces, pipelines, transforms, your code and monitoring."
+---
+
+Everything in this tab happens in Core, the app for one environment. You create a workspace, build its pipeline from connectors, transforms and your own code, deploy it, and keep it running.
+
+## How building works
+
+```mermaid
+flowchart LR
+  W[Create a workspace] --> C[Add connectors, transforms and your code]
+  C --> D[Deploy]
+  D --> M[Monitor and right-size]
+```
+
+## In this tab
+
+<Columns cols={2}>
+  <Card title="Pipelines and workspaces" icon="topology-star-3" href="/runtime/build/pipelines">
+    What a pipeline shows, how to create a workspace, and how to start from a copy.
+  </Card>
+  <Card title="Brokers" icon="server" href="/runtime/build/brokers/overview">
+    Save a connection to your own Kafka, Confluent Cloud or NATS, then copy its details when you deploy.
+  </Card>
+  <Card title="Applications" icon="code" href="/runtime/build/applications/overview">
+    Write your own code in the browser IDE, then build, publish and deploy it.
+  </Card>
+  <Card title="Monitor and scale" icon="activity" href="/runtime/build/monitor/monitor-a-pipeline">
+    Status, logs and resource use for each connector, alerts by email, right-sizing advice and troubleshooting.
+  </Card>
+</Columns>
+
+Looking for connectors? The ready-made ones are under [Connectors](/runtime/connectors/overview). Your brokers are in this tab, under [Broker Registry](/runtime/build/brokers/overview). Prefer to build by prompt? See [Vapr](/runtime/ai/vapr/application-lifecycle).

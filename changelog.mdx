@@ -1,0 +1,34 @@
+---
+title: "Changelog"
+description: "What changed in Condense Runtime, by release date, newest first: new features, improvements and fixes."
+rss: true
+---
+
+Every release of Condense Runtime, newest first. These docs always describe the current release. If Condense Runtime runs in your own cloud, compare the dates here with your last upgrade to see what you have. See [Upgrade a BYOC deployment](/runtime/admin/your-cloud/upgrade-a-deployment).
+
+<Update label="29 October 2026" description="Release 3.0, open beta" tags={["New", "Improved", "Fixed"]}>
+
+## New
+
+- **Condense MCP, in beta.** Connect the AI tool you already use and ask about your pipelines, connectors, logs and metrics in plain language. It works as you, so it can only do what you can do. See [Condense MCP](/runtime/ai/mcp/overview).
+- **Broker Registry.** Save a message broker connection once, test it, and copy its details when you deploy. It stores connections to the Embedded NATS JetStream Broker, Confluent Cloud, and your own NATS JetStream and Apache Kafka clusters. Each user has their own registry. See [Broker Registry](/runtime/build/brokers/overview).
+- **Autoscaling Insights.** Insights tells you when the CPU and memory a connector reserves no longer fit what it uses, and you can apply a better figure in one click. See [Autoscaling](/runtime/build/autoscaling/overview).
+- **Plans for every organization.** Every organization is on a plan: Free, Hobby, Team or Enterprise. The plan chip in the top bar opens the **Upgrade plan** window. See [Plans and upgrading](/runtime/admin/plans/overview).
+
+## Improved
+
+- **Vapr stays with an application from idea to production.** Describe what you want, and Vapr drafts it, tests it, deploys it and monitors it. You approve each step. See [Application lifecycle](/runtime/ai/vapr/application-lifecycle).
+- **New sign-up.** Sign up with your email, Google or Microsoft. Condense sets up a Sandbox environment and opens your default workspace with Vapr beside it. See [Sign up and sign in](/runtime/get-started/sign-up-and-sign-in).
+- **After your trial.** If your free trial has ended, signing in takes you to the **Upgrade plan** window.
+
+## Fixed
+
+- Alerts are generated for connectors deployed from the Pipelines page.
+- Turning alerts on or off for one connector no longer changes the other connectors in the environment.
+- A TCP application no longer keeps the same port number when you clone its workspace.
+- You can publish an application in a second SaaS environment.
+- The Library page loads connectors again.
+- The Kafka Sink Connector deploys without asking for MongoDB credentials.
+- The NATS MongoDB Sink Connector deploys when neither NATS nor MongoDB uses authentication.
+
+</Update>

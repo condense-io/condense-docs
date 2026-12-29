@@ -1,0 +1,25 @@
+---
+title: "Deploy with Vapr"
+description: "When the code is ready, Vapr asks before it deploys, and the Pipeline Agent collects what the deployment needs."
+---
+
+1. Vapr asks: *Dev is done. Do you want me to deploy this?*
+2. You answer **yes**. Without a yes, nothing is deployed.
+3. The **Pipeline Agent** takes over and asks for the values the application needs, such as connection details and topic names, when it needs them.
+4. When the deployment is done, Vapr comes back and offers the next step: *Do you want to test it end to end?*
+
+<Frame caption="Vapr asking before it deploys. Here it offers to deploy a connector, and the Pipeline Agent takes over once the user says yes.">
+![Vapr asking before it deploys. Here it offers to deploy a connector, and the Pipeline Agent takes over once the user says yes.](/images/open-vapr/the-full-screen-vapr-chat-your-conversations-are-listed-on-t.png)
+</Frame>
+
+<Tip>
+Keep your broker details handy. If you saved them in **Broker Registry**, you can copy them from there. See [Broker Registry](/runtime/build/brokers/overview).
+</Tip>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Test your application" icon="arrow-right" href="/runtime/ai/vapr/test">
+    Prove the deployed pipeline works end to end.
+  </Card>
+</Columns>

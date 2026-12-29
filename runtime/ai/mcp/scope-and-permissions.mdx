@@ -1,0 +1,69 @@
+---
+title: "Scope and permissions"
+description: "How Condense decides what your AI tool can do: your approval, your administrator's policy and your Condense role. Includes the two operational modes."
+---
+
+Your AI tool does not get its own permissions in Condense. It works as you, and Condense narrows what it can do in three places.
+
+## Three controls, and the narrowest wins
+
+```mermaid
+flowchart TD
+    Start["Your AI tool calls a tool"] --> A{"Did you approve<br/>this tool?"}
+    A -- No --> X["Refused"]
+    A -- Yes --> B{"Does your administrator allow it<br/>in this environment?"}
+    B -- No --> X
+    B -- Yes --> C{"Does your Condense role<br/>allow it?"}
+    C -- No --> X
+    C -- Yes --> OK["Allowed"]
+```
+
+- **What you approve.** You set it on the approval page, and later on the AI Tools page.
+- **What your administrator allows.** An Organization Admin sets it in AI Governance, for each environment.
+- **What your Condense role allows.** Your administrators set it through your roles in the environment and the workspace.
+
+Approving a connection never gives you anything new. If you cannot do something in Condense yourself, your AI tool cannot do it for you. If your AI tool cannot read something you expect, the fix is a role from your administrator.
+
+## Operational modes
+
+An Organization Admin chooses an operational mode for each environment in [AI Governance](/runtime/ai/mcp/ai-governance).
+
+- **Strict read-only.** AI tools can only read data. Any action that modifies state is blocked, regardless of a member's Condense permissions. For example, a member who can deploy connectors in Condense cannot deploy one through an AI tool in this environment.
+- **Adaptive, follow each member's role.** AI tools inherit each member's Condense permissions, allowing only actions the signed-in member is already authorized to perform. For example, a member who can deploy in a workspace can deploy through their AI tool. A member who cannot, cannot.
+
+A new environment starts in Adaptive mode with every tool allowed, until an Organization Admin changes it in AI Governance.
+
+In a read-only environment, the approval page lists the tools with no checkboxes, because there is no choice left to make.
+
+## What you can configure
+
+- **Environment.** The one environment a connection reads. You set it on the approval page.
+- **Permissions.** Which tools an AI tool may use. You set them on the approval page, then with **Edit Permissions** on the AI Tools page.
+- **Operational mode.** Whether changes are blocked in an environment. An Organization Admin sets it in AI Governance.
+- **Allowed tools.** Which tool groups and tools AI tools may use in an environment. An Organization Admin sets them in AI Governance.
+- **Pause, resume, disconnect.** Whether a tool or a member's connection works. You decide for your own tools on the AI Tools page. Administrators decide for any tool or member in AI Access Management.
+
+## Which roles can do what
+
+Condense roles are described in [Roles and permissions](/runtime/admin/roles-and-permissions). Condense MCP does not add roles of its own.
+
+- To **read** pipelines, connectors, configurations and logs, you need access to the environment and the workspace.
+- To read **metrics, utilization and alerts**, you need a Condense role that can see them. The metrics tools follow your role like every other tool.
+- To **deploy** a connector, you need a role that lets you deploy in that workspace.
+- To open **AI Governance**, you need an Organization Admin account that has AI Governance access.
+- To open **AI Access Management**, you need an Organization Admin account that has access to it.
+
+## When something is refused
+
+If a tool is switched off for your account or role, your AI tool reports **Access denied**. Ask your Condense administrator to enable it. See [Errors and troubleshooting](/runtime/ai/mcp/errors-and-troubleshooting).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="AI Governance" icon="shield-check" href="/runtime/ai/mcp/ai-governance">
+    Set what AI tools may do in each environment.
+  </Card>
+  <Card title="Your connected AI tools" icon="arrow-right" href="/runtime/ai/mcp/your-connected-tools">
+    Edit what a connected AI tool can use, or disconnect it.
+  </Card>
+</Columns>

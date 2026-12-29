@@ -1,0 +1,671 @@
+---
+title: "Automotive OEM"
+description: "How automotive OEMs use Condense Runtime to stream vehicle, ECU and telematics data and build diagnostics, OTA, vehicle health and aftermarket services."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=LzJj8mXrgSw" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/LzJj8mXrgSw/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">From vehicle data to real-time decisions: a webinar with Bosch Mobility Platform and Solutions</span><span className="cds-video-meta">45 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Automotive original equipment manufacturers (OEMs) build connected vehicles that generate, exchange and act on data throughout the vehicle lifecycle. Signals from vehicles, electronic control units (ECUs), telematics, diagnostics, software state, enterprise systems, APIs, devices and event streams together form a continuous flow of operational data.
+
+<Frame>
+  ![Connected truck linked to OTA and vFOTA, an OEM war room, event-driven applications, connected solutions and BYOC deployment](/images/automotive-oem/connected-truck-linked-to-ota-and-vfota-an-oem-war-room-even.png)
+</Frame>
+
+Condense Runtime is a real-time data streaming and application platform for these workloads. It works with Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue. In one platform it covers data connectivity, event streaming, stream processing, application development, deployment, scaling, observability and governance, plus automotive-specific capabilities.
+
+OEM teams can build, deploy and operate real-time automotive services across the vehicle lifecycle: connectivity and provisioning, diagnostics, vehicle health, over-the-air (OTA) updates and software lifecycle management, engineering analytics, and aftermarket services.
+
+## Why real-time matters in automotive
+
+Connected vehicles produce continuous streams of vehicle, driver and operational events. Collecting these events is not enough: you must process them quickly enough to trigger the right business or operational action.
+
+A vehicle event may pass through event processing, business logic, enterprise integrations and application orchestration before anyone acts on it. If each of these is a separate system, each stage adds latency and operational complexity.
+
+Consider a diagnostic trouble code (DTC):
+
+<div className="cds-flow">
+
+1. Vehicle / ECU
+2. Telematics / Device
+3. Event Ingestion
+4. Event Processing
+5. Business Logic
+6. Enterprise Integration
+7. Application
+8. Service Action
+
+</div>
+
+Condense gives these stages one event foundation, so you can connect, process and deliver automotive data to applications without a separate platform for each stage.
+
+## Condense Runtime for automotive OEMs
+
+Condense combines real-time streaming with an automotive ecosystem, and works in four stages:
+
+```mermaid
+flowchart LR
+  n0["Connect"] --> n1["Process"] --> n2["Build"] --> n3["Deploy & Scale"]
+```
+
+### Connect
+
+Ingest real-time automotive data from:
+
+<div className="cds-chips">
+
+- Vehicles
+- ECUs
+- Telematics devices
+- Enterprise systems
+- APIs
+- IoT devices
+- Existing event streams
+
+</div>
+
+Automotive-specific connectors, protocols, and integrations can be used alongside general-purpose Condense connectors.
+
+### Process
+
+Transform and enrich vehicle events using built-in stream processing.
+
+Processing can include:
+
+<div className="cds-chips">
+
+- Filtering
+- Transformation
+- Enrichment
+- Normalization
+- Routing
+- Business rules
+- Domain-specific transformations
+- Event correlation
+
+</div>
+
+### Build
+
+Build event-driven applications and microservices on top of the streaming foundation.
+
+Developers can write microservices in their preferred language. The [Coding Agent](/runtime/ai/agents/coding-agent) can also generate application logic from your requirements.
+
+### Deploy & scale
+
+Run applications and pipelines in the customer's cloud environment with managed deployment and automatic scaling.
+
+Condense also provides platform agents such as the **Pipeline Agent** for operational workflows and automation.
+
+## Automotive data architecture
+
+A typical automotive workload can combine vehicle data with enterprise and application data:
+
+```mermaid
+flowchart TD
+  a0["Vehicles / ECUs"]
+  a0 -.- s1("Telematics Devices")
+  a0 -.- s2("Vehicle Signals")
+  a0 -.- s3("Diagnostics")
+  a0 -.- s4("Software State")
+  a0 --> a1["Condense Connect"] --> a2["Message broker"] --> a3["Stream Processing<br/>Transform / Enrich<br/>Filter / Route"]
+  a3 --> o1["Applications"]
+  a3 --> o2["Analytics"]
+  a3 --> o3["Enterprise Systems"]
+```
+
+Multiple downstream applications can share the same event foundation instead of each building its own ingestion and processing stack.
+
+## Unified platform for the automotive lifecycle
+
+Condense can support real-time automotive services across the manufacturing and connected-vehicle lifecycle.
+
+### Connected vehicle operations center
+
+Provide real-time visibility into:
+
+<div className="cds-chips">
+
+- Fleet health
+- Service status
+- Vehicle utilization
+- Alerts
+- Operational KPIs
+
+</div>
+
+Vehicle events can be continuously processed and delivered to centralized operations applications.
+
+### Remote diagnostics and predictive maintenance
+
+Process vehicle health and diagnostic events to support proactive service actions.
+
+Typical signals include:
+
+<div className="cds-chips">
+
+- DTCs
+- Warning lamps
+- Regeneration events
+- Inducement conditions
+- Vehicle health indicators
+- Engine health
+- Battery performance
+
+</div>
+
+A diagnostic event can be enriched with vehicle and operational context before being routed to a service application.
+
+```mermaid
+flowchart TD
+  n0["Diagnostic Event"] --> n1["Event Processing"] --> n2["Service Decision"]
+  n1 -.- n1s0("Vehicle Context")
+  n1 -.- n1s1("Rules")
+  n1 -.- n1s2("Enrichment")
+  n2 -.- n2s0("Alert")
+  n2 -.- n2s1("Service Notification")
+  n2 -.- n2s2("Application Workflow")
+  n2 -.- n2s3("Analytics")
+```
+
+### OTA and software lifecycle management
+
+Software-defined vehicles require software and firmware to be managed throughout the vehicle lifecycle.
+
+Condense provides the event and application foundation for:
+
+<div className="cds-chips">
+
+- OTA campaign management
+- vFOTA workflows
+- Software and firmware updates
+- Campaign tracking
+- Rollout monitoring
+- Software state tracking
+- Software compliance
+
+</div>
+
+A typical software lifecycle can be represented as:
+
+```mermaid
+flowchart TD
+  n0["OTA Campaign"] --> n1["Vehicle Selection"] --> n2["Update Event"] --> n3["Vehicle / Device"] --> n4["Update Status"]
+  n4 -.- n4s0("Success")
+  n4 -.- n4s1("Failure")
+  n4 -.- n4s2("Retry")
+  n4 -.- n4s3("Compliance")
+```
+
+### Vehicle health and performance analytics
+
+Process continuous vehicle data to understand vehicle condition, performance, and utilization.
+
+Typical signals include:
+
+<div className="cds-chips">
+
+- Fuel consumption
+- AdBlue usage
+- Battery performance
+- Engine health
+- Critical vehicle parameters
+- Utilization
+
+</div>
+
+Processed events can be delivered to analytics, dashboards, applications, and storage systems.
+
+### Engineering intelligence and R&D analytics
+
+Field data provides engineering teams with continuous visibility into how vehicles and components behave in real operating conditions.
+
+Condense can provide event streams for:
+
+<div className="cds-chips">
+
+- Vehicle behavior analysis
+- Component performance
+- Software effectiveness
+- Field diagnostics
+- Product performance
+- Engineering analysis
+
+</div>
+
+These streams can feed analytics and engineering systems used for continuous product improvement.
+
+### Connected vehicle provisioning and compliance
+
+Connected vehicle programs require provisioning and lifecycle management from factory through field operation.
+
+Condense can support workflows involving:
+
+<div className="cds-chips">
+
+- VIN-IMEI mapping
+- Device onboarding
+- SIM lifecycle
+- Vehicle activation
+- Certification workflows
+- Dealer workflows
+- Compliance processes
+
+</div>
+
+## Software-defined vehicles
+
+A Software-Defined Vehicle (SDV) continuously uses software to enhance vehicle functionality, performance, and customer experiences through remote updates, digital services, and connected applications.
+
+SDV programs require a real-time foundation that can connect vehicle events, software state, update campaigns, operational systems, and customer-facing applications.
+
+Condense provides:
+
+<div className="cds-chips">
+
+- Real-time event streaming
+- Vehicle and device connectivity
+- Event processing
+- Application development
+- OTA and software lifecycle workflows
+- Application deployment
+- Observability and operations
+
+</div>
+
+This allows SDV services to be developed and operated on the same streaming foundation.
+
+## Aftermarket services
+
+Connected vehicle data can extend beyond vehicle operations into digital aftermarket services.
+
+Real-time data can support:
+
+<div className="cds-chips">
+
+- Proactive maintenance
+- Remote diagnostics
+- Service notifications
+- OTA updates
+- Warranty insights
+- Digital aftersales experiences
+- Vehicle uptime workflows
+
+</div>
+
+By processing vehicle events continuously, OEMs can move from reactive service processes to event-driven service workflows.
+
+## Automotive ecosystem
+
+Automotive workloads require capabilities that are specific to the industry. Vehicle data can involve different devices, protocols, identifiers, diagnostic formats, enterprise workflows, and certification requirements.
+
+Condense extends its core platform with automotive-specific capabilities.
+
+```mermaid
+flowchart TD
+  p0["Condense Platform"] --> c0["Core Streaming Foundation"]
+  p0 --> e0["Automotive Ecosystem"]
+  c0 --- c1["Kafka<br/>Runtime<br/>Processing<br/>Operations"]
+  e0 --- e1["Connectors<br/>Protocols<br/>Parsers<br/>Integrations<br/>Workflows<br/>Applications"]
+```
+
+The core platform remains reusable while specialized automotive capabilities can be introduced where required.
+
+### Automotive-ready capabilities
+
+The automotive ecosystem can provide:
+
+<div className="cds-chips">
+
+- Automotive protocol support
+- Device connectors
+- Vehicle data parsers
+- Telematics integrations
+- VIN-IMEI mapping
+- OTA and vFOTA building blocks
+- Device management
+- SIM operations
+- Certification workflows
+- Driver analytics
+- OEM onboarding workflows
+- Connected-vehicle applications
+
+</div>
+
+This allows OEM teams to use domain-ready capabilities instead of developing and maintaining every integration and workflow independently.
+
+## Pre-built applications and accelerators
+
+Condense can provide application building blocks for common automotive requirements.
+
+Examples include:
+
+<div className="cds-chips">
+
+- OTA and vFOTA
+- Device management
+- SIM operations
+- OEM onboarding
+- VIN-IMEI mapping
+- Certification workflows
+- Driver analytics
+- Connected vehicle operations
+- Analytics workflows
+
+</div>
+
+These capabilities can be combined with custom applications and transformations to address OEM-specific requirements.
+
+## Building automotive applications
+
+Automotive applications frequently combine real-time events with business logic and integrations.
+
+Condense allows teams to build these applications on the same streaming foundation.
+
+Applications can be developed using:
+
+<div className="cds-chips">
+
+- Custom event-driven microservices
+- Custom transforms
+- Automotive-specific capabilities
+- APIs
+- Enterprise integrations
+
+</div>
+
+Developers can use the built-in development environment to create and manage application logic. The Coding Agent can help generate event-driven microservices.
+
+The resulting applications can be deployed and operated through Condense without maintaining a separate application platform.
+
+## Deployment and scaling
+
+Automotive workloads often need to run continuously and handle changes in event volume as vehicle populations, applications, and services grow.
+
+Condense supports:
+
+<div className="cds-chips">
+
+- Deployment in the customer's cloud
+- Automatic scaling
+- Application management
+- Pipeline management
+- Kubernetes-based operations
+- Runtime management
+- Platform observability
+
+</div>
+
+Condense can be deployed through cloud marketplaces or on-premises infrastructure. A production-ready platform deployment can be completed in approximately **1 to 2 hours** through supported deployment methods.
+
+## BYOC for automotive OEMs
+
+Condense follows a fully managed Bring Your Own Cloud (BYOC) model.
+
+The platform can run within the customer's:
+
+<div className="cds-chips">
+
+- AWS environment
+- Azure environment
+- Google Cloud environment
+- OCI environment
+- On-premises environment
+
+</div>
+
+This model allows OEMs to retain control over their data and infrastructure while Condense manages the platform.
+
+BYOC supports requirements around:
+
+<div className="cds-chips">
+
+- Data ownership
+- Governance
+- Compliance
+- Data residency
+- Existing cloud investments
+- Infrastructure control
+
+</div>
+
+## Security, governance, and operations
+
+Automotive workloads can be mission-critical and require operational controls beyond basic event processing.
+
+Condense provides capabilities for:
+
+<div className="cds-chips">
+
+- Security
+- Access control
+- Governance
+- Observability
+- Platform operations
+- Application operations
+- Runtime monitoring
+- Deployment management
+- 99.95% uptime target
+
+</div>
+
+With these controls you run the platform and your applications as production systems, instead of treating streaming infrastructure as a separate operational concern.
+
+## Without Condense vs. the Condense approach
+
+Building a connected vehicle platform using separate technologies can require OEM teams to assemble and maintain multiple layers.
+
+| Requirement | Without Condense | With Condense |
+| --- | --- | --- |
+| OEM integrations | Custom telematics, CAN, AIS-140, MQTT and other integrations | Automotive-ready connectors and parsers |
+| Connected vehicle workflows | Build VIN-IMEI, OTA, KYC, certification and FMS workflows independently | Pre-built connected-vehicle building blocks |
+| Protocol maintenance | Maintain each OEM, device, and protocol integration | Managed automotive ecosystem |
+| Streaming foundation | Operate separate streaming infrastructure | Managed streaming on Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue |
+| Application development | Separate development and runtime stack | Integrated application development and runtime |
+| Deployment | Configure packaging, CI/CD, and deployment automation | Integrated build and deployment |
+| Lifecycle management | Manage versions, dependencies, releases, and compatibility independently | Managed application lifecycle |
+| Operations | Operate separate infrastructure and applications | Unified observability and operations |
+
+## Why automotive OEMs choose Condense
+
+<Columns cols={2}>
+  <Card title="Unified platform">
+    Condense combines streaming infrastructure, data integration, processing, application development, deployment, and operations in a common environment.
+  </Card>
+  <Card title="Automotive ecosystem">
+    Automotive connectors, protocols, integrations, and domain capabilities reduce the amount of automotive-specific infrastructure OEM teams need to build and maintain.
+  </Card>
+  <Card title="Production-ready building blocks">
+    Pre-built capabilities for OTA/vFOTA, device management, VIN-IMEI mapping, certification workflows, OEM onboarding, driver analytics, and connected vehicle operations accelerate application development.
+  </Card>
+  <Card title="Data control through BYOC">
+    The platform runs within the customer's cloud or supported on-premises infrastructure, allowing OEMs to retain control over data, governance, and compliance.
+  </Card>
+  <Card title="Reliability">
+    Security, observability and governance controls, and a **99.95% uptime target** for production workloads.
+  </Card>
+  <Card title="Integrated development and operations">
+    Developers can build event-driven applications while platform teams manage deployment, scaling, runtime, and operations within the same platform.
+  </Card>
+</Columns>
+
+## Production reference
+
+Condense has been deployed for large-scale automotive workloads.
+
+One production deployment is with **Volvo Eicher Commercial Vehicles (VECV)**:
+
+<Columns cols={3}>
+  <Card title="250,000+" className="cds-stat">
+    It processes data from more than 250,000 connected vehicles.
+  </Card>
+  <Card title="150 TB+" className="cds-stat">
+    It handles more than 150 TB of data per month.
+  </Card>
+  <Card title="120 to 500 Mbps" className="cds-stat">
+    The deployment operates with dynamic throughput.
+  </Card>
+  <Card title="Below 500 ms" className="cds-stat">
+    Pipeline latency.
+  </Card>
+</Columns>
+
+Condense is deployed within the customer's cloud environment using the BYOC model.
+
+The VECV deployment is a production reference for large-scale connected-vehicle workloads.
+
+## Connected automotive architecture
+
+A complete automotive implementation can bring together the platform, ecosystem, applications, and enterprise systems:
+
+```mermaid
+flowchart LR
+  r0["AUTOMOTIVE OEM"] --> s1["Vehicles"]
+  r0 --> s2["Devices"]
+  r0 --> s3["Enterprise Systems / APIs"]
+  c0["Condense<br/>Connect<br/>Managed Kafka<br/>Process<br/>Build<br/>Deploy & Scale<br/>Observe & Govern"]
+  s1 --> c0
+  s2 --> c0
+  s3 --> c0
+  c0 --> o1["Operations"]
+  c0 --> o2["Analytics"]
+  c0 --> o3["Applications"]
+  o1 --> z0["Automotive Business Outcomes"]
+  o2 --> z0
+  o3 --> z0
+```
+
+## Automotive OEM use case coverage
+
+| Area | Representative workloads |
+| --- | --- |
+| **Connected vehicles** | Vehicle connectivity, telemetry, operations center |
+| **Diagnostics** | DTCs, warning lamps, vehicle health, predictive maintenance |
+| **Software lifecycle** | OTA, vFOTA, campaign management, software compliance |
+| **Vehicle performance** | Fuel, AdBlue, battery, engine and operational parameters |
+| **Engineering** | Vehicle behavior, component performance, field diagnostics |
+| **Provisioning** | VIN-IMEI, device onboarding, SIM lifecycle, activation |
+| **Compliance** | Certifications, regulatory workflows, operational compliance |
+| **Aftermarket** | Service notifications, warranty insights, proactive maintenance |
+| **SDV** | Remote software, digital services, connected applications |
+| **Analytics** | Real-time operational and engineering analytics |
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="What is a connected vehicle platform?">
+
+A connected vehicle platform enables Automotive OEMs to collect, process, and act on real-time vehicle data while supporting services such as OTA updates, diagnostics, fleet operations, analytics, and customer-facing applications.
+
+</Accordion>
+<Accordion title="Why is real-time data important for automotive OEMs?">
+
+Real-time data enables OEMs to monitor vehicle health, detect issues proactively, optimize operations, automate service workflows, and deliver connected vehicle experiences without unnecessary delays.
+
+</Accordion>
+<Accordion title="What challenges do automotive OEMs face when building connected vehicle platforms?">
+
+OEMs typically need to integrate vehicle protocols, devices, enterprise systems, applications, diagnostics, software lifecycle systems, analytics, and operational workflows while also managing scalability, security, and ongoing maintenance.
+
+</Accordion>
+<Accordion title="How do automotive OEMs process vehicle telemetry at scale?">
+
+Vehicle telemetry can be ingested through connected devices and enterprise systems, streamed through Kafka, processed in real time, and routed to applications, analytics, and downstream systems. Condense combines these capabilities within a common platform.
+
+</Accordion>
+<Accordion title="What is a software-defined vehicle?">
+
+A Software-Defined Vehicle uses software to continuously enhance vehicle functionality, performance, and customer experiences through remote updates, digital services, and connected applications.
+
+</Accordion>
+<Accordion title="How do OTA and vFOTA benefit automotive OEMs?">
+
+OTA and vFOTA allow OEMs to remotely deploy software and firmware updates, manage campaigns, track rollout progress, reduce workshop visits, and support Software-Defined Vehicle programs.
+
+</Accordion>
+<Accordion title="What are the key components of a connected vehicle ecosystem?">
+
+A connected vehicle ecosystem typically includes vehicle connectivity, telematics, real-time streaming, diagnostics, OTA management, analytics, enterprise integrations, applications, and operational workflows. Condense provides a common platform across these capabilities and extends it through automotive-specific ecosystem components.
+
+</Accordion>
+<Accordion title="Why do automotive OEMs use BYOC?">
+
+BYOC allows OEMs to retain control of their data and infrastructure, meet data residency and compliance requirements, and use existing cloud investments while Condense manages the platform.
+
+</Accordion>
+<Accordion title="How does Condense reduce connected vehicle platform complexity?">
+
+Condense brings data ingestion, streaming, processing, application development, deployment, scaling, observability, governance, and operations into one platform. Automotive-specific connectors, integrations, and building blocks further reduce the need to build and maintain these capabilities independently.
+
+</Accordion>
+<Accordion title="How can connected vehicle platforms improve aftermarket services?">
+
+Real-time vehicle data can support proactive maintenance, remote diagnostics, service notifications, OTA updates, warranty insights, and digital aftersales services.
+
+</Accordion>
+<Accordion title="How can automotive OEMs improve vehicle uptime?">
+
+OEMs can continuously monitor vehicle health, diagnostics, fault codes, software state, and operating parameters. These events can be processed into alerts, service workflows, and predictive operational actions.
+
+</Accordion>
+<Accordion title="What should an automotive OEM look for in a real-time platform?">
+
+Key considerations include:
+
+<div className="cds-chips">
+
+- Real-time data ingestion
+- Streaming scalability
+- Automotive protocol and device support
+- Diagnostics and vehicle health processing
+- OTA and software lifecycle capabilities
+- Application development
+- Deployment flexibility
+- Security and governance
+- Observability
+- Enterprise integrations
+- Domain ecosystem
+- Production reliability
+
+</div>
+
+Condense brings these capabilities together on a streaming foundation that works with Apache Kafka, NATS, Solace, RabbitMQ or any other message broker or queue.
+
+</Accordion>
+</AccordionGroup>
+
+## Summary
+
+Automotive OEMs are moving from vehicles that primarily generate data to connected products that continuously communicate, receive software updates, expose operational state, and participate in digital services.
+
+This requires more than a messaging system. OEM teams need a platform that can connect heterogeneous data sources, process events continuously, build applications, deploy them into production, scale them as workloads grow, and operate them reliably.
+
+Condense provides this common foundation while extending it with automotive-specific connectors, protocols, integrations, workflows, applications, and ecosystem capabilities.
+
+<div className="cds-flow">
+
+1. Connect
+2. Process
+3. Build
+4. Deploy & Scale
+5. Operate
+6. Improve
+
+</div>
+
+The same platform can support connected vehicle operations, diagnostics, predictive maintenance, OTA and vFOTA, vehicle health, engineering intelligence, provisioning, compliance, Software-Defined Vehicle initiatives, analytics, and aftermarket services across the automotive lifecycle.
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Customer stories" icon="users" href="/runtime/why-condense/customer-stories">
+    See what Condense Runtime runs in production.
+  </Card>
+  <Card title="Your first hour" icon="rocket" href="/runtime/get-started/first-hour">
+    Go from no account to a running pipeline in six steps.
+  </Card>
+</Columns>

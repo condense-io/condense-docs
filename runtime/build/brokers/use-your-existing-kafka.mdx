@@ -1,0 +1,68 @@
+---
+title: "Use your existing Kafka with Condense Runtime"
+sidebarTitle: "Use your existing Kafka"
+description: "Already run Kafka? Keep it. Save its details in Broker Registry and copy them into a connector's settings when you deploy. Your topics and ACLs stay put."
+---
+
+<div className="cds-player">
+<a className="cds-video" href="https://www.youtube.com/watch?v=Z3Et03UO7YE" target="_blank" rel="noopener noreferrer">
+  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/Z3Et03UO7YE/hq720.jpg)" }} />
+  <span className="cds-video-text"><span className="cds-video-title">Connect your own Apache Kafka</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
+</a>
+</div>
+
+Condense Runtime reads from and writes to the Kafka you already run, so there is nothing to move. If you already use Condense, you have nothing to do.
+
+## Which one describes you
+
+<Columns cols={2}>
+  <Card title="Already on Condense" icon="circle-check">
+    Nothing to do. Your pipelines keep running as they are.
+  </Card>
+  <Card title="Running Kafka somewhere else" icon="plug-connected">
+    Save a connection to it in Broker Registry, then copy its details into a connector's settings when you deploy.
+  </Card>
+</Columns>
+
+## Connect the Kafka you already run
+
+<Steps>
+  <Step title="Open Broker Registry">
+    In Core, open **Settings**. Under **Manage**, select **Broker Registry**.
+  </Step>
+  <Step title="Add the connection">
+    Choose **Apache Kafka** for a cluster you run, or **Confluent Cloud**. Enter the bootstrap servers and how to sign in. See [Add a connection](/runtime/build/brokers/add-a-connection) and [Broker types and authentication](/runtime/build/brokers/broker-types).
+  </Step>
+  <Step title="Test it, then save it">
+    Select **Test Connection**. Condense saves the connection only after the test succeeds. See [Test your connection](/runtime/build/brokers/test-a-connection).
+  </Step>
+  <Step title="Copy it when you deploy">
+    In the top navigation bar of Core, hover to see your saved connections, copy the details you need and paste them into the connector's settings in the deployment form. Type the topic name yourself. See [Deploy a connector](/runtime/connectors/deploy-a-connector).
+  </Step>
+</Steps>
+
+## What you can connect
+
+- **Apache Kafka you run:** self-hosted, VPC-peered or external clusters.
+- **Confluent Cloud,** with its Schema Registry if you use one.
+- **Other Kafka services,** such as Amazon MSK, Aiven for Apache Kafka, Redpanda and Azure Event Hubs through its Kafka endpoint. Save them as Apache Kafka. They must accept one of the sign-in methods Broker Registry lists: SASL with PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, GSSAPI (Kerberos) or OAUTHBEARER, or TLS certificates.
+
+## What stays where it is
+
+- Your topics, schemas and ACLs (access control lists) stay in your Kafka. You keep managing them where you do today.
+- Condense Runtime works with the access the credentials you enter have.
+
+## Questions
+
+Talk to our team through [Contact Sales](/runtime/admin/support/contact-sales).
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Deploy a connector" icon="arrow-right" href="/runtime/connectors/deploy-a-connector">
+    Copy a saved connection into a connector's settings.
+  </Card>
+  <Card title="Manage your connections" icon="arrow-right" href="/runtime/build/brokers/manage-connections">
+    Re-configure or disconnect a saved connection.
+  </Card>
+</Columns>

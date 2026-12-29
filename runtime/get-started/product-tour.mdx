@@ -1,0 +1,150 @@
+---
+title: "Explore the product tour"
+sidebarTitle: "Explore the product tour"
+description: "Try Condense Runtime before you sign up: a ready-made environment with sample workspaces, pipelines, connectors, transforms and applications. No credit card."
+---
+
+The **Condense Product Tour** is a shared demonstration environment that you open as a guest. You can look through sample pipelines, edit and build sample applications, and publish them. You cannot deploy them, create workspaces or save platform configuration.
+
+The tour includes sample workspaces, production-like pipelines, prebuilt connectors, transforms and applications. Go at your own pace: inspect configurations and try the development workflow without changing the shared environment.
+
+<Columns cols={3}>
+  <Card title="No account needed" icon="user-check">
+    A guest session opens the tour. No account or credit card is required.
+  </Card>
+  <Card title="Real examples" icon="topology-star-3">
+    Sample workspaces, each built around a real-world use case.
+  </Card>
+  <Card title="Hands on" icon="code">
+    Edit, build, test and publish sample applications.
+  </Card>
+</Columns>
+
+## Launch the product tour
+
+Select **Condense Product Tour** from the Condense website. A guest session is created automatically and the demonstration environment opens with pre-configured workspaces. A guided walkthrough introduces the platform and highlights what you can do.
+
+<Note>
+  The Product Tour is a shared environment designed for evaluation. Administrative operations and deployment actions are intentionally restricted.
+</Note>
+
+<Frame caption="The demonstration environment, with its guided walkthrough">
+  ![Launching the Condense Product Tour](/images/product-tour/launching-the-condense-product-tour.png)
+</Frame>
+
+## Explore workspaces
+
+A workspace is a separate space for organizing streaming applications and related resources. Each workspace in the Product Tour shows a real-world use case, so you can see how different streaming solutions are structured.
+
+Open any available workspace to begin exploring its pipelines, connectors, transforms and applications.
+
+<Frame caption="Sample workspaces in the Product Tour">
+  ![Workspaces in the Condense Product Tour](/images/product-tour/workspaces-in-the-condense-product-tour.png)
+</Frame>
+
+## Understand streaming pipelines
+
+Pipelines define how streaming data moves through Condense. They connect data sources, processing logic and destination systems into a single execution flow.
+
+Open any sample pipeline to see how these components work together. Select a node to see its configuration, status, resource use, environment variables and logs. Use the tour to see how connectors, transforms and applications work together in a complete pipeline.
+
+<Frame caption="A sample pipeline. Select any node to see its configuration, status and logs.">
+  ![A streaming pipeline in the Condense Product Tour](/images/product-tour/a-streaming-pipeline-in-the-condense-product-tour.png)
+</Frame>
+
+## Review available connectors
+
+Connectors integrate external systems with Condense and serve as the entry and exit points for streaming data.
+
+Open **Library** from the menu next to the workspace name. Select any connector to see its details, the settings it asks for, and its documentation. See [Library](/runtime/connectors/overview).
+
+Deployment actions are disabled in the Product Tour.
+
+## Explore stream processing
+
+Transforms process data between the stages of a pipeline. Each transform does one job, such as filtering, enriching, routing, aggregating, splitting or merging events, before they reach downstream systems.
+
+## Try application development
+
+Applications are your own code, running as part of a pipeline. You keep the source in a Git repository and build custom components with your own processing logic. The Product Tour lets you try the whole workflow.
+
+<Steps>
+  <Step title="Connect a repository">
+    Open **Applications** and connect to one of the available GitHub repositories, then select a branch.
+  </Step>
+  <Step title="Open the development environment">
+    Configure application details and launch the integrated development environment.
+  </Step>
+  <Step title="Edit, build and test">
+    Edit source code, configure environment variables, build the application and test application behavior.
+  </Step>
+  <Step title="Publish">
+    Publish the application as a **Transform**, **Input Connector** or **Output Connector**.
+  </Step>
+</Steps>
+
+The Product Tour includes access to these sample repositories:
+
+- `experiencecondense/auto-twin-backend`
+- `experiencecondense/fms-backend`
+- `experiencecondense/spot-the-fraudster-api`
+- `experiencecondense/spot-the-fraudster-fraud-engine`
+- `experiencecondense/spot-the-fraudster-utils`
+
+<Note>
+  Applications published during the Product Tour are available in the catalog as reusable components. Deploying published applications into a streaming pipeline is not available in the Product Tour. Complete the **Condense Signup** to deploy applications within your own pipelines.
+</Note>
+
+<Frame caption="Application development in the Product Tour">
+  ![Application development in the Condense Product Tour](/images/product-tour/application-development-in-the-condense-product-tour.png)
+</Frame>
+
+## Product tour capabilities
+
+The Product Tour provides access to the core capabilities of Condense while preserving the integrity of the shared demonstration environment.
+
+<Columns cols={2}>
+  <Card title="Available in the Product Tour" icon="circle-check">
+    - Explore workspaces
+    - Open streaming pipelines
+    - Review connector configuration
+    - Browse connector documentation
+    - Explore transforms
+    - View logs and runtime information
+    - Configure environment variables
+    - Edit and build sample applications
+    - Test application changes
+    - Publish connectors or transforms
+  </Card>
+  <Card title="Not available in the Product Tour" icon="lock">
+    - Deploy applications to pipelines
+    - Create workspaces
+    - Save platform configuration
+  </Card>
+</Columns>
+
+<Note>
+  Restrictions apply only to deployment and administrative operations. All exploration and learning capabilities remain available throughout the Product Tour.
+</Note>
+
+## Continue with the Condense free trial
+
+When you are ready to build your own streaming applications, create an account by clicking upgrade and start working in your own environment.
+
+You can sign up with your email and a password, or with Google or Microsoft. Condense creates your organization, sets up a **Sandbox** environment for you and opens your default workspace with Vapr open. Your organization starts on a free trial. You can also go straight to the sign-up page, [console.condense.zeliot.in/signUp](https://console.condense.zeliot.in/signUp). For the steps, see [Sign up and sign in](/runtime/get-started/sign-up-and-sign-in).
+
+Signing up lets you:
+
+- Create and manage workspaces for your projects.
+- Build streaming pipelines using connectors, transforms and applications.
+- Connect your own Git repositories and develop custom applications.
+- Publish applications and deploy pipelines.
+- Configure connectors and transforms for your environments.
+- Monitor workloads and manage streaming infrastructure.
+- Collaborate with your team using role-based access control.
+
+Your free trial lasts 7 days. See [Pricing](/runtime/get-started/pricing) for what each plan includes.
+
+<Card title="Sign up for Condense" icon="user-plus" href="https://console.condense.zeliot.in/signUp" horizontal>
+  Create your own environment and build and deploy pipelines without the limits of the Product Tour.
+</Card>
