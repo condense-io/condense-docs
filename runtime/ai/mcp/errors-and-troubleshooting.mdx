@@ -7,7 +7,7 @@ description: "What the Condense MCP errors mean, why a connection stops working,
 
 ### `session_expired` or "Please re-authenticate via /mcp"
 
-Your Condense sign-in has expired. During the beta a sign-in lasts 30 minutes. Run your AI tool's sign-in step again:
+Your Condense sign-in has expired. A sign-in lasts 30 minutes. Run your AI tool's sign-in step again:
 
 - **Claude Code:** type `/mcp`.
 - **Gemini CLI:** run `/mcp auth condense`.
@@ -36,7 +36,7 @@ Select a symptom to see the likely cause and what to do.
     **What to do:** Follow [If no tools appear](/runtime/ai/mcp/verify-and-reconnect#if-no-tools-appear).
   </Accordion>
   <Accordion title="It worked a moment ago and now says the sign-in expired">
-    **Likely cause:** During the beta a sign-in lasts 30 minutes.
+    **Likely cause:** A sign-in lasts 30 minutes, and yours has expired.
 
     **What to do:** Sign in again from your AI tool.
   </Accordion>
@@ -51,7 +51,7 @@ Select a symptom to see the likely cause and what to do.
     **What to do:** Ask your administrator to restore your access, then reconnect.
   </Accordion>
   <Accordion title="A tool shows Expired on the AI Tools page">
-    **Likely cause:** The sign-in for that connection expired. During the beta a sign-in lasts 30 minutes.
+    **Likely cause:** The sign-in for that connection expired. A sign-in lasts 30 minutes.
 
     **What to do:** Sign in again from your AI tool. See [Verify and reconnect](/runtime/ai/mcp/verify-and-reconnect).
   </Accordion>
@@ -86,7 +86,7 @@ Select a symptom to see the likely cause and what to do.
     **What to do:** Ask for a longer duration, such as "the last 5000 ms".
   </Accordion>
   <Accordion title="A tool call is refused because of a limit">
-    **Likely cause:** Your organization reached the 5-hour limit or the daily limit. Everyone in the organization shares them. The limits can change during the beta.
+    **Likely cause:** Your organization reached the 5-hour limit or the daily limit. Everyone in the organization shares them. The limits can change.
 
     **What to do:** Wait for the limit to reset. It resets every 5 hours or every day. The AI Tools page shows your organization's usage for the last 5 hours and for today. See [Usage and limits](/runtime/ai/mcp/your-connected-tools#usage-and-limits).
   </Accordion>

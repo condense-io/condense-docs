@@ -34,6 +34,7 @@ body{font-family:var(--cd-sans);color:var(--text-primary)}
 ::selection{background:var(--selection)}
 code,pre,kbd{font-family:var(--cd-mono)!important}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring)!important;outline-offset:2px}
+[data-layout-item="toc-button"]:focus-visible{outline-offset:-2px;border-radius:6px}
 
 /* Page header */
 .eyebrow{font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-brand)}
