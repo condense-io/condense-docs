@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Condense Runtime",
-  "description": "Condense Runtime builds and runs your real-time data pipelines on the message broker you choose: free to start, in your cloud or ours.",
+  "description": "Condense Runtime is a managed platform for building and running event-driven apps, services and real-time data pipelines with AI agents, in your cloud or ours.",
   "colors": {
     "primary": "#0066F0",
     "light": "#CCE2FF",

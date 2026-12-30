@@ -1,8 +1,10 @@
 ---
-title: "Broker types and authentication"
-description: "Each broker type asks for different details, and each way of signing in asks for different keys."
+title: "Kafka and NATS authentication settings"
+description: "The settings each broker type asks for and the ways to sign in, including TLS and SASL for Apache Kafka, and mutual TLS, NKeys and tokens for NATS."
 sidebarTitle: "Broker types"
 ---
+
+Every broker needs an address and a way to sign in. Apache Kafka uses bootstrap servers with TLS or SASL. NATS uses a server URL with user credentials, an NKey, a token, a username and password, or mutual TLS.
 
 ## What is the same everywhere
 
