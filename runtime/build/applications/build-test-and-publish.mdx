@@ -5,26 +5,51 @@ description: "Publish your application as a transform or connector with a versio
 ---
 
 <div className="cds-player">
-<a className="cds-video" href="https://www.youtube.com/watch?v=ohAm1__rNWc" target="_blank" rel="noopener noreferrer">
-  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/ohAm1__rNWc/hq720.jpg)" }} />
-  <span className="cds-video-text"><span className="cds-video-title">Publish and deploy a new version</span><span className="cds-video-meta">3 min · Watch on YouTube</span></span>
-</a>
+  <a
+    className="cds-video"
+    href="https://www.youtube.com/watch?v=ohAm1__rNWc"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span
+      className="cds-video-thumb"
+      style={{
+        backgroundImage: "url(https://i.ytimg.com/vi/ohAm1__rNWc/hq720.jpg)",
+      }}
+    />
+    <span className="cds-video-text">
+      <span className="cds-video-title">Publish and deploy a new version</span>
+      <span className="cds-video-meta">3 min · Watch on YouTube</span>
+    </span>
+  </a>
 </div>
 
 This page covers what comes after your code works: publish it, deploy it into a pipeline and, when needed, update it or roll it back.
 
 <Steps>
   <Step title="Publish" titleSize="h2">
-    Select **Publish Application**. Enter the application name, description, image name and version (tag), and select the type: Input, Output or Transform. You can also add release notes. Select **Publish**: Condense Runtime builds the image and pushes it to the Runtime Image Registry. When the image is built, a drawer opens: enter the title and all the environment variables, then complete publishing. Environment Admins and Maintainers can publish. A published version cannot be changed.
+    Select **Publish Application**. Enter the application name, description,
+    image name and version (tag), and select the type: Input, Output or
+    Transform. You can also add release notes. Select **Publish**: Condense
+    Runtime builds the image and pushes it to the Runtime Image Registry. When
+    the image is built, a drawer opens: enter the title and all the environment
+    variables, then complete publishing. Environment Admins and Maintainers can
+    publish. A published version cannot be changed.
   </Step>
   <Step title="Deploy a transform" titleSize="h2">
-    Go to **Library**, choose your published transform and its version, set its environment variables and deploy. Environment Admins and Maintainers can deploy.
+    Go to **Applications**, choose your published transform and its version, set
+    its environment variables and deploy. Environment Admins and Maintainers can
+    deploy.
   </Step>
   <Step title="Deploy a connector" titleSize="h2">
-    Go to **Library**, choose your application, set its environment variables and deploy. Environment Admins and Maintainers can deploy.
+    Go to **Library**, choose your connector, set its environment variables and
+    deploy. Environment Admins and Maintainers can deploy.
   </Step>
   <Step title="Update or roll back" titleSize="h2">
-    To change the logic, update the code and publish a new version. Then switch the deployed transform or connector to the new version, or to an older one to roll back.
+    Click on the application/connector on the pipelines page, then click on Edit
+    in the drawer to edit the ENV variables. You can also update the code in the
+    browser IDE, publish a new version, and switch the deployed transform or
+    connector to the new version, or to an older one to roll back.
   </Step>
 </Steps>
 
@@ -33,10 +58,18 @@ Want an agent to test the deployed pipeline end to end, including under load? Se
 ## Next
 
 <Columns cols={2}>
-  <Card title="Deploy a published application" icon="arrow-right" href="/runtime/build/applications/deploy-an-application">
+  <Card
+    title="Deploy a published application"
+    icon="arrow-right"
+    href="/runtime/build/applications/deploy-an-application"
+  >
     Deploy a custom transform, switch versions and roll back.
   </Card>
-  <Card title="Monitor a running pipeline" icon="arrow-right" href="/runtime/build/monitor/monitor-a-pipeline">
+  <Card
+    title="Monitor a running pipeline"
+    icon="arrow-right"
+    href="/runtime/build/monitor/monitor-a-pipeline"
+  >
     Check the status and logs of what you deployed.
   </Card>
 </Columns>
