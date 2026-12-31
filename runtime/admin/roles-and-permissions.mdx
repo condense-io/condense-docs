@@ -33,8 +33,8 @@ In one environment, a person is either an Environment Admin or an Environment Us
 
 An Environment Admin gives these in Core, to Environment Users.
 
-- **Maintainer** deploys and manages connectors and transforms, and builds and publishes applications.
-- **Developer** creates and builds applications. A Developer cannot deploy applications, connectors or transforms to the pipeline, and cannot delete them.
+- **Maintainer** deploys and manages connectors and transforms, and publishes applications.
+- **Developer** creates applications and edits their code. A Developer cannot deploy applications, connectors or transforms to the pipeline, and cannot delete them.
 - **Viewer** can see applications, connectors, logs and settings, and change nothing.
 
 A person has one workspace role for all the workspaces they are given in an environment. Workspaces added later get the same role.
@@ -48,7 +48,7 @@ A person has one workspace role for all the workspaces they are given in an envi
 | Manage workspace members | Environment Admin |
 | Deploy and change connectors and transforms | Environment Admin, Maintainer |
 | Delete connectors and transforms | Environment Admin, Maintainer |
-| Create and build applications | Environment Admin, Maintainer, Developer |
+| Create and edit applications | Environment Admin, Maintainer, Developer |
 | Publish applications | Environment Admin, Maintainer |
 | See pipelines, logs and settings | Everyone with a role in the workspace |
 
@@ -60,7 +60,7 @@ Two environments, Production and Testing. Three workspaces: FleetTracking, ColdC
 
 - **Anita** is Organization Admin, and Environment Admin in both environments. She sees and manages every workspace.
 - **Divya** is Environment Admin in Testing. She sees and manages every workspace in Testing, and nothing in Production.
-- **Eshan** is Environment User in Production, and Developer in FleetTracking and ColdChain. He sees those two workspaces and builds applications in them.
+- **Eshan** is Environment User in Production, and Developer in FleetTracking and ColdChain. He sees those two workspaces and develops applications in them.
 - **Farah** is Environment User in Testing, and Viewer in Sandbox. She can look at Sandbox and change nothing.
 
 ## Questions

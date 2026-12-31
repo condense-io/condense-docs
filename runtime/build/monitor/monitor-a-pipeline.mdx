@@ -1,7 +1,7 @@
 ---
 title: "Monitor a pipeline: status, logs and usage"
 sidebarTitle: "Monitor a running pipeline"
-description: "See the status, logs, resource use, alerts and environment variables of each connector and transform in a running pipeline, and start, stop or edit it."
+description: "Monitor each connector and transform in a running pipeline, including its status, logs, resource use, alerts and environment variables. You can also start, stop or edit any connector or transform."
 ---
 
 <div className="cds-player">
@@ -16,8 +16,8 @@ Every connector and transform on a pipeline has a details panel that shows how i
 ## Open a connector's details
 
 <Steps>
-  <Step title="Open the pipeline">
-    In Core, open the workspace and go to **Pipelines**. Each connector and transform appears as a node, and topics appear between them.
+  <Step title="Open the workspace">
+    In Core, open the workspace. It opens on the pipeline canvas, where each connector and transform appears as a node. If you are on another page, such as **Library** or **Applications**, select **Pipelines** to return to the canvas.
   </Step>
   <Step title="Select a node">
     Select a connector or transform. The **Connector Details** panel opens on the right, with its status at the top.
@@ -29,13 +29,13 @@ Every connector and transform on a pipeline has a details panel that shows how i
 | Part | What it tells you |
 | --- | --- |
 | Status | Running or Stopped. Use the control next to it to start or stop the connector, after a confirmation. |
-| Observability | Tiles for Replicas, Memory Utilization and CPU Utilization, each with a bell to set an alert. Below them: the status, restart count and a link to the logs, then the consumer group with its lag and health. |
+| Observability | Replicas, memory utilization, CPU utilization, status, restart count and a link to the logs, all in one view. |
 | Alerts | The alerts set on this connector and whether they fired. |
 | Logs | The connector's logs, to find out why it stopped or what it is doing. |
 | Environment Variables | The settings the connector runs with. |
 | Insights | For every service except prebuilt connectors: advice on the CPU and memory it reserves. See [Autoscaling](/runtime/build/autoscaling/overview). |
 
-Select a topic instead to see its details.
+Select a label instead to edit or delete it.
 
 ## Change a running connector
 

@@ -1,7 +1,7 @@
 ---
 title: "Deploy, update or roll back an application"
 sidebarTitle: "Deploy an application"
-description: "Deploy a published application into a Condense Runtime pipeline as a custom transform, pick its version and settings, then update it or roll it back."
+description: "Deploy a published application into a Condense Runtime pipeline as a transform, pick its version and settings, then update it or roll it back."
 ---
 
 <div className="cds-player">
@@ -11,13 +11,13 @@ description: "Deploy a published application into a Condense Runtime pipeline as
 </a>
 </div>
 
-Before you start, publish your application. See [Build, test and publish an application](/runtime/build/applications/build-test-and-publish).
+Before you start, publish your application. See [Publish and deploy an application](/runtime/build/applications/build-test-and-publish).
 
-A **Custom Transform** is a processing component you write in the browser IDE, keep in Git and deploy into a workspace pipeline. It can implement your own logic, advanced event processing and cross-event correlation, in any language the IDE supports.
+A custom transform is a processing component you write in the browser IDE and deploy into a workspace pipeline. It can implement your own logic, advanced event processing and cross-event correlation, in any language the IDE supports.
 
-Once built and published, a custom transform appears in the pipeline editor, ready to deploy. You create it under **Applications**, where you write, build and publish your logic first.
+Once published, a custom transform appears in the Library, ready to deploy. You create it under **Applications**, where you write, test and publish your logic first.
 
-This page covers custom transforms. To deploy a custom connector, see the "Deploy a connector" step in [Build, test and publish an application](/runtime/build/applications/build-test-and-publish).
+This page covers custom transforms. To deploy a custom connector, see the "Deploy a connector" step in [Publish and deploy an application](/runtime/build/applications/build-test-and-publish).
 
 ## What you can do with a custom transform
 
@@ -31,7 +31,7 @@ This page covers custom transforms. To deploy a custom connector, see the "Deplo
 
 Every custom transform follows this lifecycle:
 
-**Create → Develop → Build → Publish → Deploy → Update/Rollback → Delete**
+**Create → Develop → Publish → Deploy → Update/Rollback → Delete**
 
 <Steps>
 <Step title="Deploy to the pipeline">
@@ -40,7 +40,7 @@ Every custom transform follows this lifecycle:
   **Who can deploy:** Environment Admins, Maintainers
 </Info>
 
-1. Go to the **workspace pipeline editor**.
+1. Open **Library** from the menu next to your workspace name.
 
 <Frame caption="Pipeline Editor">
   <img
@@ -53,8 +53,8 @@ Every custom transform follows this lifecycle:
   />
 </Frame>
 
-2. Click **+ Add**, then **Transform**.
-3. Select **Custom** category → choose your published application and version.
+2. Under **Types**, select **Transforms**.
+3. Choose your published application and its version.
 4. Configure the environment variables (ENVs) and parameters.
 
 <Frame caption="Configure Transform">
@@ -88,7 +88,7 @@ To update the logic of a deployed custom transform:
 
 1. Go to **Applications** in the workspace.
 2. Edit the application code in the IDE.
-3. Rebuild and publish a **new version**.
+3. Publish a **new version**. Condense Runtime builds the new image when you publish.
 4. In the pipeline editor, select the deployed transform block → click **Edit** → switch the **Version** to the new release.
 
 <Frame caption="Edit Deployed Transform">
@@ -102,7 +102,7 @@ To update the logic of a deployed custom transform:
   />
 </Frame>
 
-To **roll back**, select an older published version from the **Version** dropdown. You do not need to rebuild.
+To **roll back**, select an older published version from the **Version** dropdown. You do not need to publish again.
 
 <Frame caption="Adding a New Version">
   <img
@@ -124,7 +124,6 @@ To **roll back**, select an older published version from the **Version** dropdow
 | --- | --- |
 | Create Application | Environment Admin, Maintainer, Developer |
 | Edit code / ENVs | Environment Admin, Maintainer, Developer |
-| Build application | Environment Admin, Maintainer, Developer |
 | Publish application | Environment Admin, Maintainer |
 | Deploy transform to pipeline | Environment Admin, Maintainer |
 | Edit deployed transform config | Environment Admin, Maintainer |
@@ -134,11 +133,10 @@ To **roll back**, select an older published version from the **Version** dropdow
 
 ## Monitoring and audit
 
-In the pipeline view, click on a deployed transform block to open its detail page. Here you can view:
+Select a deployed transform on the canvas to open its **Connector Details**. Here you can view:
 
 - **Status** (active, error)
-- **Execution metrics** (throughput, processing latency, error rate)
-- **Resource use** metrics
+- **Observability:** replicas, memory utilization, CPU utilization, status, restart count and a link to the logs, all in one view
 - **Version history** for each transform
 - **Activity logs** for creation, modification, and deletion events
 - **Runtime logs** (stdout/stderr) via the Logger/observability stack
@@ -152,7 +150,7 @@ In the pipeline view, click on a deployed transform block to open its detail pag
 - Keep each application focused on a **single responsibility** for simpler testing and review.
 - Use **ENVs** instead of hardcoding: set ports, credentials and endpoints through environment variables.
 - Map Git branches to deployment stages: `dev`, `staging`, `main`.
-- Align Version labels, image tags, and Git tags/commits for full traceability.
+- The version becomes the image tag, so align it with your Git tags or commits for full traceability.
 - Keep custom transform logic **modular and version-controlled** in Git.
 - Regularly review **transform performance metrics** to detect bottlenecks early.
 
@@ -161,7 +159,7 @@ In the pipeline view, click on a deployed transform block to open its detail pag
 - **Published transform not visible in pipeline.** Cause: Wrong publication type selected. How to avoid: Always confirm **Transform** (not Input/Output Connector) before publishing.
 - **Unreachable HTTP/TCP during testing.** Cause: Server not exposed or wrong port binding. How to avoid: Enable the correct toggle and match the port ENV in code.
 - **"No messages yet" in Subscribe.** Cause: Topic/partition/offset mismatch. How to avoid: Use First/Last/Size presets and verify topic and partition.
-- **Build failures due to missing dependencies.** Cause: Dependencies not in project config. How to avoid: Add it to the dependency file (for example `requirements.txt`) and rebuild.
+- **Publishing fails due to missing dependencies.** Cause: Dependencies not in project config, so the image build during publishing fails. How to avoid: Add it to the dependency file (for example `requirements.txt`) and publish again.
 - **Runtime errors after deleting an application.** Cause: Active pipeline still references the application. How to avoid: Update or remove dependent pipeline deployments first.
 
 ## Next

@@ -1,7 +1,7 @@
 ---
-title: "Build, test and publish an application"
-sidebarTitle: "Build, test and publish"
-description: "Build your application into a container image, publish it as a transform or connector with a version, deploy it into a pipeline, and roll back when needed."
+title: "Publish and deploy an application"
+sidebarTitle: "Publish and deploy"
+description: "Publish your application as a transform or connector with a version, deploy it into a pipeline, and roll back when needed."
 ---
 
 <div className="cds-player">
@@ -11,23 +11,20 @@ description: "Build your application into a container image, publish it as a tra
 </a>
 </div>
 
-This page covers what comes after your code works: build it into a container image, publish it, deploy it into a pipeline and, when needed, update it or roll it back.
+This page covers what comes after your code works: publish it, deploy it into a pipeline and, when needed, update it or roll it back.
 
 <Steps>
-  <Step title="Build" titleSize="h2">
-    Select **Build Application**, enter the Docker image name (the registry path) and a tag, and start the build. Watch the build logs, fix any errors and build again. Environment Admins, Maintainers and Developers can build.
-  </Step>
   <Step title="Publish" titleSize="h2">
-    Select **Publish Application** and choose what to publish it as: a transform, an input connector or an output connector. Confirm the version, add release notes if you want, and select **Publish**. Environment Admins and Maintainers can publish. A published version cannot be changed.
+    Select **Publish Application**. Enter the application name, description, image name and version (tag), and select the type: Input, Output or Transform. You can also add release notes. Select **Publish**: Condense Runtime builds the image and pushes it to the Runtime Image Registry. When the image is built, a drawer opens: enter the title and all the environment variables, then complete publishing. Environment Admins and Maintainers can publish. A published version cannot be changed.
   </Step>
   <Step title="Deploy a transform" titleSize="h2">
-    On the pipeline canvas, select **+ Add**, then **Transform**, then **Custom**, choose your application and version, set its environment variables and deploy. Environment Admins and Maintainers can deploy.
+    Go to **Library**, choose your published transform and its version, set its environment variables and deploy. Environment Admins and Maintainers can deploy.
   </Step>
   <Step title="Deploy a connector" titleSize="h2">
-    Go to **Connectors**, then **Custom**, choose your application and its role (input or output), set its environment variables and deploy. Environment Admins and Maintainers can deploy.
+    Go to **Library**, choose your application, set its environment variables and deploy. Environment Admins and Maintainers can deploy.
   </Step>
   <Step title="Update or roll back" titleSize="h2">
-    To change the logic, update the code, build again and publish a new version. Then switch the deployed transform or connector to the new version, or to an older one to roll back.
+    To change the logic, update the code and publish a new version. Then switch the deployed transform or connector to the new version, or to an older one to roll back.
   </Step>
 </Steps>
 
