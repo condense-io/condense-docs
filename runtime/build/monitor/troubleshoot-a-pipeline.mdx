@@ -1,7 +1,7 @@
 ---
 title: "Troubleshoot a failing data pipeline"
 sidebarTitle: "Troubleshoot a pipeline"
-description: "Find out why a connector is failing, silent or broken: start from what you see, check status, logs, lag and settings, then fix the part that fails."
+description: "Find out why a connector is failing, silent or broken: start from what you see, check status, logs and settings, then fix the part that fails."
 ---
 
 This page maps what you see to where to look. Where a row links to a page, that page explains the fix. If you are still stuck, Vapr and the support team can help.
@@ -11,8 +11,8 @@ This page maps what you see to where to look. Where a row links to a page, that 
 | What you see | What to check |
 | --- | --- |
 | A connector shows Stopped | Its **Logs** tab and its **Environment Variables**. Fix the setting and start it again. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline). |
-| No data reaches the destination | The topic between the nodes, then the output connector's logs. Check the destination's address and credentials. |
-| Data arrives late and lag keeps growing | Consumer lag on the connector's **Observability** tab, then CPU and memory. See [Autoscaling Insights](/runtime/build/autoscaling/overview). |
+| No data reaches the destination | The input connector's logs, then the output connector's logs. Check the destination's address and credentials. |
+| Data arrives late | CPU and memory on the connector's **Observability** tab. See [Autoscaling Insights](/runtime/build/autoscaling/overview). |
 | A connection to your broker fails | The broker details in the connector's settings, and the saved connection you copied them from. See [Troubleshoot Broker Registry](/runtime/build/brokers/troubleshooting). |
 | Your AI tool cannot reach Condense Runtime | The connection settings in your AI tool. See [Condense MCP errors](/runtime/ai/mcp/errors-and-troubleshooting). |
 | Insights shows no recommendation | How long the connector has run. See [When Insights has nothing to say](/runtime/build/autoscaling/nothing-to-recommend). |

@@ -1,46 +1,57 @@
 ---
 title: "Deploy, update or roll back an application"
 sidebarTitle: "Deploy an application"
-description: "Deploy a published application into a Condense Runtime pipeline as a custom transform, pick its version and settings, then update it or roll it back."
+description: "Deploy an application into a Condense Runtime pipeline, then update it, change the version or delete it."
 ---
 
 <div className="cds-player">
-<a className="cds-video" href="https://www.youtube.com/watch?v=aKHw9QLrUto" target="_blank" rel="noopener noreferrer">
-  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/aKHw9QLrUto/hq720.jpg)" }} />
-  <span className="cds-video-text"><span className="cds-video-title">Deploy and manage a service</span><span className="cds-video-meta">4 min · Watch on YouTube</span></span>
-</a>
+  <a
+    className="cds-video"
+    href="https://www.youtube.com/watch?v=aKHw9QLrUto"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span
+      className="cds-video-thumb"
+      style={{
+        backgroundImage: "url(https://i.ytimg.com/vi/aKHw9QLrUto/hq720.jpg)",
+      }}
+    />
+    <span className="cds-video-text">
+      <span className="cds-video-title">Deploy and manage a service</span>
+      <span className="cds-video-meta">4 min · Watch on YouTube</span>
+    </span>
+  </a>
 </div>
 
-Before you start, publish your application. See [Build, test and publish an application](/runtime/build/applications/build-test-and-publish).
+Before you start, publish your application. See [Publish and deploy an application](/runtime/build/applications/build-test-and-publish).
 
-A **Custom Transform** is a processing component you write in the browser IDE, keep in Git and deploy into a workspace pipeline. It can implement your own logic, advanced event processing and cross-event correlation, in any language the IDE supports.
+A custom application is a processing component you write in the browser IDE and deploy into a workspace pipeline. It can implement your own logic, advanced event processing and cross-event correlation, in any language the IDE supports.
 
-Once built and published, a custom transform appears in the pipeline editor, ready to deploy. You create it under **Applications**, where you write, build and publish your logic first.
+Once published, a custom application appears in the Applications, ready to deploy. You create it under **Applications**, where you write, test and publish your logic first.
 
-This page covers custom transforms. To deploy a custom connector, see the "Deploy a connector" step in [Build, test and publish an application](/runtime/build/applications/build-test-and-publish).
+This page covers custom applications. To deploy a custom connector, see the "Deploy a connector" step in [Publish and deploy an application](/runtime/build/applications/build-test-and-publish).
 
-## What you can do with a custom transform
+## What you can do with a custom application
 
 - Implement domain-specific rules, enrichment, or routing not covered by prebuilt options.
 - Write logic in any programming language supported in the Condense IDE.
 - Perform advanced processing, cross-event correlation, or domain-specific analytics.
 - Version-control all logic through Git, with immutable published versions.
-- Roll back to earlier versions at any time from the pipeline editor.
+- Roll back to earlier versions at any time from the application drawer on the Applications page..
 
-## Custom transform lifecycle
+## Custom application lifecycle
 
-Every custom transform follows this lifecycle:
+Every custom application follows this lifecycle:
 
-**Create → Develop → Build → Publish → Deploy → Update/Rollback → Delete**
+**Create → Develop → Publish → Deploy → Update/Rollback → Delete**
 
 <Steps>
 <Step title="Deploy to the pipeline">
 
-<Info>
-  **Who can deploy:** Environment Admins, Maintainers
-</Info>
+<Info>**Who can deploy:** Environment Admins, Maintainers</Info>
 
-1. Go to the **workspace pipeline editor**.
+1. Open **Applications** from the menu next to your workspace name.
 
 <Frame caption="Pipeline Editor">
   <img
@@ -53,9 +64,8 @@ Every custom transform follows this lifecycle:
   />
 </Frame>
 
-2. Click **+ Add**, then **Transform**.
-3. Select **Custom** category → choose your published application and version.
-4. Configure the environment variables (ENVs) and parameters.
+2. Choose your published application.
+3. Configure the environment variables (ENVs) and parameters in the opened drawer.
 
 <Frame caption="Configure Transform">
   <img
@@ -68,7 +78,7 @@ Every custom transform follows this lifecycle:
   />
 </Frame>
 
-5. Click **Save and Deploy**.
+4. Click **Deploy Application**.
 
 <Frame caption="Deployed Transform">
   <img
@@ -84,12 +94,12 @@ Every custom transform follows this lifecycle:
 </Step>
 <Step title="Update or roll back a version">
 
-To update the logic of a deployed custom transform:
+To update the logic of a deployed custom application:
 
 1. Go to **Applications** in the workspace.
-2. Edit the application code in the IDE.
-3. Rebuild and publish a **new version**.
-4. In the pipeline editor, select the deployed transform block → click **Edit** → switch the **Version** to the new release.
+2. Click on Published.
+3. Click on the settings icon on the application's card and click 'Create new version'.
+4. Write the code in the opened IDE and then publish the application again.
 
 <Frame caption="Edit Deployed Transform">
   <img
@@ -102,7 +112,7 @@ To update the logic of a deployed custom transform:
   />
 </Frame>
 
-To **roll back**, select an older published version from the **Version** dropdown. You do not need to rebuild.
+To **roll back**, select an older published version from the **Version** dropdown. You do not need to publish again.
 
 <Frame caption="Adding a New Version">
   <img
@@ -120,27 +130,24 @@ To **roll back**, select an older published version from the **Version** dropdow
 
 ## Roles and permissions
 
-| Operation | Who can do it |
-| --- | --- |
-| Create Application | Environment Admin, Maintainer, Developer |
-| Edit code / ENVs | Environment Admin, Maintainer, Developer |
-| Build application | Environment Admin, Maintainer, Developer |
-| Publish application | Environment Admin, Maintainer |
-| Deploy transform to pipeline | Environment Admin, Maintainer |
-| Edit deployed transform config | Environment Admin, Maintainer |
-| Delete transform / application | Environment Admin, Maintainer |
-| View transform list / config | Environment Admin, Maintainer, Developer, Viewer |
-| Access transform logs | Environment Admin, Maintainer, Developer, Viewer |
+| Operation                      | Who can do it                                    |
+| ------------------------------ | ------------------------------------------------ |
+| Create Application             | Environment Admin, Maintainer, Developer         |
+| Edit code / ENVs               | Environment Admin, Maintainer, Developer         |
+| Publish application            | Environment Admin, Maintainer                    |
+| Deploy transform to pipeline   | Environment Admin, Maintainer                    |
+| Edit deployed transform config | Environment Admin, Maintainer                    |
+| Delete transform / application | Environment Admin, Maintainer                    |
+| View transform list / config   | Environment Admin, Maintainer, Developer, Viewer |
+| Access transform logs          | Environment Admin, Maintainer, Developer, Viewer |
 
 ## Monitoring and audit
 
-In the pipeline view, click on a deployed transform block to open its detail page. Here you can view:
+Select a deployed transform on the canvas to open its **Connector Details**. Here you can view:
 
 - **Status** (active, error)
-- **Execution metrics** (throughput, processing latency, error rate)
-- **Resource use** metrics
+- **Observability:** replicas, memory utilization, CPU utilization, status, and restart count
 - **Version history** for each transform
-- **Activity logs** for creation, modification, and deletion events
 - **Runtime logs** (stdout/stderr) via the Logger/observability stack
 
 <Frame>
@@ -152,25 +159,32 @@ In the pipeline view, click on a deployed transform block to open its detail pag
 - Keep each application focused on a **single responsibility** for simpler testing and review.
 - Use **ENVs** instead of hardcoding: set ports, credentials and endpoints through environment variables.
 - Map Git branches to deployment stages: `dev`, `staging`, `main`.
-- Align Version labels, image tags, and Git tags/commits for full traceability.
+- The version becomes the image tag, so align it with your Git tags or commits for full traceability.
 - Keep custom transform logic **modular and version-controlled** in Git.
 - Regularly review **transform performance metrics** to detect bottlenecks early.
 
 ## Common pitfalls
 
-- **Published transform not visible in pipeline.** Cause: Wrong publication type selected. How to avoid: Always confirm **Transform** (not Input/Output Connector) before publishing.
 - **Unreachable HTTP/TCP during testing.** Cause: Server not exposed or wrong port binding. How to avoid: Enable the correct toggle and match the port ENV in code.
 - **"No messages yet" in Subscribe.** Cause: Topic/partition/offset mismatch. How to avoid: Use First/Last/Size presets and verify topic and partition.
-- **Build failures due to missing dependencies.** Cause: Dependencies not in project config. How to avoid: Add it to the dependency file (for example `requirements.txt`) and rebuild.
+- **Publishing fails due to missing dependencies.** Cause: Dependencies not in project config, so the image build during publishing fails. How to avoid: Add it to the dependency file (for example `requirements.txt`) and publish again.
 - **Runtime errors after deleting an application.** Cause: Active pipeline still references the application. How to avoid: Update or remove dependent pipeline deployments first.
 
 ## Next
 
 <Columns cols={2}>
-  <Card title="Monitor a running pipeline" icon="arrow-right" href="/runtime/build/monitor/monitor-a-pipeline">
+  <Card
+    title="Monitor a running pipeline"
+    icon="arrow-right"
+    href="/runtime/build/monitor/monitor-a-pipeline"
+  >
     Check status, logs and resource use of the deployed transform.
   </Card>
-  <Card title="Troubleshoot a pipeline" icon="arrow-right" href="/runtime/build/monitor/troubleshoot-a-pipeline">
+  <Card
+    title="Troubleshoot a pipeline"
+    icon="arrow-right"
+    href="/runtime/build/monitor/troubleshoot-a-pipeline"
+  >
     Start from what you see and find the part that fails.
   </Card>
 </Columns>

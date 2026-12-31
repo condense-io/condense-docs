@@ -1,10 +1,10 @@
 ---
 title: "AI-powered browser IDE: write and test code"
 sidebarTitle: "Browser IDE"
-description: "Create an application from a Git repository, write and test its code in the browser IDE, build it into an image and publish it as a transform or connector."
+description: "Create an application, write and test its code in the browser IDE, and publish it as an application."
 ---
 
-An application is your own code, written in the browser IDE and kept in Git. Once you build and publish it, you can deploy it in a workspace pipeline as a Custom Transform or a Custom Connector (input or output).
+An application is your own code, written in the browser IDE and kept in Git. Once you publish it, you can deploy it in a workspace pipeline as a transform or a connector (input or output).
 
 Applications help you:
 
@@ -17,19 +17,23 @@ Applications help you:
 
 <Tabs>
   <Tab title="Create, develop and test" icon="code">
-    - Create an application from a connected Git repository or start from a template.
-    - Edit code in the IDE (file explorer + code editor) and commit to Git.
-    - Configure ENVs (environment variables) for build and runtime.
-    - Optionally expose HTTP(s)/TCP servers for service testing.
+    - Create an application and start coding in the IDE, or start from a
+    template. You can connect version control from the IDE terminal. - Edit code
+    in the IDE (file explorer + code editor) and commit to Git. - Configure ENVs
+    (environment variables) for build and runtime. - Optionally expose
+    HTTP(s)/TCP servers for service testing.
   </Tab>
-  <Tab title="Build and publish" icon="package">
-    - Build the application into a container image (image name + tag) with live build logs.
-    - Publish the application as a Custom Transform (processing component in pipeline), or as a Custom Connector: Input or Output (integration component listed with connectors).
+  <Tab title="Publish" icon="package">
+    - Publish the application with an image name and version. Condense Runtime
+    builds the image and pushes it to the Runtime Image Registry. - Publish it
+    as a transform (a processing component in a pipeline), or as an input or
+    output connector. Once published, it appears in the Applications page.
   </Tab>
   <Tab title="Operate and maintain" icon="history">
-    - View versions (draft and published) with immutable release history.
-    - Roll back by selecting an earlier published version at deployment time.
-    - Delete drafts or published applications (allowed by role only, and it cannot be undone).
+    - View versions (draft and published) with immutable release history. - Roll
+    back by selecting an earlier published version at deployment time. - Delete
+    drafts or published applications (allowed by role only, and it cannot be
+    undone).
   </Tab>
 </Tabs>
 
@@ -41,11 +45,10 @@ An application moves through the stages below. Where a stage is limited by role,
 
 1. Create
 2. Develop
-3. Build
-4. Publish
-5. Deploy
-6. Update or roll back
-7. Delete
+3. Publish
+4. Deploy
+5. Update or roll back
+6. Delete
 
 </div>
 
@@ -53,28 +56,10 @@ An application moves through the stages below. Where a stage is limited by role,
   <Step title="Create an application">
     **Who can create:** Environment Admins, Maintainers, Developers.
 
-    1. Go to **Applications** → **Create Application**.
+    Go to **Applications** → **Create Application** to open the IDE. To use version control, connect your Git provider from the IDE terminal.
 
-       <Frame>
-         ![Creating an application](/images/browser-ide/creating-an-application.png)
-       </Frame>
+    You add the application's details when you publish it.
 
-    2. **Version Control:** connect a provider (GitHub/GitLab/Bitbucket), then select Repository and Branch.
-    3. **Application Info:**
-       - Icon (optional)
-       - Application Name (unique within workspace)
-       - Publish as a custom: Transform, Input Connector or Output Connector
-
-       <Frame>
-         ![Application info](/images/browser-ide/application-info.png)
-       </Frame>
-
-       - Expiry (draft retention period)
-       - Version (for example v1, v1.1.0)
-       - About (optional description)
-    4. Click **Develop Application** to open the IDE.
-
-    For field-by-field information, see [Configuration parameters](#configuration-parameters).
   </Step>
   <Step title="Develop in the IDE">
     **Who can edit (drafts):** Environment Admins, Maintainers, Developers.
@@ -82,55 +67,30 @@ An application moves through the stages below. Where a stage is limited by role,
     - Navigate and edit code via File Explorer and Code Editor.
     - Configure ENVs (build/runtime).
     - (Optional) Enable Expose HTTP(s) Server / Expose TCP Server for local testing.
-    - Commit and push to the connected repository.
+    - (Optional) Commit and push to the connected repository.
 
     <Frame>
       ![Developing in the IDE](/images/browser-ide/developing-in-the-ide.png)
     </Frame>
 
     For capabilities and limits, see [Editing an application](#editing-an-application) and [IDE structure](#ide-structure).
-  </Step>
-  <Step title="Build the application">
-    **Who can build:** Environment Admins, Maintainers, Developers.
 
-    1. Click **Build Application**.
-    2. Enter the Docker Image Name (registry path) and Tag.
-    3. Start building and monitor the Build Logs. On failure, review the errors, fix code, ENVs or the Dockerfile, and rebuild.
-
-    <Frame>
-      ![Build Application dialog](/images/browser-ide/build-application-dialog.png)
-    </Frame>
-
-    <Frame>
-      ![Build logs](/images/browser-ide/build-logs.png)
-    </Frame>
-
-    <Frame>
-      ![Building an application](/images/browser-ide/building-an-application.png)
-    </Frame>
-
-    <Info>
-      Guidance on naming and registries:
-
-      - Use a fully qualified image name for external registries.
-      - Some registries enforce lowercase tags; prefer lowercase alphanumerics, dots and dashes.
-      - Pass secrets via ENVs; do not bake them into the image.
-    </Info>
   </Step>
   <Step title="Publish the application">
     **Who can publish:** Environment Admins, Maintainers.
 
-    Publish targets:
-
-    - **Custom Transform:** appears in Transforms → Custom, for pipeline use.
-    - **Custom Connector (Input/Output):** appears in Connectors → Custom, under the respective role, according to your implementation.
+    Publish your application from Applications as a transform, input connector or output connector. Once published, it appears in the Applications page, ready for pipeline use.
 
     Steps to publish the application:
 
     1. Click **Publish Application**.
-    2. Confirm the Publish as a custom type (Transform / Input Connector / Output Connector).
-    3. Confirm the Version and optional release notes.
-    4. Click **Publish**.
+    2. Enter the application name, description, image name and version (tag), and select the type: Input, Output or Transform.
+    3. Click **Publish**. Condense Runtime builds the image and pushes it to the Runtime Image Registry.
+    4. When the image is built, a drawer opens. Enter the title and all the environment variables, then complete publishing so the application can be used in a pipeline.
+
+    <Info>
+      The version becomes the image tag, so prefer lowercase letters, numbers, dots and dashes. Pass secrets via ENVs; do not bake them into the image.
+    </Info>
 
     <Frame>
       ![Publishing an application](/images/browser-ide/publishing-an-application.png)
@@ -142,19 +102,20 @@ An application moves through the stages below. Where a stage is limited by role,
 
     A published version never changes. After publishing:
 
-    - To change logic, edit → build → publish a new version.
+    - To change logic, edit the code and publish a new version.
     - Deployed components can be switched to a new version from their configuration.
+
   </Step>
   <Step title="Deploy the published artifact">
     Deployment happens outside Applications:
 
-    - **Transforms:** pipeline canvas → + Add → Transform → Custom → choose app/version → configure ENVs/parameters → Deploy.
-    - **Connectors:** Connectors → Custom → choose app → select role (Input/Output) → configure ENVs/parameters → Deploy.
+    - **Connectors:** Library → choose connector → configure ENVs/parameters → Deploy.
 
     Deployment behavior is covered in [Deploy a published application](/runtime/build/applications/deploy-an-application) for transforms and in [Deploy a connector](/runtime/connectors/deploy-a-connector) for connectors.
+
   </Step>
   <Step title="Update or roll back a version">
-    To change logic, update code in Applications, rebuild, and publish a new version. In the deployed transform or connector, switch the Version to the new release, or choose an older one to roll back.
+    To change logic, if the application is still in drafts, you can edit it as is. If the application is published, you can edit that application as a new version, keeping the old one intact.
 
     Editing deployed parameters happens in the pipeline or connector UI. Editing logic requires a new publish from Applications.
 
@@ -170,11 +131,12 @@ An application moves through the stages below. Where a stage is limited by role,
       ![Adding the new version](/images/browser-ide/adding-the-new-version.png)
     </Frame>
 
-    After you publish, the application appears in the **Transforms** or **Connectors** section. When you deploy a transform or connector in a pipeline, you choose which version to deploy.
+    After you publish, the application appears in the **Applications**. When you deploy a transform or connector in a pipeline, you choose which version to deploy.
 
     <Frame>
       ![Selecting the version to deploy](/images/browser-ide/selecting-the-version-to-deploy.png)
     </Frame>
+
   </Step>
   <Step title="Delete an application">
     **Who can delete:** Environment Admins and Maintainers.
@@ -186,6 +148,7 @@ An application moves through the stages below. Where a stage is limited by role,
     <Frame>
       ![Deleting an application](/images/browser-ide/deleting-an-application.png)
     </Frame>
+
   </Step>
 </Steps>
 
@@ -201,20 +164,17 @@ An application moves through the stages below. Where a stage is limited by role,
 
 <Columns cols={2}>
   <Card title="Editable (drafts)" icon="pencil">
-    - Source code in the IDE
-    - ENVs (environment variables)
-    - Expose HTTP(s)/TCP server toggles
-    - Description, icon and version (for drafts)
-    - Repository/branch (until the first build against a commit)
+    - Source code in the IDE - ENVs (environment variables) - Expose HTTP(s)/TCP
+    server toggles
   </Card>
   <Card title="Non-editable" icon="lock">
-    - Application ID
-    - Creation timestamp
+    - Application ID - Creation timestamp
   </Card>
 </Columns>
 
 <Note>
-  After publishing, logic changes require a new version (edit → build → publish). Deployed components can switch versions without a rebuild.
+  After publishing, logic changes require a new version (edit, then publish).
+  Deployed components can switch versions without publishing again.
 </Note>
 
 ## IDE structure
@@ -222,28 +182,12 @@ An application moves through the stages below. Where a stage is limited by role,
 - **File Explorer** (left): navigate and manage files.
 - **Code Editor** (center): code, linting, errors.
 - **ENVs panel** (side): runtime configuration, secrets masked.
-- **Build Application:** opens the image name/tag dialog.
+- **AI Chat** (right): Give promps to Vapr AI for coding.
 
 ## Configuration parameters
 
 <Tabs>
-  <Tab title="A. Creation">
-    | Field | Description | Notes |
-    | --- | --- | --- |
-    | Application Name | Unique identifier in workspace | Required. 3 to 63 lowercase letters |
-    | Publish as a custom | Publish target at release | Required. Transform / Input Connector / Output Connector |
-    | Version | Human-readable version label | Required. For example v1, v1.1.2 |
-    | Expiry | Draft retention period | Required. Draft artifacts auto-cleaned after expiry |
-    | About | Description for operators | Optional. Shown in details and summaries |
-    | Git Provider | Authenticated Git provider | Required. GitHub / GitLab / Bitbucket |
-    | Repository | Repository path | Required. Selected from provider after auth |
-    | Branch | Source branch | Required. Changeable until first build |
-
-    <Frame>
-      ![Creation parameters](/images/browser-ide/creation-parameters.png)
-    </Frame>
-  </Tab>
-  <Tab title="B. Development (IDE)">
+  <Tab title="A. Development (IDE)">
     | Element | Description | Notes |
     | --- | --- | --- |
     | **File Explorer** | Navigate and edit project files. | Supports multi-file editing. |
@@ -253,52 +197,41 @@ An application moves through the stages below. Where a stage is limited by role,
     | **Expose TCP** | Enable a TCP endpoint for the application. | Useful for stream and socket-based applications. |
     | **Publish** | Send test messages to a topic. | Configure topic, key/value, message format, and partition. |
     | **Subscribe** | Consume messages from a topic. | Supports topic, partition, offset, and fetch-size presets. |
-    | **Build Application** | Build the application into a container image. | Opens the build dialog to specify the image name and tag. |
 
     <Frame>
       ![The IDE](/images/browser-ide/the-ide.png)
     </Frame>
+
   </Tab>
-  <Tab title="C. Build">
+  <Tab title="B. Publish">
     | Field | Description | Notes |
     | --- | --- | --- |
-    | Docker Image Name | Registry/repo path | Required. For example registry/acme/vehicle-app |
-    | Tag | Image tag | Required. Align with Version (for example v1.0.0) |
-    | Logs | Build output stream | Downloadable; success/failure pills |
-
-    **Summary Pane (left):** provider, repo, branch; detected language/runtime; app name/type (Transform/Connector); version; About; configured ENVs (masked); flags for exposed servers.
-
-    <Frame>
-      ![Build summary](/images/browser-ide/build-summary.png)
-    </Frame>
-
-    <Frame>
-      ![Build logs](/images/browser-ide/build-logs-2.png)
-    </Frame>
-  </Tab>
-  <Tab title="D. Publish">
-    | Field | Description | Notes |
-    | --- | --- | --- |
-    | Publish as a custom | Transform / Connector type | Required. Determines catalog destination |
-    | Version | Release version | Required. Immutable after publish |
+    | Application Name | Unique identifier in workspace | Required. 3 to 63 lowercase letters |
+    | Icon | Icon shown on the application's card | Optional |
+    | Description | Description for operators | Optional. Shown in details and summaries |
+    | Image Name | Name of the image Condense Runtime builds | Required |
+    | Version | Release version, which becomes the image tag | Required. For example v1, v1.1.2. Immutable after publish |
+    | Type | Input, Output or Transform | Required. Decides how the application is used in a pipeline |
     | Notes | Release notes | Optional. For operators/reviewers |
+
+    When the image is built, a drawer asks for the title and all the environment variables.
 
     <Frame>
       ![Publish parameters](/images/browser-ide/publish-parameters.png)
     </Frame>
+
   </Tab>
 </Tabs>
 
 ## Roles and permissions
 
-| Operation | Who can do it |
-| --- | --- |
-| Create application | Environment Admin, Maintainer, Developer |
-| Edit code / ENVs | Environment Admin, Maintainer, Developer |
-| Build application | Environment Admin, Maintainer, Developer |
-| Publish application | Environment Admin, Maintainer |
-| Delete application | Environment Admin, Maintainer |
-| View applications list | Environment Admin, Maintainer, Developer, Viewer |
+| Operation                | Who can do it                                    |
+| ------------------------ | ------------------------------------------------ |
+| Create application       | Environment Admin, Maintainer, Developer         |
+| Edit code / ENVs         | Environment Admin, Maintainer, Developer         |
+| Publish application      | Environment Admin, Maintainer                    |
+| Delete application       | Environment Admin, Maintainer                    |
+| View applications list   | Environment Admin, Maintainer, Developer, Viewer |
 | View application details | Environment Admin, Maintainer, Developer, Viewer |
 
 <Columns cols={2}>
@@ -306,10 +239,10 @@ An application moves through the stages below. Where a stage is limited by role,
     Full lifecycle control and governance.
   </Card>
   <Card title="Maintainer" icon="settings">
-    Operates the lifecycle (develop/build/publish) but not workspace settings.
+    Operates the lifecycle (develop/publish) but not workspace settings.
   </Card>
   <Card title="Developer" icon="code">
-    Develops and builds; cannot publish or delete.
+    Develops and tests; cannot publish or delete.
   </Card>
   <Card title="Viewer" icon="eye">
     Read-only.
@@ -318,53 +251,73 @@ An application moves through the stages below. Where a stage is limited by role,
 
 ## Monitoring and audit
 
-- **Build Logs:** full build output with success/failure indicators.
+- **Build Logs:** the output of the image build that runs when you publish, with success/failure indicators.
 - **Runtime Logs** (when deployed): stdout/stderr available via Logger/observability stack.
 - **Version History:** immutable publish records (version, author, timestamp).
-- **Activity Log:** who created, edited, built, published, or deleted the application.
+- **Activity Log:** who created, edited, published, or deleted the application.
 
 ## Best practices
 
 - **Single responsibility:** keep each application focused for simpler testing and review.
 - **ENVs over hardcoding:** configure ports, credentials and endpoints via environment variables.
 - **Stable branches:** map branches to stages (dev, staging, main).
-- **Tag discipline:** align Version, image tag and Git tag/commit for traceability.
+- **Tag discipline:** the version becomes the image tag, so align it with your Git tag or commit for traceability.
 - **Minimize image size:** prefer slim base images for faster builds and deploys.
 
 ## Common pitfalls and how to avoid them
 
 <AccordionGroup>
-  <Accordion title="Published artifact not visible for deployment">
-    **Cause:** you chose the wrong type in **Publish as a custom**.
+  <Accordion title="Published application not visible for deployment">
+    **Cause:** the application did not build properly
 
-    **Avoidance:** confirm the Transform vs Input/Output Connector before publishing.
+    **Avoidance:** confirm the application built properly
+
   </Accordion>
   <Accordion title="Unreachable HTTP/TCP during testing">
     **Cause:** server not exposed or wrong port binding.
 
     **Avoidance:** enable the correct toggle and match the port ENV in code.
+
   </Accordion>
   <Accordion title="&quot;No messages yet&quot; in Subscribe">
     **Cause:** topic/partition/offset mismatch or too small a fetch window.
 
     **Avoidance:** use First/Last/Size presets and verify topic + partition.
-  </Accordion>
-  <Accordion title="Build failures due to missing dependencies">
-    **Cause:** dependencies not in project config.
 
-    **Avoidance:** add them to the dependency file (for example requirements.txt) and rebuild.
+  </Accordion>
+  <Accordion title="Publishing fails due to missing dependencies">
+    **Cause:** dependencies not in project config, so the image build during publishing fails.
+
+    **Avoidance:** add them to the dependency file (for example requirements.txt) and publish again.
+
   </Accordion>
   <Accordion title="Deleting an application still referenced by deployments">
     **Cause:** an active transform/connector points to this application.
 
     **Avoidance:** update or remove dependent deployments first.
+
   </Accordion>
 </AccordionGroup>
 
 ## Related links
 
 <Columns cols={2}>
-  <Card title="Create a workspace" icon="layout-dashboard" href="/runtime/build/create-a-workspace" horizontal />
-  <Card title="Deploy a connector" icon="plug" href="/runtime/connectors/deploy-a-connector" horizontal />
-  <Card title="Roles and permissions" icon="shield-check" href="/runtime/admin/roles-and-permissions" horizontal />
+  <Card
+    title="Create a workspace"
+    icon="layout-dashboard"
+    href="/runtime/build/create-a-workspace"
+    horizontal
+  />
+  <Card
+    title="Deploy a connector"
+    icon="plug"
+    href="/runtime/connectors/deploy-a-connector"
+    horizontal
+  />
+  <Card
+    title="Roles and permissions"
+    icon="shield-check"
+    href="/runtime/admin/roles-and-permissions"
+    horizontal
+  />
 </Columns>

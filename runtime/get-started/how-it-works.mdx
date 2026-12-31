@@ -5,7 +5,7 @@ description: "How Condense Runtime turns a source into a running pipeline, step 
 keywords: ["how Condense Runtime works", "pipeline", "connectors", "transforms", "applications", "Broker Registry"]
 ---
 
-You build a [pipeline](/runtime/reference/glossary) in a workspace from three kinds of building blocks: connectors, transforms and applications. They pass [events](/runtime/get-started/streaming-basics) to each other through [topics](/runtime/reference/glossary) on the broker you choose. Condense Runtime deploys each block as its own service, runs it, and shows you how each one is doing.
+You build a [pipeline](/runtime/reference/glossary) in a workspace from three kinds of building blocks: connectors, transforms and applications. They pass [events](/runtime/get-started/streaming-basics) to each other through the broker or queue you choose, such as [topics](/runtime/reference/glossary) on Kafka, or another method. Condense Runtime deploys each block as its own service, runs it, and shows you how each one is doing.
 
 <Tip>
 New to streaming? [Real-time streaming in plain words](/runtime/get-started/streaming-basics) explains events, topics and brokers. Read it first, then come back here.
@@ -25,7 +25,7 @@ New to streaming? [Real-time streaming in plain words](/runtime/get-started/stre
 
 </div>
 
-The connectors, transforms and applications in the middle are the services in your pipeline. An input connector writes to a topic, a transform or application reads from one topic and writes to another, and an output connector reads from a topic. Each service has its own status, logs and alerts.
+The connectors, transforms and applications in the middle are the services in your pipeline. When they use a broker, an input connector writes to a topic, a transform or application reads from one topic and writes to another, and an output connector reads from a topic. Each service has its own status, logs and alerts.
 
 ## Step by step
 
@@ -40,7 +40,7 @@ The connectors, transforms and applications in the middle are the services in yo
     Add a transform to filter, route, combine or enrich events. A transform is code that you write, or that Vapr writes for you.
   </Step>
   <Step title="Add your own logic">
-    Write an application in the browser IDE and keep it in GitHub or your own version control. Build and test it, then publish it as a transform, an input connector or an output connector. The Developer role can create and build applications. See [Applications](/runtime/build/applications/overview).
+    Write an application in the browser IDE and keep it in GitHub or your own version control. Test it, then publish it as a transform, an input connector or an output connector. Condense Runtime builds the image when you publish. The Developer role can create applications and edit their code. See [Applications](/runtime/build/applications/overview).
   </Step>
   <Step title="Deploy into the pipeline">
     Add the pieces to your workspace's pipeline on the canvas, or ask Vapr to do it while you approve each step. Environment Admins and Maintainers deploy, change and delete what runs in a pipeline. See [Build your first pipeline](/runtime/get-started/build-your-first-pipeline) and [Pipelines](/runtime/build/pipelines).
@@ -49,7 +49,7 @@ The connectors, transforms and applications in the middle are the services in yo
     Add an output connector from the Library, for example NATS to MongoDB or NATS to Apache Kafka. For any other destination, build your own connector. See the [Library](/runtime/connectors/overview).
   </Step>
   <Step title="Watch it and keep it right-sized">
-    The pipeline shows status, logs and resource use for every service. Set alerts on CPU, memory or consumer lag, and get them by email once you connect your own mail server. Use Insights to see how much CPU and memory each service should reserve (every service except prebuilt connectors). See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline), [Set runtime alerts](/runtime/build/monitor/runtime-alerts) and [Autoscaling](/runtime/build/autoscaling/overview).
+    The pipeline shows status, logs and resource use for every service. Set alerts on CPU, memory, response latency and more, and get them by email once you connect your own mail server. Use Insights to see how much CPU and memory each service should reserve (every service except prebuilt connectors). See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline), [Set runtime alerts](/runtime/build/monitor/runtime-alerts) and [Autoscaling](/runtime/build/autoscaling/overview).
   </Step>
 </Steps>
 
