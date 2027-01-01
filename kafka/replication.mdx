@@ -1,0 +1,61 @@
+---
+title: "Replication"
+description: "Cross-cluster, multi-site and hybrid replication with MirrorMaker 2."
+---
+
+Condense replicates data between clusters with Apache Kafka MirrorMaker 2 (MM2). MM2 runs on Kafka Connect with three connectors:
+
+- **Source:** copies topic data.
+- **Checkpoint:** translates consumer group offsets.
+- **Heartbeat:** confirms the flow is alive and measures replication delay.
+
+MM2 consumes records from one cluster and produces them to another, keeping keys, values, headers and timestamps. Offsets differ between clusters and are translated automatically. It is deployed with a `KafkaMirrorMaker2` resource on Kubernetes, or as containers on VMs.
+
+## Topologies
+
+<Tabs>
+  <Tab title="Active-passive (DR)">
+    One-way replication to a standby cluster, keeping topic names unchanged. Consumer offsets and topic configuration are synced, so consumers fail over without code changes.
+
+    ![](/images/gitbook/KafkaMgmtVec2.png)
+  </Tab>
+  <Tab title="Active-active">
+    Two-way replication. Replicated topics get a source prefix (for example `dc1.orders`) to prevent loops, and consumers read local and remote topics by pattern.
+
+    ![](/images/gitbook/KafkaMgmtVec3.png)
+  </Tab>
+  <Tab title="Hub-and-spoke">
+    Many sites, such as plants, replicate selected topics to a central cluster, with site-prefixed names (for example `plant01.orders`).
+
+    - **Centrally run (default):** MM2 runs in the central data centre and pulls from each site. Sites need no replication workers at all.
+    - **Site-run:** where a site must not accept inbound connections, MM2 runs at the site and pushes outbound.
+  </Tab>
+  <Tab title="Hybrid (on-prem to cloud)">
+    MM2 runs on-premises and pushes to a cloud Kafka endpoint. Every connection is opened from on-premises, so no inbound firewall ports are needed.
+  </Tab>
+</Tabs>
+
+## What MM2 keeps in sync
+
+| Capability | How it works |
+| :- | :- |
+| Consumer offsets | Checkpoints translate each group's committed offsets. With group offset sync enabled, MM2 writes them into the target consumer groups automatically |
+| Topic configuration | Partition counts and topic settings are synced, with exclusions. For example, retention can be excluded so central copies keep data longer |
+| ACLs | Topic ACLs are mirrored as read-only permissions. Write permissions are deliberately not mirrored. We recommend managing ACLs per cluster instead |
+| Filtering | Regular-expression include and exclude lists for topics and consumer groups |
+| Topic naming | Source-prefixed names (alias and separator configurable) or unchanged names. Unchanged names are not used in active-active setups, to avoid loops |
+
+## Footprint
+
+Each replication flow creates only a few small internal topics: a heartbeat topic and single-partition offset-sync and checkpoint topics. When MM2 runs centrally, the offset-sync topic can also be placed on the central cluster, so a site carries just one small topic and no replication compute.
+
+## Network and targets
+
+- **Connections** are opened by the side where MM2 runs, over TLS or mTLS, or with SASL.
+- **Proxies:** the Kafka protocol does not pass through HTTP or SOCKS proxies. Use direct routed connections, or a TCP/TLS forwarding layer with a route per broker.
+- **Private connectivity:** AWS PrivateLink and Direct Connect, Azure ExpressRoute and Private Endpoint, and Google Cloud Interconnect work transparently.
+- **Cloud targets:** any Kafka-protocol endpoint, including self-managed Kafka in the cloud, Amazon MSK, Confluent Cloud, Aiven and Azure Event Hubs. Event Hubs has limits on offset and configuration sync.
+
+<Info>
+  Translation of consumer offsets is approximate, because offset markers are written periodically. After a failover a consumer may re-read a few records, as with any consumer restart, so consumers should process records idempotently.
+</Info>

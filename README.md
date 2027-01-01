@@ -5,7 +5,7 @@ The source of the Condense Runtime documentation at [docs.condense.io](https://d
 ## Report a problem or suggest a change
 
 - Found a mistake or something missing? [Open an issue](https://github.com/condense-io/condense-docs/issues).
-- Want to fix it yourself? Select the pencil icon on any page file in GitHub, make your change and open a pull request. We review every pull request before it goes live.
+- Want to fix it yourself? Select the pencil icon on any page file in GitHub, make your change and open a pull request. For larger changes, follow the [contributing guide](CONTRIBUTING.md). We review every pull request before it goes live.
 
 For help with your own Condense environment, [contact support](https://docs.condense.io/runtime/admin/support/get-help) instead. Never put passwords, keys or customer data in an issue.
 
@@ -21,6 +21,8 @@ mint dev
 ```
 
 Open `http://localhost:3000`.
+
+These steps are for previewing only. To send us your changes, work from a fork instead: the [contributing guide](CONTRIBUTING.md) has every command.
 
 ## Where things are
 

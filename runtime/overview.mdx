@@ -1,0 +1,67 @@
+---
+title: "The AI platform for building and running apps"
+sidebarTitle: "Overview"
+description: "Condense Runtime docs: build, deploy and run event-driven apps, services and real-time pipelines with AI agents. Bring your own broker. Our cloud or yours."
+keywords: ["Condense docs", "Condense Runtime", "real-time data pipelines", "Condense MCP", "Vapr"]
+---
+
+Tell Vapr, the AI agent, what you need, or bring your own code. Condense Runtime deploys, runs, scales and monitors it, from a single service to a real-time pipeline that connects your brokers, databases and devices.
+
+New here? Read [what Condense Runtime is](/runtime/get-started/what-is-condense-runtime), or [take the product tour](/runtime/get-started/product-tour) without an account.
+
+Start with the part you need:
+
+<Columns cols={1}>
+  <Card title="Build" icon="hammer" href="/runtime/build/overview">
+    Create workspaces and pipelines, connect a broker, and deploy and monitor your own applications.
+  </Card>
+  <Card title="Connectors" icon="plug-connected" href="/runtime/connectors/overview">
+    Deploy ready-made connectors as they are, or open their code and change it.
+  </Card>
+  <Card title="Vapr" icon="sparkles" href="/runtime/ai/vapr/what-is-vapr">
+    Describe an application and approve each step while Vapr and its agents build, test and deploy it.
+  </Card>
+  <Card title="Condense MCP" icon="terminal-2" href="/runtime/ai/mcp/overview">
+    Connect Claude, Cursor or another AI tool to your environment, with your own permissions.
+  </Card>
+</Columns>
+
+## Choose how you start
+
+<Tabs>
+  <Tab title="Ask Vapr">
+    Open Vapr in Core and describe what you want. Vapr drafts the application, tests it and asks before it deploys.
+
+    ```text wrap
+    Build an application that reads vehicle locations from NATS and sends an alert when a vehicle leaves its geofence.
+    ```
+
+    Next: [Build a draft application](/runtime/ai/vapr/build-a-draft-application).
+  </Tab>
+  <Tab title="Use your AI tool">
+    Connect Claude, Cursor, GitHub Copilot or another AI tool to your environment. On claude.ai or in Claude Desktop, connect it from [Claude's directory](https://claude.ai/directory/condense). In Claude Code, run:
+
+    ```bash wrap
+    claude mcp add --scope project --transport http condense "https://app.condense.io/api/mcp_servers/mcp"
+    ```
+
+    Next: [Condense MCP quickstart](/runtime/ai/mcp/quickstart).
+  </Tab>
+  <Tab title="Use the console">
+    Sign up, open your default workspace and add a connector, a transform and a destination on the canvas.
+
+    Next: [Build your first pipeline](/runtime/get-started/build-your-first-pipeline).
+  </Tab>
+</Tabs>
+
+## In production
+
+<div className="cds-home-proof">
+  <div><strong>250,000+</strong><span>connected vehicles in production, from <a href="/runtime/why-condense/customer-stories">customer stories</a></span></div>
+  <div><strong>40,598 a second</strong><span>MQTT messages for 24 hours with none lost, in our <a href="/runtime/why-condense/performance-benchmark">benchmark</a></span></div>
+  <div><strong>99.95%</strong><span>uptime target, explained in <a href="/runtime/reference/reliability-and-recovery">reliability and recovery</a></span></div>
+</div>
+
+## For AI agents
+
+Every page is also available as Markdown, and the complete index is at [llms.txt](/llms.txt). See the [changelog](/changelog) for what is new.

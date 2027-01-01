@@ -1,6 +1,6 @@
 ---
-title: "Choose what your connector reserves"
-description: "The four figures every connector reserves, what goes wrong when each is too low or too high, and where to change them."
+title: "Set CPU and memory for a connector"
+description: "The four CPU and memory figures every connector needs, what goes wrong when each one is too low or too high, and where to change them."
 sidebarTitle: "Choose what it reserves"
 ---
 
@@ -34,7 +34,7 @@ Reserves memory for each copy.
 
 - **Too low:** a full node still looks as though it has room, so work lands there and slows down.
 - **Too high:** memory nothing uses is still reserved, and still charged.
-- **Highest it accepts:** 8000 Mib.
+- **Highest it accepts:** 8000 MiB.
 
 ## Limits for RAM
 
@@ -42,7 +42,7 @@ Caps how much memory each copy may use before it is stopped.
 
 - **Too low:** your connector is stopped for passing its cap while it still had work to do.
 - **Too high:** nothing contains a climb in memory, and the node stops other workloads to survive.
-- **Highest it accepts:** 8000 Mib.
+- **Highest it accepts:** 8000 MiB.
 
 A request cannot be larger than its own limit, so a request above its matching limit is refused wherever you enter it.
 

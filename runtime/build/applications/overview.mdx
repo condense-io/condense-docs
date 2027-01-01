@@ -1,16 +1,16 @@
 ---
-title: "Applications"
+title: "Applications: write and run your own code"
 sidebarTitle: "Overview"
 description: "Applications are your own code in Condense Runtime, published as a transform or a connector. Create one, manage its versions, copy it or delete it."
 ---
 
-An application is your own code, running in Condense Runtime. You write it in the browser IDE, keep it in Git, build it into a container image and publish it as one of three things:
+An application is your own code, running in Condense Runtime. You write it in the browser IDE and keep it in Git. When you publish it, Condense Runtime builds the image and pushes it to the Runtime Image Registry. You can publish it as one of three things:
 
 - A **transform**, which processes events inside a pipeline.
 - An **input connector**, which brings data in from a system that has no built-in connector.
 - An **output connector**, which sends data to a system that has no built-in connector.
 
-Once published, it is ready to deploy into a pipeline.
+Once published, it appears in the Library, ready to deploy into a pipeline.
 
 ## Find your applications
 
@@ -18,12 +18,9 @@ Open **Applications** in Core. **In Drafts** lists applications you are still wr
 
 ## Create an application
 
-1. Select **Create Application**.
-2. Connect your Git provider (GitHub, GitLab or Bitbucket), then choose the repository and branch. See [Connect GitHub or GitLab](/runtime/build/applications/connect-github-or-gitlab).
-3. Name it, choose an icon and the language, and choose what to publish it as (transform, input connector or output connector). Then set a version, an expiry (how long the draft is kept) and a short description.
-4. Select **Develop Application** to open the browser IDE.
+Select **Create Application** to open the browser IDE. To use version control, connect your Git provider from the IDE terminal. You add the application's details when you publish it.
 
-Then [write and test the code](/runtime/build/applications/browser-ide), [build and publish it](/runtime/build/applications/build-test-and-publish), and [deploy it to a pipeline](/runtime/build/applications/deploy-an-application).
+Then [write and test the code](/runtime/build/applications/browser-ide), [publish it](/runtime/build/applications/build-test-and-publish), and [deploy it to a pipeline](/runtime/build/applications/deploy-an-application).
 
 ## Manage a published application
 
@@ -44,7 +41,7 @@ A draft's menu has **Edit Application**, **Download ENVs** and **Delete Applicat
 
 ## Who can do what
 
-- Environment Admins, Maintainers and Developers can create applications, edit their code and build them.
+- Environment Admins, Maintainers and Developers can create applications and edit their code.
 - Environment Admins and Maintainers can publish them.
 - Everyone with access to the workspace can see them.
 
@@ -56,7 +53,7 @@ See [Roles and permissions](/runtime/admin/roles-and-permissions).
   <Card title="Write code in the browser IDE" icon="arrow-right" href="/runtime/build/applications/browser-ide">
     Edit, test and commit your code.
   </Card>
-  <Card title="Build, test and publish an application" icon="arrow-right" href="/runtime/build/applications/build-test-and-publish">
-    Build an image, publish a version and deploy it.
+  <Card title="Publish and deploy an application" icon="arrow-right" href="/runtime/build/applications/build-test-and-publish">
+    Publish a version and deploy it.
   </Card>
 </Columns>

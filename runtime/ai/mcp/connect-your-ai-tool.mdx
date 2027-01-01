@@ -1,5 +1,5 @@
 ---
-title: "Connect your AI tool"
+title: "Connect Claude, ChatGPT or Cursor with MCP"
 sidebarTitle: "Connect your AI tool"
 description: "Add the Condense MCP server to Claude, ChatGPT, Cursor, GitHub Copilot, Gemini CLI, Codex and other AI tools, and sign in with your Condense account."
 ---
@@ -11,12 +11,12 @@ https://app.condense.io/api/mcp_servers/mcp
 ```
 
 <Note>
-  Condense MCP is in beta.
-</Note>
-
-<Note>
   The server name is up to you. This page uses `condense`. Use the same name in the sign-in command your AI tool gives you. Menu names and steps vary between AI tools, and your tool's own documentation has the latest wording.
 </Note>
+
+<Tip>
+  **Using claude.ai or Claude Desktop?** Connect from [Condense in Claude's directory](https://claude.ai/directory/condense), with no URL to copy.
+</Tip>
 
 ## Before you add the server
 
@@ -135,12 +135,18 @@ Choose your AI tool from the menu at the top of this page. The menu groups the t
   Start the connection from Warp. Your browser opens the Condense approval page.
 </View>
 <View title="Claude Desktop and claude.ai" icon="/images/ai-tools/claude.svg">
-  In Claude Desktop or on claude.ai:
+  Condense is in Claude's directory, so you don't need the server URL.
 
-  1. Open **Settings**, then **Connectors**.
-  2. Select **Add custom connector**.
-  3. Enter the name `Condense` and the URL `https://app.condense.io/api/mcp_servers/mcp`.
-  4. Select **Add**, then **Connect**, and sign in with your Condense account.
+  1. Open [Condense in Claude's directory](https://claude.ai/directory/condense) and sign in to Claude.
+  2. Connect Condense, then sign in with your Condense account.
+  3. On the Condense page, choose an environment, review the permissions and select **Accept**.
+  4. In a new chat, ask: "List all Condense workspaces I can access."
+
+  On a Claude Team or Enterprise plan, an owner of your Claude organization adds Condense first. Each member then connects with their own Condense account.
+
+  After you connect, Condense is also available in the Claude mobile app, and in Claude Code when you sign in with the same Claude account.
+
+  **To add it by URL instead,** open **Plugins** in Claude, select **Add**, then **Add custom connector**. Enter the name `Condense` and the URL `https://app.condense.io/api/mcp_servers/mcp`, then sign in with your Condense account.
 </View>
 <View title="ChatGPT" icon="/images/ai-tools/openai.svg">
   Add the server to ChatGPT. What you can add depends on your ChatGPT plan.

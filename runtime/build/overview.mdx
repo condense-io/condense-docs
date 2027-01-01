@@ -1,10 +1,10 @@
 ---
-title: "Build and run on Condense Runtime"
+title: "Build, deploy and run apps and pipelines"
 sidebarTitle: "Overview"
-description: "Where to start when you build, deploy and run real-time pipelines in Condense Runtime: workspaces, pipelines, transforms, your code and monitoring."
+description: "Where to start when you build, deploy and run applications and real-time pipelines in Condense Runtime: workspaces, connectors, your code and monitoring."
 ---
 
-Everything in this tab happens in Core, the app for one environment. You create a workspace, build its pipeline from connectors, transforms and your own code, deploy it, and keep it running.
+The tasks in this section are done in Core, the Condense app where you work inside a single environment. In Core, you create a workspace, build a pipeline in it using ready-made connectors, transforms and your own code, then deploy the pipeline and keep it running.
 
 ## How building works
 
@@ -19,13 +19,13 @@ flowchart LR
 
 <Columns cols={2}>
   <Card title="Pipelines and workspaces" icon="topology-star-3" href="/runtime/build/pipelines">
-    What a pipeline shows, how to create a workspace, and how to start from a copy.
+    What a pipeline shows, how to create a workspace, and how to build your first pipeline from scratch.
   </Card>
   <Card title="Brokers" icon="server" href="/runtime/build/brokers/overview">
-    Save a connection to your own Kafka, Confluent Cloud or NATS, then copy its details when you deploy.
+    Use Broker Registry to save and test the connection details for your Kafka, Confluent Cloud or NATS brokers once. When you deploy a connector, copy the saved details into its settings.
   </Card>
   <Card title="Applications" icon="code" href="/runtime/build/applications/overview">
-    Write your own code in the browser IDE, then build, publish and deploy it.
+    Write your own code in the browser IDE, then publish and deploy it.
   </Card>
   <Card title="Monitor and scale" icon="activity" href="/runtime/build/monitor/monitor-a-pipeline">
     Status, logs and resource use for each connector, alerts by email, right-sizing advice and troubleshooting.

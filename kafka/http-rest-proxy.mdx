@@ -1,0 +1,39 @@
+---
+title: "HTTP and REST access"
+description: "Producing to and consuming from Kafka over HTTP, without Kafka client libraries."
+---
+
+Condense offers two HTTP interfaces for applications that cannot use native Kafka clients. Both are open source and supported by Zeliot.
+
+| | Strimzi HTTP Bridge | Karapace REST Proxy |
+| :- | :- | :- |
+| Best for | Simple JSON, text or binary payloads | Avro, JSON Schema and Protobuf with schema validation |
+| API | Strimzi Bridge API (OpenAPI v3) | Confluent REST Proxy API |
+| Schema Registry integration | No | Yes |
+| Caller identity passed to Kafka | No | Yes, with REST authorisation enabled |
+
+## Strimzi HTTP Bridge
+
+- **Produce** records with key, value, headers and an optional partition, in JSON, binary or text format, one at a time or in batches.
+- **Consume** by creating named consumer instances in a consumer group, subscribing to topics or patterns, or assigning partitions, then polling for records.
+- **Manage offsets:** auto-commit or commit explicitly, seek to the beginning, the end or a specific offset, and query positions.
+- **Metadata:** list topics, partitions and offsets.
+
+It serves HTTPS and exposes Prometheus metrics and OpenTelemetry traces.
+
+<Tabs>
+  <Tab title="Kubernetes">Deploy it with a `KafkaBridge` resource.</Tab>
+  <Tab title="Virtual machines">Run it as a container from the bridge image in your registry. Run two or more instances behind a load balancer, with session affinity for consumers.</Tab>
+</Tabs>
+
+## Karapace REST Proxy
+
+The Karapace REST Proxy implements the Confluent REST Proxy API, so existing REST clients keep working.
+
+- **Schema-aware:** Avro, JSON Schema and Protobuf payloads are serialised and deserialised against the Schema Registry. Records that don't match their schema are rejected before they reach a topic.
+- **Authentication:** HTTPS with client certificates, or OAuth 2.0 / OIDC bearer tokens from your identity provider.
+- **Per-caller access control:** with REST authorisation enabled, the proxy passes each caller's credentials to Kafka, so Kafka ACLs apply to each user and application.
+
+<Tip>
+  If caller credentials are not passed through, give each application its own proxy instance with its own Kafka identity and ACLs, so applications stay isolated from each other.
+</Tip>

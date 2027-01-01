@@ -1,0 +1,48 @@
+---
+title: "MQTT integration"
+description: "Connecting shopfloor MQTT devices to Kafka."
+---
+
+Condense connects MQTT devices to Kafka through an MQTT broker and a connector. Devices keep talking MQTT; the connector moves data between the broker and Kafka in both directions.
+
+## Why a broker is needed
+
+Forwarding messages from devices to Kafka is simple. Delivering messages from Kafka back to devices is not, because it relies on MQTT broker features that Kafka does not have: wildcard subscriptions across thousands of fine-grained topics, persistent sessions that queue messages for offline devices, retained messages, last-will messages and QoS 2 handshakes. A proxy that implements all of these is effectively a broker, so Condense works with a proven one.
+
+## Two ways to set it up
+
+<CardGroup cols={2}>
+  <Card title="Use your existing brokers" icon="plug">
+    The connector subscribes to the MQTT brokers already running in your plants and publishes selected Kafka topics back to them. Devices are unchanged.
+  </Card>
+  <Card title="Use a Condense-supported broker" icon="server">
+    Condense deploys and supports Eclipse Mosquitto, a lightweight broker (roughly 50–200 MB of memory), as a highly available pair in the plant network.
+  </Card>
+</CardGroup>
+
+In both cases the connector is the Stream Reactor MQTT source and sink on Kafka Connect.
+
+- **Publish:** MQTT topics map to Kafka topics.
+- **Subscribe:** selected Kafka topics are published back to devices and HMIs.
+
+Because the broker, connector and Kafka run locally at the plant, data keeps flowing when the WAN is down.
+
+## Supported features
+
+| Area | Support |
+| :- | :- |
+| MQTT versions | 3.1, 3.1.1 and 5.0 (Mosquitto) |
+| QoS | 0, 1 and 2 between devices and the broker. The connector subscribes with a configurable QoS. Delivery into Kafka is at-least-once with idempotent producers |
+| Device authentication | mTLS with X.509 client certificates (the certificate CN can act as the username), or username and password with per-topic ACLs |
+| Connector authentication to Kafka | Its own mTLS or OAuth identity |
+| Payload formats | JSON, raw bytes, or Avro through the Schema Registry |
+
+## Topic mapping
+
+Mappings are written as KCQL statements. MQTT topic filters, including `+` and `#` wildcards, map to Kafka topics:
+
+```sql
+INSERT INTO plant01.sensors SELECT * FROM factory/+/sensors
+```
+
+The MQTT topic path can be used as the Kafka record key, so data for each machine stays in order, and target topics can be derived from the topic path.

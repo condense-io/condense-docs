@@ -1,0 +1,57 @@
+---
+title: "Automation and APIs"
+description: "Automating every administrative task through custom resources, APIs and the CLI."
+---
+
+No administrative function in Condense exists only in the Web UI. Everything can be automated through documented APIs, custom resources or the CLI.
+
+## Where each task is automated
+
+| Task | Kubernetes | Virtual machines |
+| :- | :- | :- |
+| Clusters and brokers | Strimzi custom resources (`Kafka`, `KafkaNodePool`) | Condense deployment tooling and version-controlled Compose configuration |
+| Topics, partitions, configuration | `KafkaTopic` resources, Kafka Admin API, Kafka CLI | Kafka Admin API, Kafka CLI, Web UI |
+| Users, ACLs, quotas | `KafkaUser` resources | Kafka Admin API, Kafka CLI, Web UI |
+| Consumer groups and offsets | Kafka Admin API, Kafka CLI | Kafka Admin API, Kafka CLI |
+| Connectors | `KafkaConnector` resources, Kafka Connect REST API | Kafka Connect REST API |
+| Replication | `KafkaMirrorMaker2` resources | MirrorMaker 2 configuration |
+| Schemas | Karapace REST API | Karapace REST API |
+| Rebalancing | `KafkaRebalance` resources, Cruise Control REST API | Cruise Control REST API |
+
+## Declarative management on Kubernetes
+
+The whole platform is described in Strimzi custom resources. Condense delivers them as version-controlled manifests, which you apply with your GitOps tooling or with `oc` / `kubectl`. The operators reconcile continuously and correct any drift.
+
+Community Terraform providers for Kafka can also manage topics, ACLs, quotas and connectors through the standard APIs.
+
+## Things to know
+
+- **Schemas** have no custom resource. Register them through CI pipelines using the Karapace REST API.
+- **Rebalancing** is an action rather than a state; it is triggered declaratively through `KafkaRebalance` resources.
+- **Web UI changes** to objects managed by manifests are reverted by the operators. For those objects, use the Web UI for viewing and operational actions.
+- **VM clusters** have no continuous reconciliation of topics and ACLs; changes made through the Web UI or CLI are not reverted automatically.
+
+## Condense admin API
+
+Condense also provides an admin API for common cluster operations.
+
+| API | Request | Description |
+| :- | :- | :- |
+| `/listGroups` | None | Lists the consumer group IDs managed by the brokers |
+| `/resetoffSets` | `{ "groupId": "my-consumer-group", "topic": "orders" }` | Resets a consumer group's offset to the earliest or latest offset. The group must have no running members |
+| `/setOffSets` | `{ "topic": "orders", "partitions": [ { "partition": 0, "offset": 0 } ] }` | Deletes records in a topic up to the given offset. Use `-1` to delete all records in a partition |
+| `/createTopic` | `{ "topicName": "orders", "timeoutTime": 5000, "numOfPartitions": 2, "configEntries": [] }` | Creates a topic. Settings not given use the broker defaults |
+| `/deleteTopic` | `{ "topicName": "orders" }` | Deletes one topic |
+| `/getAllTopicDetails` | None | Returns metadata for all topics |
+| `/getTopicDetails/:topic` | `{ "topic": "orders" }` | Returns metadata and latest offsets for one topic |
+| `/describeCluster` | None | Returns the brokers, the controller and the cluster ID |
+| `/describeTopic` | `{ "topicName": "orders" }` | Returns the configuration of one topic |
+| `/updateTopicConfigs` | `{ "topicName": "orders", "configEntries": [ { "name": "cleanup.policy", "value": "compact" } ] }` | Updates the configuration of one topic |
+| `/getOffsetsForGroup` | `{ "groupId": "my-consumer-group" }` | Returns a consumer group's offsets |
+| `/deleteGroup` | `{ "groupId": "my-consumer-group" }` | Deletes one consumer group |
+
+All responses include a `status` and a `message`, for example:
+
+```json
+{ "status": "success", "message": "Topic Created Successfully" }
+```

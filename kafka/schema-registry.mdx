@@ -1,0 +1,87 @@
+---
+title: "Schema Registry"
+description: "Karapace Schema Registry: Confluent-compatible schema management for Avro, JSON Schema and Protobuf."
+---
+
+Condense ships Karapace as its Schema Registry. It stores a versioned history of every schema, enforces compatibility rules as schemas evolve, and serves schemas to producers and consumers through a REST API.
+
+Karapace implements the Confluent Schema Registry API and wire format, so standard Confluent serialisers for Java, .NET, Go and Python, and librdkafka-based clients, work unchanged.
+
+## Architecture
+
+- **Standalone service:** the registry runs separately from the brokers, as a Kubernetes deployment or as a container on VMs.
+- **Stored in Kafka:** schemas are kept in a compacted Kafka topic (`_schemas`), so no external database is needed.
+- **Highly available:** several instances run together. One is elected primary for writes, and the others serve reads and forward writes to it, with automatic failover.
+
+## Supported features
+
+| Feature | Support |
+| :- | :- |
+| Schema types | Avro, JSON Schema, Protobuf, including schema references |
+| Compatibility modes | BACKWARD, FORWARD, FULL and their transitive variants, globally or per subject |
+| Version history | Every version of every subject is kept. Versions can be compared side by side in the Web UI |
+| Authentication | OAuth 2.0 / OIDC bearer tokens from your identity provider, or service credentials |
+| Authorisation | Read and Write permissions on subjects matched by regular expressions |
+
+<Note>
+  Confluent Schema Contexts, Schema Linking (exporters) and data-contract rules are not supported. Subject naming prefixes, such as `plant01.`, provide namespacing and permission boundaries.
+</Note>
+
+## One registry for many sites
+
+For organisations with many sites, Condense uses a single central registry that every site connects to.
+
+- **One writer:** only the central registry assigns schema IDs, so the same ID means the same schema everywhere and collisions cannot happen.
+- **Replication just works:** data replicated from a site to the central cluster carries IDs that resolve identically there.
+- **WAN outages:** client serialisers cache every schema they have used, so running applications continue. Only lookups of schemas not yet cached fail during an outage, for example after an application restart.
+
+We recommend registering schemas through a CI pipeline, with compatibility checks, and configuring producers not to register schemas automatically.
+
+## Preventing bad messages
+
+Apache Kafka brokers do not validate schemas themselves. Condense combines platform controls with client guidelines:
+
+- **Enforced by the platform:** subject permissions stop applications from registering schemas they aren't authorised for, compatibility rules reject breaking changes, and Condense-managed ingestion (connectors and the REST Proxy) validates records before writing.
+- **Client guidelines:** serialisers should use registered schema versions only, with auto-registration turned off, and consumers should route deserialisation errors to dead-letter topics.
+
+## Examples
+
+```bash
+# Register a new version of a schema under the subject "orders-value"
+curl -X POST -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+  --data '{"schema": "{\"type\": \"string\"}"}' \
+  https://<registry-host>:8081/subjects/orders-value/versions
+# {"id":1}
+
+# List all subjects
+curl -X GET https://<registry-host>:8081/subjects
+# ["orders-value"]
+
+# List all versions of a subject
+curl -X GET https://<registry-host>:8081/subjects/orders-value/versions
+# [1]
+
+# Fetch a schema by its global ID
+curl -X GET https://<registry-host>:8081/schemas/ids/1
+# {"schema":"\"string\""}
+
+# Fetch the latest version of a subject
+curl -X GET https://<registry-host>:8081/subjects/orders-value/versions/latest
+
+# Test a schema against the latest version for compatibility
+curl -X POST -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+  --data '{"schema": "{\"type\": \"string\"}"}' \
+  https://<registry-host>:8081/compatibility/subjects/orders-value/versions/latest
+# {"is_compatible":true}
+
+# Set compatibility for one subject
+curl -X PUT -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+  --data '{"compatibility": "BACKWARD"}' \
+  https://<registry-host>:8081/config/orders-value
+# {"compatibility":"BACKWARD"}
+
+# Delete one version of a subject
+curl -X DELETE https://<registry-host>:8081/subjects/orders-value/versions/1
+```
+
+Add an `Authorization: Bearer <token>` header when OIDC authentication is enabled.

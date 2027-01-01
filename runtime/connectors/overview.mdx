@@ -1,14 +1,27 @@
 ---
-title: "Library"
+title: "Connector Library: ready-made connectors"
 sidebarTitle: "What is the Library?"
 description: "Ready-made connectors that move data into and out of your pipelines. Deploy one in a few clicks, or open its code and change it."
 ---
 
 <div className="cds-player">
-<a className="cds-video" href="https://www.youtube.com/watch?v=xYQu6edvjr0" target="_blank" rel="noopener noreferrer">
-  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/xYQu6edvjr0/hq720.jpg)" }} />
-  <span className="cds-video-text"><span className="cds-video-title">Find and configure a connector</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
-</a>
+  <a
+    className="cds-video"
+    href="https://www.youtube.com/watch?v=xYQu6edvjr0"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span
+      className="cds-video-thumb"
+      style={{
+        backgroundImage: "url(https://i.ytimg.com/vi/xYQu6edvjr0/hq720.jpg)",
+      }}
+    />
+    <span className="cds-video-text">
+      <span className="cds-video-title">Find and configure a connector</span>
+      <span className="cds-video-meta">1 min · Watch on YouTube</span>
+    </span>
+  </a>
 </div>
 
 The **Library** is where you find the ready-made connectors for your pipelines. Each one moves data from a source into your pipeline, or from your pipeline to a destination. You can deploy a connector as it is, or open its code and make it your own.
@@ -20,15 +33,16 @@ The Library replaces the separate Connectors and Transforms pages of earlier ver
 In Condense Core, select the menu next to your workspace name at the top of the page. It shows the page you are on, for example **Pipelines**. Then select **Library**.
 
 <Frame caption="The menu at the top of Condense Core, with Pipelines, Library and Applications.">
-  ![The menu at the top of Condense Core, with Pipelines, Library and Applications](/images/overview/the-menu-at-the-top-of-condense-core-with-pipelines-library.png)
+  ![The menu at the top of Condense Core, with Pipelines, Library and
+  Applications](/images/overview/the-menu-at-the-top-of-condense-core-with-pipelines-library.png)
 </Frame>
 
 ## Two ways to use a connector
 
-| You want to | Do this | What happens |
-| --- | --- | --- |
-| Move data now, without touching code | Select the card, fill in its settings, select **Deploy Connector** | The connector runs in your pipeline with your settings. |
-| Start from a connector but change what it does | Select the pencil icon on the card | The connector's code opens in your own draft application, ready to change, test and publish. |
+| You want to                                    | Do this                                                            | What happens                                                                                 |
+| ---------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Move data now, without touching code           | Select the card, fill in its settings, select **Deploy Connector** | The connector runs in your pipeline with your settings.                                      |
+| Start from a connector but change what it does | Select the pencil icon on the card                                 | The connector's code opens in your own draft application, ready to change, test and publish. |
 
 For example, to stream events from NATS JetStream into Apache Kafka, deploy **NATS to Apache Kafka** as it is. If you also need to drop personal data from each event before it reaches Kafka, open its code instead, add that step, and publish it as your own application.
 
@@ -47,7 +61,7 @@ Each connector has its own page with the settings it asks for. The Library page 
 - **Environment Admins and Maintainers** can deploy a connector and open its code as an application.
 - **Viewers** can open any card and read its settings. The settings stay locked.
 
-Applications you build and publish yourself are listed under **Applications**, not in the Library.
+Applications you publish yourself appear in Applications, ready for pipeline use. You manage their code and versions under **Applications**.
 
 ## Next
 
@@ -55,10 +69,16 @@ Applications you build and publish yourself are listed under **Applications**, n
   <Card title="Find a connector" href="/runtime/connectors/find-a-connector">
     Search, filter and read a card.
   </Card>
-  <Card title="Deploy a connector" href="/runtime/connectors/deploy-a-connector">
+  <Card
+    title="Deploy a connector"
+    href="/runtime/connectors/deploy-a-connector"
+  >
     Fill in its settings and run it in your pipeline.
   </Card>
-  <Card title="Change a connector's code" href="/runtime/connectors/change-the-code">
+  <Card
+    title="Change a connector's code"
+    href="/runtime/connectors/change-the-code"
+  >
     Open it as your own application.
   </Card>
   <Card title="Connector catalogue" href="/runtime/connectors/catalog">

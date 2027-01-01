@@ -1,0 +1,56 @@
+---
+title: "Web UI"
+description: "Managing and inspecting all your Kafka clusters from one interface."
+---
+
+The Condense Web UI manages and monitors many Kafka clusters from a single instance. Users switch between clusters in one interface to work with brokers, topics, consumer groups, messages, schemas and connectors.
+
+## Sign-in and roles
+
+- **Single sign-on:** users sign in with their corporate identity through OIDC, using Microsoft Entra ID, Keycloak or another OIDC provider. There are no separate Web UI passwords.
+- **Roles:** after sign-in, platform administrators assign each user a role in the Web UI, which decides what that user can see and do.
+- **Kafka access:** the Web UI connects to each cluster with its own least-privilege identity, so it can never do more than the Kafka ACLs defined for it allow.
+
+## Multiple clusters
+
+Each cluster is registered with its own connection, security and Schema Registry settings. One central instance can cover a whole landscape: central clusters, disaster-recovery clusters and every plant.
+
+## Inspecting messages
+
+- Browse or live-tail messages across all or selected partitions, starting from an offset or a point in time.
+- Avro, Protobuf and JSON payloads are decoded automatically using the Schema Registry.
+- Filter messages by key, header or decoded field values.
+- See the key, headers, timestamp and schema ID of every record.
+
+## Producing test messages
+
+Produce messages with a key, value and headers, serialised against a selected schema. This is useful for testing consumers without writing code.
+
+## Consumer lag
+
+For each consumer group, see the committed offset, the end offset and the lag for every topic and partition, refreshed in near real time.
+
+## Schemas and connectors
+
+- **Schemas:** browse subjects, view every version, and compare two versions side by side.
+- **Connectors:** create and configure connectors, pause and resume them, restart failed tasks and view their errors.
+
+## Self-service for application teams
+
+- **Development and test clusters:** users with the right role create topics and register schemas directly in the Web UI.
+- **Production clusters:** the Web UI is used to browse topics, schemas, consumer groups and ACLs and to produce test messages. Changes go through a reviewed request, approved by the topic owner or the platform team.
+
+## MCP server for AI agents
+
+The Web UI includes a Model Context Protocol (MCP) server that runs fully on your premises. AI agents and workflow tools that support MCP, such as Microsoft Copilot and n8n, can connect to it to:
+
+- discover clusters, topics, partitions and topic configuration;
+- inspect Schema Registry subjects and schemas;
+- query consumer groups and lag;
+- query connectors and their status.
+
+The MCP server uses the Web UI's existing cluster connections, and it calls no language model itself. Your agents use your own in-house models, so no data leaves your network.
+
+<Tip>
+  Give AI agents a read-only role, so they can explore metadata but cannot produce messages, delete data or change configuration.
+</Tip>

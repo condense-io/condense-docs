@@ -1,8 +1,8 @@
 ---
-title: "Coding Agent"
+title: "Coding Agent: write code with Vapr"
+sidebarTitle: "Coding Agent"
 description: "Use the Coding Agent to generate Condense applications, connectors and transforms, with a built-in QA Agent that writes and validates tests."
 ---
-
 
 The Coding Agent is an AI-powered development assistant that helps you build applications on Condense Runtime. It can generate source code, create project structures, manage files and folders, generate automated test cases, and integrate directly with GitHub or GitLab repositories.
 
@@ -16,13 +16,15 @@ The Coding Agent hands work to three specialized agents.
 
 <Columns cols={3}>
   <Card title="Sequential Thinking Agent" icon="list-check">
-    Breaks complex requests into logical implementation steps before code generation begins.
+    Breaks complex requests into logical implementation steps before code
+    generation begins.
   </Card>
   <Card title="Coding Agent" icon="code">
     Generates application code, connectors, transforms, and project files.
   </Card>
   <Card title="QA Agent" icon="circle-check">
-    Generates test cases for the produced code and validates them, to improve quality and reliability before deployment.
+    Generates test cases for the produced code and validates them, to improve
+    quality and reliability before deployment.
   </Card>
 </Columns>
 
@@ -41,10 +43,23 @@ Visual Studio Code (VS Code) is a widely used code editor. When you create an ap
 ## Token usage tracking
 
 <div className="cds-player">
-<a className="cds-video" href="https://www.youtube.com/watch?v=IO86urTl3jM" target="_blank" rel="noopener noreferrer">
-  <span className="cds-video-thumb" style={{ backgroundImage: "url(https://i.ytimg.com/vi/IO86urTl3jM/hq720.jpg)" }} />
-  <span className="cds-video-text"><span className="cds-video-title">See your Vapr usage</span><span className="cds-video-meta">1 min · Watch on YouTube</span></span>
-</a>
+  <a
+    className="cds-video"
+    href="https://www.youtube.com/watch?v=IO86urTl3jM"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span
+      className="cds-video-thumb"
+      style={{
+        backgroundImage: "url(https://i.ytimg.com/vi/IO86urTl3jM/hq720.jpg)",
+      }}
+    />
+    <span className="cds-video-text">
+      <span className="cds-video-title">See your Vapr usage</span>
+      <span className="cds-video-meta">1 min · Watch on YouTube</span>
+    </span>
+  </a>
 </div>
 
 An AI model reads and writes text in small pieces called tokens. Every request you send to the Coding Agent, and every answer it writes, is counted in tokens, and tokens are the unit AI usage is measured in.
@@ -61,9 +76,9 @@ Writing the code and checking it happen in the same workflow. You get the genera
 
 The Coding Agent can assist with:
 
-- Generating Condense Applications
-- Creating Custom Transforms
-- Creating Connectors
+- Deploying Connectors
+- Creating custom applications
+- Creating custom connectors
 - Generating project structures
 - Managing project files
 - Creating folders
@@ -76,17 +91,17 @@ The Coding Agent can assist with:
 
 The Coding Agent provides several tools for managing project files and folders.
 
-| Tool | Description | Required Input |
-| --- | --- | --- |
-| **CreateFile** | Creates a new file. | File Path |
-| **UpdateFile** | Updates an existing file. | File Path |
-| **ReadFile** | Reads the contents of a file. | File Path |
-| **DeleteFile** | Deletes a file. | File Path |
-| **RenameFile** | Renames a file. | Existing Path, New Name |
-| **CreateFolder** | Creates a new folder. | Folder Path |
-| **ReadFolder** | Lists the contents of a folder. | Folder Path |
-| **DeleteFolder** | Deletes a folder. | Folder Path |
-| **RenameFolder** | Renames a folder. | Existing Path, New Name |
+| Tool             | Description                     | Required Input          |
+| ---------------- | ------------------------------- | ----------------------- |
+| **CreateFile**   | Creates a new file.             | File Path               |
+| **UpdateFile**   | Updates an existing file.       | File Path               |
+| **ReadFile**     | Reads the contents of a file.   | File Path               |
+| **DeleteFile**   | Deletes a file.                 | File Path               |
+| **RenameFile**   | Renames a file.                 | Existing Path, New Name |
+| **CreateFolder** | Creates a new folder.           | Folder Path             |
+| **ReadFolder**   | Lists the contents of a folder. | Folder Path             |
+| **DeleteFolder** | Deletes a folder.               | Folder Path             |
+| **RenameFolder** | Renames a folder.               | Existing Path, New Name |
 
 ## Development workflow
 
@@ -102,9 +117,7 @@ A typical Coding Agent workflow consists of the following stages:
   <Step title="Generate test cases">
     With the QA Agent, and validate them against the generated code.
   </Step>
-  <Step title="Optionally publish the project">
-    To GitHub or GitLab.
-  </Step>
+  <Step title="Optionally publish the project">To GitHub or GitLab.</Step>
 </Steps>
 
 ## Typical use cases
@@ -131,10 +144,30 @@ The Coding Agent can be used to:
 ## Related documentation
 
 <Columns cols={2}>
-  <Card title="GitHub Integration" icon="file-text" href="/runtime/ai/agents/coding-agent-github" horizontal />
-  <Card title="GitLab Integration" icon="file-text" href="/runtime/build/applications/connect-github-or-gitlab" horizontal />
-  <Card title="Applications" icon="file-text" href="/runtime/build/applications/overview" horizontal />
-  <Card title="Library" icon="file-text" href="/runtime/connectors/overview" horizontal />
+  <Card
+    title="GitHub Integration"
+    icon="file-text"
+    href="/runtime/ai/agents/coding-agent-github"
+    horizontal
+  />
+  <Card
+    title="GitLab Integration"
+    icon="file-text"
+    href="/runtime/build/applications/connect-github-or-gitlab"
+    horizontal
+  />
+  <Card
+    title="Applications"
+    icon="file-text"
+    href="/runtime/build/applications/overview"
+    horizontal
+  />
+  <Card
+    title="Library"
+    icon="file-text"
+    href="/runtime/connectors/overview"
+    horizontal
+  />
 </Columns>
 
 ## Frequently asked questions (FAQs)

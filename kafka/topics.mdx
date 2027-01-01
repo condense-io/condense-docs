@@ -1,0 +1,79 @@
+---
+title: "Topics"
+description: "Creating and configuring topics, topic guardrails and ownership."
+---
+
+The **Kafka Topics** page in the Web UI lets you view, create and configure topics, set replication and partitioning, and adjust retention, without using the Kafka CLI.
+
+Path: **Kafka Management → Kafka Topics**
+
+![](/images/kafka/topics-list.png)
+
+## Topic list and actions
+
+The left-hand panel lists all topics in the selected cluster, alphabetically, with a search box. Select a topic to see its configuration. For each topic you can:
+
+- **Messages:** open the message viewer to browse records.
+- **Edit:** change the topic configuration.
+- **Delete:** permanently delete the topic.
+
+Use **Create Topic** to add a new topic.
+
+![](/images/kafka/topics-create.png)
+
+## Basic configuration
+
+| Field | Description | Example |
+| :- | :- | :- |
+| Replication Factor | Number of copies of each partition | `3` |
+| No of Partitions | Number of partitions, which sets parallelism and throughput | `6` |
+| Retention Period (days) | How long messages are kept before deletion | `7` |
+
+## Advanced configuration
+
+These fields map directly to Kafka topic configuration properties. Fields you leave empty use the cluster defaults.
+
+| Field | Description | Example |
+| :- | :- | :- |
+| Cleanup Policy | `Delete` (default) or `Compact` | `Delete` |
+| Delete Retention Period (days) | How long delete markers are kept during compaction | `1` |
+| Max Compaction Lag (ms) | Maximum time a record can stay uncompacted | `9223372036854775807` |
+| Max Message Size (bytes) | Largest message allowed | `5242940` |
+| Message Timestamp After Max (ms) | Upper bound for message timestamps | `9223372036854775807` |
+| Message Timestamp Before Max (ms) | Lower bound for message timestamps | `9223372036854775807` |
+| Message Timestamp Type | `CreateTime` or `LogAppendTime` | `CreateTime` |
+| Min Compaction Lag (ms) | Minimum time before a record can be compacted | `0` |
+| Min In-Sync Replicas | Replicas that must acknowledge a write for it to succeed | `2` |
+| Retention Size (bytes) | Maximum size of the log before deletion. `-1` means unlimited | `-1` |
+| Segment Size (bytes) | Size of each log segment before a new one starts | `1073741824` |
+| Segment Period (ms) | Time after which a new log segment starts | `604800000` |
+
+<Warning>
+  Some changes cannot be undone. For example, the partition count can only be increased. Check retention and cleanup settings carefully to avoid losing data.
+</Warning>
+
+## Topic guardrails
+
+Condense enforces topic standards by controlling how topics are created.
+
+- **One creation path:** automatic topic creation is disabled.
+  - **Kubernetes:** only the Strimzi Topic Operator can create topics, so every topic is defined in a reviewed `KafkaTopic` resource.
+  - **VMs:** only platform administrators can create topics, through the Web UI or CLI.
+- **Defaults:** cluster defaults set replication factor 3, at least 2 in-sync replicas, and default retention for topics that don't override them.
+- **Rate limits:** a controller mutation quota limits how fast topics and partitions can be created or deleted.
+- **Review:** naming conventions, partition counts and retention limits are checked before changes reach the cluster.
+
+## Ownership
+
+Each topic's owning team is recorded as topic metadata in the Web UI, and on Kubernetes also as a label on the `KafkaTopic` resource. Changes to a topic, and requests from other teams for access to it, are approved by the owning team before they are applied.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tiered storage" icon="stack-2" href="/kafka/tiered-storage">
+    Keep recent data on brokers and older data in object storage, per topic.
+  </Card>
+  <Card title="Web UI" icon="browser" href="/kafka/web-ui">
+    Browse messages, produce test messages and track consumer lag.
+  </Card>
+</CardGroup>

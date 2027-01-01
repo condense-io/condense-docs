@@ -1,7 +1,10 @@
 ---
-title: "Verify and reconnect"
-description: "Check that your AI tool can reach Condense, and sign in again if the connection expires or is disconnected."
+title: "Verify or renew a Condense MCP connection"
+sidebarTitle: "Verify and reconnect"
+description: "Check that your AI tool can reach Condense MCP, and sign in again when the 30-minute sign-in expires or the connection is dropped."
 ---
+
+To check the connection, ask your AI tool to list your Condense workspaces. If it cannot, sign in again. A sign-in lasts 30 minutes.
 
 ## Verify the connection
 
@@ -44,7 +47,7 @@ A working connection looks like this:
 
 ## Reconnect or sign in again
 
-During the beta, a sign-in lasts 30 minutes. After that your AI tool asks you to sign in again. In the next release the sign-in will refresh silently, and you will sign in again only if something goes wrong.
+A sign-in lasts 30 minutes. After that, your AI tool asks you to sign in again.
 
 If the connection expires, is disconnected, or needs authorizing again:
 
@@ -69,7 +72,7 @@ If the connection expires, is disconnected, or needs authorizing again:
 How you start the sign-in depends on your AI tool.
 
 - **Claude Code:** run `/mcp`, select `condense` and choose **Authenticate**.
-- **Claude Desktop and claude.ai:** open **Settings**, then **Connectors**, and select **Connect** on the Condense connector.
+- **Claude Desktop and claude.ai:** open **Plugins**, select Condense and connect it again.
 - **Cursor:** open **Customize**, select the `condense` server and sign in.
 - **GitHub Copilot (VS Code):** select **Start** above the `condense` entry in `.vscode/mcp.json` and sign in.
 - **Gemini CLI:** run `/mcp auth condense`.

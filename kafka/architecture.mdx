@@ -1,0 +1,65 @@
+---
+title: "Architecture"
+description: "The components of Condense Kafka and how they are deployed on Kubernetes and on VMs."
+---
+
+A Condense Kafka cluster is a KRaft-based Apache Kafka cluster surrounded by a small set of supporting components. The same components, and the same container images, are used on Kubernetes and on VMs.
+
+## Components
+
+| Component | Role |
+| :- | :- |
+| **Kafka brokers** | Store and serve messages. Brokers are grouped into node pools |
+| **KRaft controllers** | Manage cluster metadata and leader election. They can run on dedicated nodes or combined with brokers on small clusters |
+| **Strimzi operator** | Deploys and manages Kafka and its components on Kubernetes through custom resources |
+| **Cruise Control** | Monitors broker load and rebalances partitions across brokers |
+| **Kafka Connect** | Runs source and sink connectors that move data between Kafka and other systems |
+| **Condense connectors** | Lightweight connector services written in Go, running without a JVM |
+| **MirrorMaker 2** | Replicates topics and consumer offsets between clusters |
+| **Karapace Schema Registry** | Stores and serves Avro, JSON Schema and Protobuf schemas |
+| **HTTP Bridge and REST Proxy** | Let applications produce and consume over HTTP |
+| **Web UI and MCP server** | Manage and inspect clusters, and expose cluster metadata to AI agents |
+| **Prometheus, Grafana, Alertmanager, Loki** | Metrics, dashboards, alerting and log search |
+
+![](/images/gitbook/KafkaMgmtVec1.png)
+
+## Deployment models
+
+<Tabs>
+  <Tab title="Kubernetes">
+    On Red Hat OpenShift, Rancher RKE2 and other Kubernetes distributions, the Strimzi operator manages the platform. You describe what you want in custom resources (`Kafka`, `KafkaNodePool`, `KafkaTopic`, `KafkaUser`, `KafkaConnect`, `KafkaConnector`, `KafkaMirrorMaker2`, `KafkaBridge`, `KafkaRebalance`) and the operators reconcile the cluster to match.
+
+    Condense delivers these as version-controlled manifests. You apply them with your GitOps tooling or with `oc` / `kubectl`.
+  </Tab>
+  <Tab title="Virtual machines">
+    On Linux VMs, every component runs as a container using Docker or Podman, defined in Compose configuration. The VM needs nothing except a container runtime, so Kafka and its dependencies are fully separated from the base operating system.
+
+    Condense deployment tooling pushes configuration and images to the VMs over SSH. No agent runs on the VMs, and the containers keep running independently of the tooling once deployed.
+  </Tab>
+</Tabs>
+
+## High availability
+
+For production clusters, Condense places brokers and controllers across three availability zones or racks.
+
+- Rack awareness puts the three replicas of every partition in three different zones.
+- With replication factor 3 and at least 2 in-sync replicas, acknowledged writes survive the loss of a whole zone.
+- The KRaft controller quorum survives the loss of one controller.
+- On Kubernetes, anti-affinity rules keep Kafka pods on separate nodes.
+
+![](/images/gitbook/KafkaMgmtVec4.png)
+
+## Central and edge sites
+
+Many organisations run one or more central clusters plus a cluster at each plant or edge site.
+
+- **Each site is autonomous.** A plant cluster has its own brokers, controllers and access rules, so local producers and consumers keep working when the WAN is down.
+- **Small sites stay small.** A three-node cluster with combined brokers and controllers covers a small plant, with no local UI or rebalancing components required.
+- **Replication is selective.** MirrorMaker 2 moves only the topics that are needed centrally. See [Replication](/kafka/replication).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Rebalancing and scaling" icon="scale" href="/kafka/rebalancing-and-scaling" />
+  <Card title="Automation and APIs" icon="terminal" href="/kafka/automation-and-apis" />
+</CardGroup>

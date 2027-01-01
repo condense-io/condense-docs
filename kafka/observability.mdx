@@ -1,0 +1,49 @@
+---
+title: "Observability"
+description: "Metrics, dashboards, alerting and log search for Condense Kafka."
+---
+
+Condense ships with an observability stack based on Prometheus, Grafana, Alertmanager and Loki, with dashboards and alert rules maintained by Zeliot for every release. No separate monitoring product is needed to operate Kafka.
+
+## Components
+
+| Tool | Role |
+| :- | :- |
+| [Prometheus](https://prometheus.io/) | Collects metrics from brokers, controllers, Kafka Connect, MirrorMaker 2 and the other components |
+| [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) | Routes alerts to e-mail, Microsoft Teams and other channels |
+| [Kafka Exporter](https://github.com/danielqsj/kafka_exporter) | Adds metrics for offsets, consumer groups and consumer lag |
+| [Grafana](https://grafana.com/) | Dashboards for metrics and logs |
+| [Grafana Loki](https://grafana.com/oss/loki/) | Collects component logs and makes them searchable |
+
+## Dashboards
+
+- **Broker health:** online brokers, under-replicated and offline partitions, request latency.
+- **KRaft controllers:** quorum health and leadership.
+- **JVM:** heap usage and garbage-collection pauses.
+- **Disk:** usage per log directory.
+- **Network:** bytes in and out per broker and topic.
+- **Partitions:** partition counts per broker against their limits.
+- **Kafka Connect, MirrorMaker 2 and consumer lag.**
+
+## Alerts
+
+Predefined alert rules cover:
+
+- offline or under-replicated partitions;
+- loss of the controller quorum;
+- disk usage thresholds and partition limits;
+- consumer lag;
+- connector failures;
+- certificate expiry.
+
+## Logs
+
+Logs from every component are collected into Loki and searched in the same Grafana as the metrics. They can also be forwarded to your SIEM over standard protocols such as syslog or HTTP.
+
+## Working with your existing tools
+
+If you already run Prometheus, Grafana or Splunk centrally, Kafka metrics and logs can go into that stack instead of a parallel one. All components expose metrics in Prometheus format.
+
+<Info>
+  The Web UI shows the live state of brokers, topics and consumer lag. Metric history, alerting and log search come from the observability stack.
+</Info>

@@ -3,6 +3,8 @@ title: "Autoscaling glossary"
 description: "The words used in the Autoscaling pages: requests and limits, the recommended size, replicas, restart, service and the Insights tab."
 ---
 
+Requests are what a connector reserves, and limits are the most it may use. The other words on the Autoscaling pages build on those two.
+
 - **Requests for CPU, Requests for RAM.** What your connector reserves. Work is placed using these figures, and your invoice is calculated from them. Reserved capacity is held for your connector whether or not it uses it.
 - **Limits for CPU, Limits for RAM.** The cap on what your connector may use. Past its memory cap, the connector is stopped. Past its CPU cap, it is held back and runs slower.
 - **The recommended size.** The memory or CPU figure Condense recommends for your connector, worked out from what it has really used over the last eight days. It is the figure a recommendation offers.

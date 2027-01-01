@@ -1,0 +1,37 @@
+---
+title: "Tiered storage"
+description: "Keep recent data on broker disks and older data in S3-compatible object storage."
+---
+
+Tiered storage keeps recent data on broker disks and moves older log segments to object storage. Brokers stay small while topics keep long retention, and consumers read old data transparently.
+
+Tiered storage (KIP-405) is generally available in Apache Kafka. Condense ships and supports the open-source Aiven tiered storage plugin, which works with any S3-compatible object store and has been validated with MinIO. It supports:
+
+- custom endpoints and path-style access;
+- TLS with a private certificate authority;
+- multipart uploads;
+- optional compression and encryption.
+
+It is configured in the `Kafka` resource on Kubernetes, or in the broker configuration on VMs.
+
+## Per-topic settings
+
+Tiering and retention are standard Kafka topic settings, so each topic can have its own.
+
+| Setting | Meaning |
+| :- | :- |
+| `remote.storage.enable` | Turns tiering on or off for the topic. It must also be enabled for the cluster |
+| `local.retention.ms` / `local.retention.bytes` | How long, or how much data, stays on broker disks |
+| `retention.ms` / `retention.bytes` | Total retention across broker disks and object storage |
+| `segment.ms` / `segment.bytes` | How soon completed segments can be uploaded |
+
+Cluster-wide defaults apply to all topics, and individual topics can override them. Tiering can also be turned off again for a topic.
+
+**Examples:**
+
+- Plant telemetry: 2 days on broker disks, 30 days in total.
+- Historical data: 3 days on broker disks, 365 days in total.
+
+<Note>
+  Compacted topics cannot be tiered. This is an Apache Kafka limitation.
+</Note>

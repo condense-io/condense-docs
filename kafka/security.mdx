@@ -1,0 +1,59 @@
+---
+title: "Security"
+description: "Encryption, authentication, authorisation and identity provider integration."
+---
+
+Condense secures every connection with TLS and works with your existing identity provider. Access rules are defined declaratively, so they can be reviewed and version-controlled.
+
+## Encryption
+
+All traffic is encrypted with TLS 1.2 or 1.3. Communication between brokers, controllers and Kafka components always uses mTLS.
+
+## Authentication
+
+| Method | Typical use |
+| :- | :- |
+| **mTLS** (X.509 client certificates) | Machines and services, including shopfloor devices. Works fully offline, with no identity provider needed at runtime |
+| **OAuth 2.0 / OIDC** | Applications using service principals from Microsoft Entra ID, Keycloak or any standard OIDC provider. Tokens are validated locally against the provider's published keys |
+| **SCRAM-SHA-512** | Legacy clients |
+
+Each listener can use its own method.
+
+## Authorisation
+
+Kafka's built-in authoriser controls what each identity can do.
+
+- **Resources:** topics, consumer groups, transactional IDs and cluster operations.
+- **Patterns:** a literal name, a prefix (for example every topic starting with `plant01.`), or all resources.
+- **Operations:** Read, Write, Create, Delete, Describe, Alter, DescribeConfigs and IdempotentWrite, as allow or deny rules.
+
+<Tabs>
+  <Tab title="Kubernetes">
+    ACLs are defined per identity in `KafkaUser` resources. The Strimzi User Operator applies them and removes any ACL that is no longer declared.
+  </Tab>
+  <Tab title="Virtual machines">
+    ACLs are managed through the Web UI and the Kafka CLI.
+  </Tab>
+</Tabs>
+
+A common model gives each application its own identity, with prefixed topic and consumer group ACLs for its domain or site, and read-only identities for analytics.
+
+## Mapping identities without syncing users
+
+Permissions are granted to principals derived from the credential itself, so no user lists need to be kept in Kafka.
+
+- **Certificate subjects:** mapping rules turn a certificate's subject into a principal. For example, every certificate with `OU=Plant01-Line-Apps` can map to one principal, so new devices only need a correctly issued certificate.
+- **Token claims:** the principal is taken from a chosen claim, such as the client ID or an application role.
+- **Directory groups:** Kafka ACLs are granted to principals, not to groups directly. Group membership reaches Kafka through token claims or certificate subjects.
+
+## Across the platform
+
+| Component | Authentication | Authorisation |
+| :- | :- | :- |
+| Brokers | mTLS, OAuth 2.0 / OIDC, SCRAM | Kafka ACLs |
+| Web UI | Single sign-on with your identity provider (OIDC) | Roles managed in the Web UI |
+| Schema Registry | OIDC bearer tokens or service credentials | Permissions on subject patterns |
+| Kafka Connect | Dedicated Kafka identities per connector | Least-privilege ACLs |
+| Operators | Kubernetes service accounts | Kubernetes RBAC |
+
+No component needs an LDAP or LDAPS connection. The whole platform runs on OIDC and mTLS.

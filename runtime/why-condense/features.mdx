@@ -1,5 +1,5 @@
 ---
-title: "Condense Runtime features"
+title: "Features: build, deploy, run and monitor apps"
 sidebarTitle: "All features"
 description: "Every Condense Runtime feature in the order you use it: connect, process, add your code, deploy, monitor and scale, build with AI, run in your cloud."
 keywords: ["Condense Runtime features", "connectors", "transforms", "browser IDE", "alerts", "autoscaling", "Vapr", "Condense MCP", "bring your own cloud"]
@@ -32,9 +32,9 @@ Bring data in from where it is produced and send it where it is used, without wr
 Write your own transform and run it like any other part of the pipeline.
 
 - **Applications.** Your own code, published as a transform, an input connector or an output connector. See [Applications](/runtime/build/applications/overview).
-- **Browser IDE.** Create an application from a Git repository, write and test the code in the browser, and build it into a container image. See [Write code in the browser IDE](/runtime/build/applications/browser-ide).
+- **Browser IDE.** Create an application, write and test the code in the browser, and publish it. Condense Runtime builds the container image when you publish. See [Write code in the browser IDE](/runtime/build/applications/browser-ide).
 - **GitHub and GitLab.** Keep your code in GitHub, or in a private, self-hosted GitLab connected with OAuth 2.0. See [Connect GitHub or GitLab](/runtime/build/applications/connect-github-or-gitlab).
-- **Versions and rollback.** Publish each build as a version, deploy the one you want and roll back when needed. See [Build, test and publish](/runtime/build/applications/build-test-and-publish).
+- **Versions and rollback.** Publish each change as a version, deploy the one you want and roll back when needed. See [Publish and deploy](/runtime/build/applications/build-test-and-publish).
 - **Environment variables in bulk.** Upload many at once from a JSON file, review, validate and export them. See [Upload environment variables in bulk](/runtime/build/applications/environment-variables).
 
 ## Deploy and organize
@@ -42,7 +42,7 @@ Write your own transform and run it like any other part of the pipeline.
 Put the pieces together and keep each project separate.
 
 - **Workspaces.** One per project or team, with its own members. Clone a workspace to start from a setup that already works. See [Create a workspace](/runtime/build/create-a-workspace) and [Clone a workspace](/runtime/build/clone-a-workspace).
-- **Pipelines.** The live map of a workspace: every deployed connector and transform, the topics that join them, and their status. See [Pipelines](/runtime/build/pipelines).
+- **Pipelines.** The live map of a workspace: every deployed connector and transform, and their status. See [Pipelines](/runtime/build/pipelines).
 - **Deploy your way.** On the canvas, or by asking Vapr. See [Build your first pipeline](/runtime/get-started/build-your-first-pipeline).
 - **Example pipelines.** Auto Twin, a connected-vehicle twin, and Spot the Fraudster, which flags suspicious payments, open in the product tour with their sample repositories. See [Examples and guides](/runtime/tutorials/overview).
 
@@ -51,11 +51,11 @@ Put the pieces together and keep each project separate.
 See what every part is doing, hear about problems, and pay only for the capacity you use.
 
 - **Pipeline monitoring.** The status, logs, resource use, alerts and environment variables of each connector and transform, and start, stop or edit from the same place. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline).
-- **Alerts.** On CPU, memory, consumer lag and more, with the threshold and duration you choose. They appear in the app, and by email once you connect your own mail server. See [Runtime alerts](/runtime/build/monitor/runtime-alerts).
+- **Alerts.** On CPU, memory, response latency and more, with the threshold and duration you choose. They appear in the app, and by email once you connect your own mail server. See [Runtime alerts](/runtime/build/monitor/runtime-alerts).
 - **Your own mail server.** Send alert emails through your own SMTP server. See [Send alert emails from your own mail server](/runtime/build/monitor/email-alerts).
 - **Autoscaling.** Condense adds and removes copies of your custom connector as the load changes. See [Autoscaling](/runtime/build/autoscaling/overview).
 - **Insights.** Tells you when the CPU and memory a connector reserves no longer fit what it uses, so you stop paying for idle capacity and avoid out-of-memory restarts. Apply a recommendation in one click. See [What Insights can tell you](/runtime/build/autoscaling/what-insights-can-tell-you).
-- **Troubleshooting.** Start from what you see, then check status, logs, lag and settings to find the part that fails. See [Troubleshoot a pipeline](/runtime/build/monitor/troubleshoot-a-pipeline).
+- **Troubleshooting.** Start from what you see, then check status, logs and settings to find the part that fails. See [Troubleshoot a pipeline](/runtime/build/monitor/troubleshoot-a-pipeline).
 
 ## Build with AI
 

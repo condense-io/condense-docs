@@ -1,6 +1,6 @@
 ---
-title: "Runtime alerts for connectors and transforms"
-description: "Set alerts on CPU, memory, consumer lag and more for your connectors and transforms. Choose a threshold and duration, and get notified in the app and by email."
+title: "Alerts for CPU, memory, latency and crashes"
+description: "Set alerts on CPU, memory, response latency and more for your connectors and transforms. Choose a threshold and duration, and get notified in the app and by email."
 sidebarTitle: "Runtime alerts"
 ---
 
@@ -11,7 +11,7 @@ sidebarTitle: "Runtime alerts"
 </a>
 </div>
 
-Condense can watch the health of your deployed connectors, transforms and custom connectors, and notify you when one crosses a limit you set, such as high CPU use or a growing consumer lag. You choose the limit, and Condense does the watching.
+Condense can watch the health of your deployed connectors, transforms and custom connectors, and notify you when one crosses a limit you set, such as high CPU use or a component that keeps crashing. You choose the limit, and Condense does the watching.
 
 ## Overview
 
@@ -31,10 +31,8 @@ Each alert is predefined. Pick the ones that matter for the component you are de
 | :-- | :-- | :-- |
 | **CPU Utilization** | How much of its processing capacity the component is using. | Threshold and duration |
 | **Memory Utilization** | How much of its memory the component is using. | Threshold and duration |
-| **Consumer Lag** | How far behind the component is in reading messages from its topic. Growing lag means messages arrive faster than they are processed. | Threshold and duration |
 | **Response Latency** | How long the component takes to respond. | Threshold and duration |
 | **Active Connections** | How many connections to the component are open. | Threshold and duration |
-| **Consumer Group Health** | Whether the group of consumers reading a topic is active. It fires when the group is empty or dead, which means the component is no longer consuming data. | Fixed, fires immediately |
 | **CrashLoopBackOff** | Whether the component keeps crashing and restarting, a state Kubernetes reports as CrashLoopBackOff. The component cannot start, so act at once. | Fixed, fires immediately |
 
 <Info>
@@ -43,7 +41,6 @@ Each alert is predefined. Pick the ones that matter for the component you are de
 
 ### Which alerts apply to which component
 
-- **Consumer Lag and Consumer Group Health** apply to components that read from a topic, such as transforms and output connectors. They do not apply to input connectors, which only write data. For a custom connector, set up its consumer group first.
 - **Response Latency** applies to components that expose HTTP.
 - You can set **one alert per metric** on a component. Trying to add a second one for the same metric is blocked, and you can edit the existing one instead.
 
@@ -52,7 +49,7 @@ Each alert is predefined. Pick the ones that matter for the component you are de
 You can configure alerts in two places:
 
 - **While you deploy** a connector, a transform or a custom connector.
-- **Later, from the Pipeline page**, for a component that is already running. Select the component and use the bell on a tile in its **Observability** tab.
+- **Later, from the pipeline canvas**, for a component that is already running. Select the component and set the alert in its **Alerts** tab.
 
 For each alert you set:
 
@@ -63,7 +60,7 @@ For each alert you set:
 | **Enable or disable** | Turns the alert on or off without deleting it. A disabled alert is not checked. |
 | **Email recipients** | Who receives the email when the alert fires. |
 
-Consumer Group Health and CrashLoopBackOff have no threshold or duration. They fire as soon as the condition is true.
+CrashLoopBackOff has no threshold or duration. It fires as soon as the condition is true.
 
 ## How an alert behaves
 
@@ -110,7 +107,7 @@ Roles without permission see the alert controls locked instead of hidden.
 - **Recipients added, no emails received.** Email is sent only when SMTP is configured for the environment. Without it, you get the in-app notification only.
 - **An alert never fires.** Check that the alert is enabled. Only enabled alerts are checked.
 - **Too many alerts from short spikes.** Increase the duration.
-- **No threshold field for an alert.** Consumer Group Health and CrashLoopBackOff are fixed alerts. They have no threshold or duration.
+- **No threshold field for an alert.** CrashLoopBackOff is a fixed alert. It has no threshold or duration.
 
 ## Frequently asked questions
 
@@ -122,7 +119,7 @@ No. The queries behind the predefined alerts are managed by Condense and cannot 
 </Accordion>
 <Accordion title="Can I set up alerts after a component is deployed?">
 
-Yes. Open the Pipeline page and configure the alerts for that component.
+Yes. Select the component on the pipeline canvas and set its alerts in the **Alerts** tab.
 
 </Accordion>
 <Accordion title="Will I get repeated emails while a problem continues?">

@@ -1,31 +1,30 @@
 ---
-title: "Pipelines"
-description: "A pipeline is the live map of a workspace in Condense Runtime: every deployed connector and transform, the topics that join them, and their status."
+title: "Real-time data pipelines in a workspace"
+sidebarTitle: "Pipelines"
+description: "A pipeline is the live map of a workspace in Condense Runtime: every deployed connector and transform, and their status."
 ---
 
-In Core, open a workspace and go to **Pipelines** to see its pipeline. It is a canvas of every connector, transform and application deployed there, joined by the topics that carry data between them.
+In Core, open a workspace to see its pipeline. The pipeline canvas shows every connector, transform and application deployed there. If you are on another page, such as **Library** or **Applications**, select **Pipelines** to return to the canvas.
 
 You do not create a pipeline yourself. It appears when you deploy the first connector or transform in a workspace, and it changes every time you deploy, edit or delete one.
 
 ## What the canvas shows
 
-- **Nodes.** Each deployed component is a card with its name, a status dot and its type: Input, Output or Transform, plus Custom for your own code.
-- **Topics.** The chips between nodes are Kafka topics. A line joins two nodes when one writes to a topic the other reads. Several nodes can write to or read from the same topic, so a pipeline can branch and merge.
+- **Nodes.** Each deployed component is a card with its name, a status dot and its type: Input, Output or Transform.
+- **Labels.** You can connect two connectors manually and add your own label between them. These connections and labels are for illustration only.
 - **Status counts.** The counters at the top show how many nodes are running, need attention, have failed or are stopped.
 
-Each node runs on its own, reading from and writing to Kafka topics. There is no central engine: data moves through Kafka's publish-subscribe model.
+Each node runs on its own, with no central engine. Condense Runtime is queue agnostic, so services can communicate through the queue or other method you choose.
 
 ## Add a connector or transform
 
-1. Select **+ Add**, then **Connector** or **Transform**. To add a node that reads a particular topic, select the **+** after that topic.
-2. Fill in its settings: connection details, credentials and the topics it reads and writes.
-3. Deploy it. The node appears on the canvas, joined to every node whose topics match.
+Select **+ Add**, then **Connector** or **Transform**.
 
 See [Deploy a connector](/runtime/connectors/deploy-a-connector).
 
 ## See a node's details
 
-Select a node to open **Connector Details**. Its tabs are **Observability**, **Alerts**, **Logs** and **Environment Variables**, plus **Insights** for every service except prebuilt connectors. Observability shows replicas, memory and CPU use, status and restarts, and the consumer group with its lag. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline).
+Select a node to open **Connector Details**. Its tabs are **Observability**, **Alerts**, **Logs** and **Environment Variables**, plus **Insights** for every service except prebuilt connectors. Observability shows replicas, memory and CPU use, status and restarts. See [Monitor a running pipeline](/runtime/build/monitor/monitor-a-pipeline).
 
 ## Change or remove a node
 
@@ -33,15 +32,15 @@ The details panel has three actions:
 
 - **Edit** changes the node's settings. Saving replaces the settings it had.
 - **Clone** makes a copy with a new name and version.
-- **Delete** removes the node. Nodes downstream that read its topics stop getting data, so check what depends on it first. Its topics stay until you delete them.
+- **Delete** removes the node. Services that read what it writes stop getting data, so check what depends on it first. Any topics it used stay until you delete them.
 
 ## Who can change a pipeline
 
-Environment Admins and Maintainers can deploy, change and delete connectors and transforms. Developers can create and build applications, but cannot deploy, change or delete anything in the pipeline. Viewers can see the pipeline, its logs and its settings. See [Roles and permissions](/runtime/admin/roles-and-permissions).
+Environment Admins and Maintainers can deploy, change and delete connectors and transforms. Developers can create applications and edit their code, but cannot deploy, change or delete anything in the pipeline. Viewers can see the pipeline, its logs and its settings. See [Roles and permissions](/runtime/admin/roles-and-permissions).
 
 ## Tips
 
-- Name topics clearly, so the canvas explains itself.
+- Add clear labels between connectors, so the canvas explains itself.
 - Delete connectors and transforms you no longer use. They keep using resources while they run.
 - When a canvas gets crowded, split the work across workspaces.
 

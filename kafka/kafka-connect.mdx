@@ -1,0 +1,84 @@
+---
+title: "Kafka Connect"
+description: "Connectors, transforms and connector lifecycle in Condense Kafka."
+---
+
+Kafka Connect streams data between Kafka and other systems using connector plugins. A **source** connector brings external data into Kafka; a **sink** connector delivers Kafka data to an external system.
+
+A Kafka Connect cluster is a group of workers. Connectors create tasks, and Kafka Connect spreads those tasks across the workers. If a worker fails, its tasks move to the remaining workers automatically.
+
+| Building block | What it does |
+| :- | :- |
+| Connectors | Define the integration and create tasks |
+| Tasks | Move the data, in parallel |
+| Workers | Run the tasks |
+| Transforms | Change records one at a time, for example filtering or masking |
+| Converters | Turn records into the format of the target system, such as JSON or Avro |
+
+## Supported connectors
+
+All connectors below are open source and supported by Zeliot as part of Condense.
+
+| System | Connector |
+| :- | :- |
+| Databases (change data capture) | Debezium for Oracle, SQL Server, Db2, PostgreSQL, MySQL and MongoDB |
+| Databases (JDBC) | JDBC source and sink |
+| S3 and S3-compatible storage | Aiven S3 source and sink |
+| Azure Data Lake Storage Gen2 | Aiven Azure Blob sink |
+| Apache Iceberg | Apache Iceberg sink |
+| Databricks / Delta Lake | Through the Apache Iceberg sink (read by Databricks via UniForm / Unity Catalog), or by landing data in ADLS for Auto Loader |
+| HTTP | HTTP source |
+| MQTT | Stream Reactor MQTT source and sink |
+| Solace | Solace PubSub+ connector |
+| Splunk | Splunk Connect for Kafka |
+| Syslog | Fluent Bit to Kafka |
+
+<Note>
+  There is no open-source connector for SAP interfaces such as ODP, IDoc, OData or RFC. Where you license SAP Integration Suite, SAP Datasphere or a certified SAP connector, it can be integrated with the platform. SAP HANA tables can be read through JDBC.
+</Note>
+
+## Condense connectors
+
+Alongside Kafka Connect, Condense provides its own connector services, written in Go. They run without a JVM or the Kafka Connect runtime, so their footprint is much smaller, which suits constrained edge hardware. MQTT and HTTP connectors are available.
+
+Condense connectors are delivered as container images and run as their own services. They include Prometheus metrics, dead-letter topics and at-least-once delivery.
+
+## Packaging connector plugins
+
+Connector plugins ship as immutable container images.
+
+- **Pre-built image (recommended):** a signed, scanned Kafka Connect image containing the approved plugins is mirrored to your registry and pinned by digest.
+- **Operator build (Kubernetes):** list the plugins in the `KafkaConnect` resource (`spec.build`), as JAR, TGZ, ZIP or Maven artefacts with checksums. Strimzi builds the image and pushes it to your registry. In air-gapped sites, the artefact URLs point to your internal repository.
+
+To update a plugin, change its version or the image digest and apply the change. Workers restart one at a time and connectors resume from their committed offsets. Separate Connect clusters per domain or criticality avoid dependency conflicts.
+
+## Managing connectors
+
+| Action | Custom resources (Kubernetes) | Kafka Connect REST API | Web UI |
+| :- | :- | :- | :- |
+| Create and configure | `KafkaConnector` resource | Yes | Yes |
+| Pause, resume, stop | `state` field | Yes | Yes |
+| Restart a connector or failed tasks | `strimzi.io/restart`, `strimzi.io/restart-task` annotations | Yes | Yes |
+| Restart failed tasks automatically | `spec.autoRestart`, with back-off | No | No |
+| View status and errors | Resource status | Yes | Yes |
+
+When connectors are managed through custom resources, the resources are the source of truth. Use the Web UI for operational actions such as restarts and inspection.
+
+### Dead-letter topics
+
+Sink connectors can route records that fail to a dead-letter topic, with headers describing the error, the original topic, partition and offset. Teams inspect these records in the Web UI and replay them once the cause is fixed.
+
+## Transforms
+
+Single Message Transforms change records as they pass through a connector, with configuration only and no code:
+
+- **Filter** records by topic, header or tombstone.
+- **Mask** sensitive fields before data is written.
+- **Reshape** records: include, exclude, rename, cast, flatten or insert fields and headers.
+- **Route** records to differently named topics, or several source topics into one.
+
+Transforms also work in MirrorMaker 2, so data can be filtered or masked before it leaves a site. Logic beyond changing one record at a time, such as splitting a topic by content, needs stream processing.
+
+<Info>
+  Source connectors apply transforms before converting data for Kafka. Sink connectors apply them after converting data for the target system.
+</Info>

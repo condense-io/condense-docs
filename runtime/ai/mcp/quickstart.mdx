@@ -1,6 +1,6 @@
 ---
 title: "Condense MCP quickstart"
-description: "Connect your AI tool to Condense MCP and list your workspaces in four steps."
+description: "Connect Claude, Cursor or another AI tool to Condense MCP and list your workspaces in four steps, with one server URL and no API key to create."
 sidebarTitle: "Condense MCP quickstart"
 ---
 
@@ -14,7 +14,9 @@ You need an AI tool that supports remote MCP servers and a Condense account with
     The URL is the only thing you give your AI tool. There is no key to create.
   </Step>
   <Step title="Add it to your AI tool" titleSize="h2">
-    In Claude Code, for example, run:
+    **On claude.ai or in Claude Desktop,** open [Condense in Claude's directory](https://claude.ai/directory/condense) and connect it. You don't need the URL.
+
+    **In Claude Code,** run:
 
     ```bash wrap
     claude mcp add --scope project --transport http condense "https://app.condense.io/api/mcp_servers/mcp"
@@ -23,7 +25,7 @@ You need an AI tool that supports remote MCP servers and a Condense account with
     For every other tool, see [Connect your AI tool](/runtime/ai/mcp/connect-your-ai-tool).
   </Step>
   <Step title="Sign in and approve" titleSize="h2">
-    Start the sign-in from your AI tool. In Claude Code, run `claude`, type `/mcp`, select `condense` and choose **Authenticate**.
+    Start the sign-in from your AI tool. Claude's directory starts it for you. In Claude Code, run `claude`, type `/mcp`, select `condense` and choose **Authenticate**.
 
     Your browser opens a Condense page. Choose an environment, review the permissions and select **Accept**. See [Sign in and approve access](/runtime/ai/mcp/sign-in-and-approve-access).
   </Step>

@@ -1,0 +1,48 @@
+---
+title: "Versions and lifecycle"
+description: "Supported Apache Kafka versions, KRaft, and how new upstream releases reach Condense."
+---
+
+Condense runs official Apache Kafka releases. It does not fork or rebuild Kafka, so new upstream features arrive as upstream ships them.
+
+## Current versions
+
+| Item | Version |
+| :- | :- |
+| Apache Kafka | 4.3.x (KRaft mode) |
+| Strimzi operator | 1.3.x (v1 custom resources) |
+| ZooKeeper-based clusters | Apache Kafka 3.9.x, supported until June 2028 |
+
+## Feature status
+
+| Feature | Status |
+| :- | :- |
+| **KRaft** | Generally available. Kafka 4.x runs in KRaft mode only |
+| **KIP-848: next-generation consumer rebalance protocol** | Generally available since Kafka 4.0. Enable it in clients with `group.protocol=consumer` |
+| **KIP-932: Queues for Kafka (share groups)** | Generally available since Kafka 4.2 |
+
+## How new releases are adopted
+
+A new Kafka minor release becomes supported in Condense when two conditions are met:
+
+<Steps>
+  <Step title="Operator support">
+    The Strimzi operator supports the release.
+  </Step>
+  <Step title="Qualification">
+    Zeliot qualifies it on Kubernetes and VMs, testing upgrade and rollback, MirrorMaker 2, tiered storage, Cruise Control and client compatibility.
+  </Step>
+</Steps>
+
+Because the brokers are the official Apache Kafka binaries, there is no protocol translation layer and wire compatibility with Apache Kafka clients is inherent.
+
+## Migrating from ZooKeeper
+
+Kafka 4.x no longer supports ZooKeeper. Existing ZooKeeper-based clusters run on Kafka 3.9.x, the last release with ZooKeeper support, and are migrated online to KRaft using the upstream migration path.
+
+- **Kubernetes:** the Strimzi operator performs the migration.
+- **VMs:** Condense deployment tooling performs the migration.
+
+<Note>
+  Kafka 3.9.x is no longer maintained upstream. For these clusters, security fixes are provided on a best-effort basis, with mitigations where a fix is not available. Plan the move to KRaft early.
+</Note>

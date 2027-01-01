@@ -1,0 +1,74 @@
+---
+title: "What is Condense Kafka"
+description: "Enterprise Apache Kafka that you run in your own data centres, plants and clouds, operated and supported by Zeliot."
+---
+
+> Unmodified Apache Kafka, with the operations, management and support layer on top.
+
+Condense Kafka is Apache Kafka for organisations that need to run it themselves: in a central data centre, at factories and edge sites, in air-gapped networks, or in their own cloud accounts. **Condense runs upstream Apache Kafka and open-source tooling, and adds what it takes to operate them in production**: qualified releases, production-ready configuration, self-healing, monitoring, a management UI and 24/7 support.
+
+There is no proprietary fork of Kafka, no licence key and no call home. Your applications use standard Kafka clients and APIs.
+
+## At a glance
+
+| Area | What you get |
+| :- | :- |
+| Kafka | Apache Kafka 4.x in KRaft mode. Existing ZooKeeper-based clusters are supported on Kafka 3.9.x while you migrate |
+| Where it runs | Kubernetes (Red Hat OpenShift, Rancher RKE2 and other distributions) and Linux VMs, with every component running in containers |
+| Operations | Automated rebalancing and self-healing with Cruise Control, rolling upgrades, throttled partition movement |
+| Integration | Kafka Connect with a supported connector catalogue, lightweight Condense connectors, MQTT integration, HTTP/REST proxies |
+| Replication | MirrorMaker 2 for disaster recovery, active-active, hub-and-spoke (plants to central) and on-prem to cloud |
+| Schemas | Karapace Schema Registry, compatible with Confluent clients, for Avro, JSON Schema and Protobuf |
+| Security | mTLS, OAuth 2.0 / OIDC and SCRAM authentication, fine-grained ACLs, no LDAP dependency |
+| Management | Multi-cluster Web UI with single sign-on, message inspection, schema and connector management, and an MCP server for AI agents |
+| Observability | Prometheus, Grafana, Alertmanager and Loki, with maintained dashboards and alert rules |
+| Storage | Tiered storage to S3-compatible object storage, configurable per topic |
+
+## Who it is for
+
+- **Platform teams** who run Kafka across many sites and want one consistent, supported platform instead of hand-built clusters.
+- **Manufacturing and industrial organisations** with plants that must keep running when the WAN is down, and networks that are restricted or air-gapped.
+- **Teams moving off a commercial Kafka distribution** who want to keep standard APIs without proprietary lock-in.
+
+## What it is not
+
+- **Not a fork.** Condense runs official Apache Kafka binaries. Upgrades follow upstream releases.
+- **Not a SaaS.** Everything runs on your infrastructure. Nothing needs to reach Zeliot or the internet to operate.
+- **Not a black box.** Every component is open source or built on open standards, and every setting can be inspected and automated.
+
+## Read on
+
+<CardGroup cols={2}>
+  <Card title="Architecture" icon="sitemap" href="/kafka/architecture">
+    The components, and how they fit together on Kubernetes and VMs.
+  </Card>
+  <Card title="Versions and lifecycle" icon="git-branch" href="/kafka/versions-and-lifecycle">
+    Kafka versions, KRaft, and migrating from ZooKeeper.
+  </Card>
+  <Card title="Rebalancing and scaling" icon="scale" href="/kafka/rebalancing-and-scaling">
+    Self-healing, automated rebalancing and adding or removing brokers.
+  </Card>
+  <Card title="Kafka Connect" icon="plug" href="/kafka/kafka-connect">
+    Connectors, transforms and connector lifecycle.
+  </Card>
+  <Card title="Replication" icon="refresh" href="/kafka/replication">
+    Cross-cluster and hybrid replication with MirrorMaker 2.
+  </Card>
+  <Card title="Security" icon="lock" href="/kafka/security">
+    Authentication, authorisation and identity provider integration.
+  </Card>
+</CardGroup>
+
+## Questions
+
+<AccordionGroup>
+  <Accordion title="Do my applications need special client libraries?">
+    No. Any Apache Kafka client works, including Java, librdkafka-based clients, .NET, Go and Python. Schema Registry clients built for the Confluent API work unchanged with Karapace.
+  </Accordion>
+  <Accordion title="Can it run without internet access?">
+    Yes. All container images and configuration can be mirrored to your internal registry, and no component needs a licence server, cloud control plane or telemetry connection.
+  </Accordion>
+  <Accordion title="What does Zeliot provide on top of open source?">
+    Qualified and tested releases, production baselines for security and self-healing, deployment manifests and tooling, dashboards and alert rules, the Web UI, Condense connectors, and enterprise support that owns every issue end to end.
+  </Accordion>
+</AccordionGroup>

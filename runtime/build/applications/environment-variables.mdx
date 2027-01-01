@@ -21,24 +21,36 @@ Bulk Upload Environment Variables helps you:
 
 To upload variables in bulk:
 
-1. Open the **Develop Application** wizard.
-2. Go to the **Environment Variables** step.
+1. Open the application in the browser IDE.
+2. Open the **ENVs** panel in the left sidebar by clicking Add ENVs/Edit ENVs.
 3. Select **Upload JSON**.
-4. Paste or upload a JSON object containing environment variables.
+4. Paste or upload a JSON object array containing environment variables.
 5. Review the imported variables in the **Preview Variables** editor.
 6. Modify the configuration if required.
 7. Resolve any validation errors.
-8. Save the environment variables and continue building the application.
+8. Save the environment variables.
 
 ## Import environment variables
 
-Environment variables can be imported from a JSON object. For example, this file creates two variables:
+Environment variables can be imported from a JSON array, with one object per variable. For example, this file creates two variables:
 
 ```json
-{
-  "API_URL": "https://example.com",
-  "BATCH_SIZE": "100"
-}
+[
+  {
+    "env_name": "ENV_NAME_1",
+    "variable_type": "String",
+    "mandatory": true,
+    "default_value": "default value 1",
+    "about_variable": "about variable 1"
+  },
+  {
+    "env_name": "ENV_NAME_2",
+    "variable_type": "Integer",
+    "mandatory": false,
+    "default_value": 10,
+    "about_variable": "about variable 2"
+  }
+]
 ```
 
 During import:
@@ -70,13 +82,13 @@ The editor supports:
 
 Each environment variable can be configured with the following information:
 
-| Field | Description |
-| :-- | :-- |
-| Mandatory | Indicates whether the variable is required. |
-| Environment Variable Name | Unique name of the environment variable. |
-| Data Type | Variable data type. |
-| Default Value | Default value used by the application. |
-| About Variable | Optional description of the variable. |
+| Field                     | Description                                 |
+| :------------------------ | :------------------------------------------ |
+| Mandatory                 | Indicates whether the variable is required. |
+| Environment Variable Name | Unique name of the environment variable.    |
+| Data Type                 | Variable data type.                         |
+| Default Value             | Default value used by the application.      |
+| About Variable            | Optional description of the variable.       |
 
 Default Value and About Variable are optional.
 
@@ -90,22 +102,22 @@ Before variables can be imported, the JSON must be valid.
 
 The following validations are performed:
 
-| Validation | Description |
-| :-- | :-- |
-| Invalid JSON | Detects malformed JSON syntax. |
-| Unsupported Values | Objects and arrays are not supported as environment variable values. |
-| Empty Configuration | Prevents importing an empty JSON document. |
+| Validation          | Description                                                          |
+| :------------------ | :------------------------------------------------------------------- |
+| Invalid JSON        | Detects malformed JSON syntax.                                       |
+| Unsupported Values  | Objects and arrays are not supported as environment variable values. |
+| Empty Configuration | Prevents importing an empty JSON document.                           |
 
 ### Environment variable validation
 
 Each environment variable is validated individually.
 
-| Validation | Description |
-| :-- | :-- |
-| Duplicate Environment Variable Name | Detects duplicate variable names. |
-| Missing Required Fields | Ensures required fields are completed. |
-| Invalid Variable Name | Only alphanumeric characters and underscores are supported. |
-| Missing Data Type | Ensures a data type is selected before saving. |
+| Validation                          | Description                                                 |
+| :---------------------------------- | :---------------------------------------------------------- |
+| Duplicate Environment Variable Name | Detects duplicate variable names.                           |
+| Missing Required Fields             | Ensures required fields are completed.                      |
+| Invalid Variable Name               | Only alphanumeric characters and underscores are supported. |
+| Missing Data Type                   | Ensures a data type is selected before saving.              |
 
 Validation errors are displayed immediately, allowing issues to be resolved before saving.
 
@@ -151,10 +163,18 @@ Keep the following behavior in mind when using Bulk Upload Environment Variables
 ## Next
 
 <Columns cols={2}>
-  <Card title="Build, test and publish an application" icon="arrow-right" href="/runtime/build/applications/build-test-and-publish">
-    Build the image once your variables are saved.
+  <Card
+    title="Publish and deploy an application"
+    icon="arrow-right"
+    href="/runtime/build/applications/build-test-and-publish"
+  >
+    Publish a version and deploy it.
   </Card>
-  <Card title="Write code in the browser IDE" icon="arrow-right" href="/runtime/build/applications/browser-ide">
+  <Card
+    title="Write code in the browser IDE"
+    icon="arrow-right"
+    href="/runtime/build/applications/browser-ide"
+  >
     See where environment variables sit in the IDE.
   </Card>
 </Columns>

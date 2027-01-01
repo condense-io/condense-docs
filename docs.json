@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Condense Runtime",
-  "description": "Condense Runtime builds and runs your real-time data pipelines on the message broker you choose: free to start, in your cloud or ours.",
+  "description": "Condense Runtime is a managed platform for building and running event-driven apps, services and real-time data pipelines with AI agents, in your cloud or ours.",
   "colors": {
     "primary": "#0066F0",
     "light": "#CCE2FF",
@@ -46,8 +46,7 @@
       "claude",
       "cursor",
       "vscode",
-      "mcp",
-      "download-pdf"
+      "mcp"
     ],
     "display": "toc"
   },
@@ -60,343 +59,391 @@
     }
   },
   "navigation": {
-    "tabs": [
+    "products": [
       {
-        "tab": "Get started",
-        "groups": [
+        "product": "Condense Runtime",
+        "icon": "rocket",
+        "tabs": [
           {
-            "group": "Get started",
-            "pages": [
-              "index",
-              "runtime/get-started/what-is-condense-runtime",
-              "runtime/get-started/how-it-works",
-              "runtime/get-started/key-concepts",
-              "runtime/get-started/streaming-basics"
+            "tab": "Get started",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "runtime/overview",
+                  "runtime/get-started/what-is-condense-runtime",
+                  "runtime/get-started/how-it-works",
+                  "runtime/get-started/key-concepts",
+                  "runtime/get-started/streaming-basics"
+                ]
+              },
+              {
+                "group": "Start building",
+                "pages": [
+                  "runtime/get-started/first-hour",
+                  "runtime/get-started/product-tour",
+                  "runtime/get-started/sign-up-and-sign-in",
+                  "runtime/get-started/build-your-first-pipeline",
+                  "runtime/get-started/video-guides"
+                ]
+              },
+              {
+                "group": "Pricing and limits",
+                "pages": [
+                  "runtime/get-started/pricing",
+                  "runtime/get-started/plan-limits"
+                ]
+              }
             ]
           },
           {
-            "group": "Start building",
-            "pages": [
-              "runtime/get-started/first-hour",
-              "runtime/get-started/product-tour",
-              "runtime/get-started/sign-up-and-sign-in",
-              "runtime/get-started/build-your-first-pipeline",
-              "runtime/get-started/video-guides"
+            "tab": "Build",
+            "groups": [
+              {
+                "group": "Pipelines and workspaces",
+                "pages": [
+                  "runtime/build/overview",
+                  "runtime/build/pipelines",
+                  "runtime/build/create-a-workspace",
+                  "runtime/build/clone-a-workspace"
+                ]
+              },
+              {
+                "group": "Brokers",
+                "pages": [
+                  "runtime/build/brokers/overview",
+                  "runtime/build/brokers/add-a-connection",
+                  "runtime/build/brokers/broker-types",
+                  "runtime/build/brokers/test-a-connection",
+                  "runtime/build/brokers/manage-connections",
+                  "runtime/build/brokers/use-your-existing-kafka",
+                  "runtime/build/brokers/troubleshooting"
+                ]
+              },
+              {
+                "group": "Applications",
+                "pages": [
+                  "runtime/build/applications/overview",
+                  "runtime/build/applications/browser-ide",
+                  "runtime/build/applications/connect-github-or-gitlab",
+                  "runtime/build/applications/build-test-and-publish",
+                  "runtime/build/applications/deploy-an-application",
+                  "runtime/build/applications/environment-variables"
+                ]
+              },
+              {
+                "group": "Monitor",
+                "pages": [
+                  "runtime/build/monitor/monitor-a-pipeline",
+                  "runtime/build/monitor/runtime-alerts",
+                  "runtime/build/monitor/email-alerts",
+                  "runtime/build/monitor/troubleshoot-a-pipeline"
+                ]
+              },
+              {
+                "group": "Autoscaling",
+                "pages": [
+                  "runtime/build/autoscaling/overview",
+                  "runtime/build/autoscaling/how-insights-works",
+                  "runtime/build/autoscaling/choose-what-it-reserves",
+                  "runtime/build/autoscaling/what-insights-can-tell-you",
+                  "runtime/build/autoscaling/accept-or-dismiss",
+                  "runtime/build/autoscaling/nothing-to-recommend",
+                  "runtime/build/autoscaling/limits-and-figures",
+                  "runtime/build/autoscaling/best-practices",
+                  "runtime/build/autoscaling/glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "Pricing and limits",
-            "pages": [
-              "runtime/get-started/pricing",
-              "runtime/get-started/plan-limits"
+            "tab": "Connectors",
+            "groups": [
+              {
+                "group": "Library",
+                "pages": [
+                  "runtime/connectors/overview",
+                  "runtime/connectors/find-a-connector",
+                  "runtime/connectors/deploy-a-connector",
+                  "runtime/connectors/change-the-code"
+                ]
+              },
+              {
+                "group": "Connector catalogue",
+                "pages": [
+                  "runtime/connectors/catalog",
+                  "runtime/connectors/scania",
+                  "runtime/connectors/nats-to-mongodb",
+                  "runtime/connectors/nats-to-apache-kafka",
+                  "runtime/connectors/apache-kafka-to-nats"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Tutorials",
+            "groups": [
+              {
+                "group": "Tutorials and examples",
+                "pages": [
+                  "runtime/tutorials/overview",
+                  "runtime/tutorials/video-tutorials",
+                  "runtime/tutorials/auto-twin",
+                  "runtime/tutorials/spot-the-fraudster"
+                ]
+              },
+              {
+                "group": "Community",
+                "pages": [
+                  "runtime/tutorials/showcase"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "AI",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "runtime/ai/overview",
+                  "runtime/ai/docs-for-agents"
+                ]
+              },
+              {
+                "group": "Vapr",
+                "pages": [
+                  "runtime/ai/vapr/what-is-vapr",
+                  "runtime/ai/vapr/open-vapr",
+                  "runtime/ai/vapr/application-lifecycle",
+                  "runtime/ai/vapr/meet-the-agents",
+                  "runtime/ai/vapr/build-a-draft-application",
+                  "runtime/ai/vapr/deploy",
+                  "runtime/ai/vapr/test",
+                  "runtime/ai/vapr/monitor",
+                  "runtime/ai/vapr/stay-in-control"
+                ]
+              },
+              {
+                "group": "Agents",
+                "pages": [
+                  "runtime/ai/agents/overview",
+                  "runtime/ai/agents/coding-agent",
+                  "runtime/ai/agents/coding-agent-github"
+                ]
+              },
+              {
+                "group": "Condense MCP",
+                "pages": [
+                  "runtime/ai/mcp/overview",
+                  "runtime/ai/mcp/quickstart",
+                  "runtime/ai/mcp/connect-your-ai-tool",
+                  "runtime/ai/mcp/sign-in-and-approve-access",
+                  "runtime/ai/mcp/verify-and-reconnect",
+                  "runtime/ai/mcp/ask-condense-mcp",
+                  "runtime/ai/mcp/tool-reference",
+                  "runtime/ai/mcp/scope-and-permissions",
+                  "runtime/ai/mcp/errors-and-troubleshooting",
+                  "runtime/ai/mcp/faq"
+                ]
+              },
+              {
+                "group": "Manage MCP access",
+                "pages": [
+                  "runtime/ai/mcp/your-connected-tools",
+                  "runtime/ai/mcp/ai-governance",
+                  "runtime/ai/mcp/allow-or-block-ai-tools",
+                  "runtime/ai/mcp/security-and-data-handling"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Reference",
+            "groups": [
+              {
+                "group": "Architecture",
+                "pages": [
+                  "runtime/reference/architecture",
+                  "runtime/reference/what-runs-inside",
+                  "runtime/reference/supporting-services",
+                  "runtime/reference/reliability-and-recovery"
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": [
+                  "runtime/reference/work-from-your-own-code",
+                  "runtime/reference/glossary"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Admin",
+            "groups": [
+              {
+                "group": "Your organization",
+                "pages": [
+                  "runtime/admin/overview",
+                  "runtime/admin/create-your-organization",
+                  "runtime/admin/environments",
+                  "runtime/admin/account-settings"
+                ]
+              },
+              {
+                "group": "Members and roles",
+                "pages": [
+                  "runtime/admin/invite-members",
+                  "runtime/admin/roles-and-permissions",
+                  "runtime/admin/assign-roles"
+                ]
+              },
+              {
+                "group": "Plans and billing",
+                "pages": [
+                  "runtime/admin/plans/overview",
+                  "runtime/admin/plans/start-an-upgrade",
+                  "runtime/admin/plans/upgrade-plan-window",
+                  "runtime/admin/plans/who-can-upgrade",
+                  "runtime/admin/plans/talk-to-sales",
+                  "runtime/admin/plans/after-your-plan-changes",
+                  "runtime/admin/plans/faq"
+                ]
+              },
+              {
+                "group": "Your own cloud",
+                "pages": [
+                  "runtime/admin/your-cloud/bring-your-own-cloud",
+                  "runtime/admin/your-cloud/cloud-marketplaces",
+                  "runtime/admin/your-cloud/upgrade-a-deployment"
+                ]
+              },
+              {
+                "group": "Security and compliance",
+                "pages": [
+                  "runtime/admin/security/security-model",
+                  "runtime/admin/security/securing-kafka",
+                  "runtime/admin/security/activity-auditor",
+                  "runtime/admin/security/certifications",
+                  "runtime/admin/security/iso-9001",
+                  "runtime/admin/security/iso-27001",
+                  "runtime/admin/security/soc-2",
+                  "runtime/admin/security/architecture-packet"
+                ]
+              },
+              {
+                "group": "Support",
+                "pages": [
+                  "runtime/admin/support/get-help",
+                  "runtime/admin/support/raise-a-ticket",
+                  "runtime/admin/support/contact-sales"
+                ]
+              },
+              {
+                "group": "Legal",
+                "pages": [
+                  "legal/overview",
+                  "legal/end-user-license-agreement-eula",
+                  "legal/terms-and-conditions",
+                  "legal/terms-of-use",
+                  "legal/privacy-policy",
+                  "legal/usage-of-cookies",
+                  "legal/support-terms"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Why Condense",
+            "groups": [
+              {
+                "group": "Why Condense Runtime",
+                "pages": [
+                  "runtime/why-condense/what-it-solves",
+                  "runtime/why-condense/features",
+                  "runtime/why-condense/use-cases",
+                  "runtime/why-condense/customer-stories",
+                  "runtime/why-condense/performance-benchmark"
+                ]
+              },
+              {
+                "group": "Industries",
+                "pages": [
+                  "runtime/why-condense/automotive-oem",
+                  "runtime/why-condense/connected-mobility",
+                  "runtime/why-condense/electric-vehicles",
+                  "runtime/why-condense/airports-and-aviation"
+                ]
+              },
+              {
+                "group": "Compare",
+                "pages": [
+                  "runtime/why-condense/compare/overview",
+                  "runtime/why-condense/compare/how-we-compare",
+                  "runtime/why-condense/compare/aiven-runtime",
+                  "runtime/why-condense/compare/quix",
+                  "runtime/why-condense/compare/decodable",
+                  "runtime/why-condense/compare/estuary",
+                  "runtime/why-condense/compare/databricks",
+                  "runtime/why-condense/compare/aws-iot-core",
+                  "runtime/why-condense/compare/azure-iot-hub",
+                  "runtime/why-condense/compare/hivemq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "changelog"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "Build",
+        "product": "Condense Kafka",
+        "icon": "server",
         "groups": [
           {
-            "group": "Pipelines and workspaces",
+            "group": "Kafka",
             "pages": [
-              "runtime/build/overview",
-              "runtime/build/pipelines",
-              "runtime/build/create-a-workspace",
-              "runtime/build/clone-a-workspace"
-            ]
-          },
-          {
-            "group": "Brokers",
-            "pages": [
-              "runtime/build/brokers/overview",
-              "runtime/build/brokers/add-a-connection",
-              "runtime/build/brokers/broker-types",
-              "runtime/build/brokers/test-a-connection",
-              "runtime/build/brokers/manage-connections",
-              "runtime/build/brokers/use-your-existing-kafka",
-              "runtime/build/brokers/troubleshooting"
-            ]
-          },
-          {
-            "group": "Applications",
-            "pages": [
-              "runtime/build/applications/overview",
-              "runtime/build/applications/browser-ide",
-              "runtime/build/applications/connect-github-or-gitlab",
-              "runtime/build/applications/build-test-and-publish",
-              "runtime/build/applications/deploy-an-application",
-              "runtime/build/applications/environment-variables"
-            ]
-          },
-          {
-            "group": "Monitor",
-            "pages": [
-              "runtime/build/monitor/monitor-a-pipeline",
-              "runtime/build/monitor/runtime-alerts",
-              "runtime/build/monitor/email-alerts",
-              "runtime/build/monitor/troubleshoot-a-pipeline"
-            ]
-          },
-          {
-            "group": "Autoscaling",
-            "pages": [
-              "runtime/build/autoscaling/overview",
-              "runtime/build/autoscaling/how-insights-works",
-              "runtime/build/autoscaling/choose-what-it-reserves",
-              "runtime/build/autoscaling/what-insights-can-tell-you",
-              "runtime/build/autoscaling/accept-or-dismiss",
-              "runtime/build/autoscaling/nothing-to-recommend",
-              "runtime/build/autoscaling/limits-and-figures",
-              "runtime/build/autoscaling/best-practices",
-              "runtime/build/autoscaling/glossary"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Connectors",
-        "groups": [
-          {
-            "group": "Library",
-            "pages": [
-              "runtime/connectors/overview",
-              "runtime/connectors/find-a-connector",
-              "runtime/connectors/deploy-a-connector",
-              "runtime/connectors/change-the-code"
-            ]
-          },
-          {
-            "group": "Connector catalogue",
-            "pages": [
-              "runtime/connectors/catalog",
-              "runtime/connectors/scania",
-              "runtime/connectors/nats-to-mongodb",
-              "runtime/connectors/nats-to-apache-kafka",
-              "runtime/connectors/apache-kafka-to-nats"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Tutorials",
-        "groups": [
-          {
-            "group": "Tutorials and examples",
-            "pages": [
-              "runtime/tutorials/overview",
-              "runtime/tutorials/video-tutorials",
-              "runtime/tutorials/auto-twin",
-              "runtime/tutorials/spot-the-fraudster"
-            ]
-          },
-          {
-            "group": "Community",
-            "pages": [
-              "runtime/tutorials/showcase"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "AI",
-        "groups": [
-          {
-            "group": "Overview",
-            "pages": [
-              "runtime/ai/overview",
-              "runtime/ai/docs-for-agents"
-            ]
-          },
-          {
-            "group": "Vapr",
-            "pages": [
-              "runtime/ai/vapr/what-is-vapr",
-              "runtime/ai/vapr/open-vapr",
-              "runtime/ai/vapr/application-lifecycle",
-              "runtime/ai/vapr/meet-the-agents",
-              "runtime/ai/vapr/build-a-draft-application",
-              "runtime/ai/vapr/deploy",
-              "runtime/ai/vapr/test",
-              "runtime/ai/vapr/monitor",
-              "runtime/ai/vapr/stay-in-control"
-            ]
-          },
-          {
-            "group": "Agents",
-            "pages": [
-              "runtime/ai/agents/overview",
-              "runtime/ai/agents/coding-agent",
-              "runtime/ai/agents/coding-agent-github"
-            ]
-          },
-          {
-            "group": "Condense MCP",
-            "pages": [
-              "runtime/ai/mcp/overview",
-              "runtime/ai/mcp/quickstart",
-              "runtime/ai/mcp/connect-your-ai-tool",
-              "runtime/ai/mcp/sign-in-and-approve-access",
-              "runtime/ai/mcp/verify-and-reconnect",
-              "runtime/ai/mcp/ask-condense-mcp",
-              "runtime/ai/mcp/tool-reference",
-              "runtime/ai/mcp/scope-and-permissions",
-              "runtime/ai/mcp/errors-and-troubleshooting",
-              "runtime/ai/mcp/faq"
-            ]
-          },
-          {
-            "group": "Manage MCP access",
-            "pages": [
-              "runtime/ai/mcp/your-connected-tools",
-              "runtime/ai/mcp/ai-governance",
-              "runtime/ai/mcp/allow-or-block-ai-tools",
-              "runtime/ai/mcp/security-and-data-handling"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Reference",
-        "groups": [
-          {
-            "group": "Architecture",
-            "pages": [
-              "runtime/reference/architecture",
-              "runtime/reference/what-runs-inside",
-              "runtime/reference/supporting-services",
-              "runtime/reference/reliability-and-recovery"
-            ]
-          },
-          {
-            "group": "Reference",
-            "pages": [
-              "runtime/reference/work-from-your-own-code",
-              "runtime/reference/glossary"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Admin",
-        "groups": [
-          {
-            "group": "Your organization",
-            "pages": [
-              "runtime/admin/overview",
-              "runtime/admin/create-your-organization",
-              "runtime/admin/environments",
-              "runtime/admin/account-settings"
-            ]
-          },
-          {
-            "group": "Members and roles",
-            "pages": [
-              "runtime/admin/invite-members",
-              "runtime/admin/roles-and-permissions",
-              "runtime/admin/assign-roles"
-            ]
-          },
-          {
-            "group": "Plans and billing",
-            "pages": [
-              "runtime/admin/plans/overview",
-              "runtime/admin/plans/start-an-upgrade",
-              "runtime/admin/plans/upgrade-plan-window",
-              "runtime/admin/plans/who-can-upgrade",
-              "runtime/admin/plans/talk-to-sales",
-              "runtime/admin/plans/after-your-plan-changes",
-              "runtime/admin/plans/faq"
-            ]
-          },
-          {
-            "group": "Your own cloud",
-            "pages": [
-              "runtime/admin/your-cloud/bring-your-own-cloud",
-              "runtime/admin/your-cloud/cloud-marketplaces",
-              "runtime/admin/your-cloud/upgrade-a-deployment"
-            ]
-          },
-          {
-            "group": "Security and compliance",
-            "pages": [
-              "runtime/admin/security/security-model",
-              "runtime/admin/security/securing-kafka",
-              "runtime/admin/security/activity-auditor",
-              "runtime/admin/security/certifications",
-              "runtime/admin/security/iso-9001",
-              "runtime/admin/security/iso-27001",
-              "runtime/admin/security/soc-2",
-              "runtime/admin/security/architecture-packet"
-            ]
-          },
-          {
-            "group": "Support",
-            "pages": [
-              "runtime/admin/support/get-help",
-              "runtime/admin/support/raise-a-ticket",
-              "runtime/admin/support/contact-sales"
-            ]
-          },
-          {
-            "group": "Legal",
-            "pages": [
-              "legal/overview",
-              "legal/end-user-license-agreement-eula",
-              "legal/terms-and-conditions",
-              "legal/terms-of-use",
-              "legal/privacy-policy",
-              "legal/usage-of-cookies",
-              "legal/support-terms"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Why Condense",
-        "groups": [
-          {
-            "group": "Why Condense Runtime",
-            "pages": [
-              "runtime/why-condense/what-it-solves",
-              "runtime/why-condense/features",
-              "runtime/why-condense/use-cases",
-              "runtime/why-condense/customer-stories",
-              "runtime/why-condense/performance-benchmark"
-            ]
-          },
-          {
-            "group": "Industries",
-            "pages": [
-              "runtime/why-condense/automotive-oem",
-              "runtime/why-condense/connected-mobility",
-              "runtime/why-condense/electric-vehicles",
-              "runtime/why-condense/airports-and-aviation"
-            ]
-          },
-          {
-            "group": "Compare",
-            "pages": [
-              "runtime/why-condense/compare/overview",
-              "runtime/why-condense/compare/how-we-compare",
-              "runtime/why-condense/compare/aiven-runtime",
-              "runtime/why-condense/compare/quix",
-              "runtime/why-condense/compare/decodable",
-              "runtime/why-condense/compare/estuary",
-              "runtime/why-condense/compare/databricks",
-              "runtime/why-condense/compare/aws-iot-core",
-              "runtime/why-condense/compare/azure-iot-hub",
-              "runtime/why-condense/compare/hivemq"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Changelog",
-        "groups": [
-          {
-            "group": "Changelog",
-            "pages": [
-              "changelog"
+              "kafka/overview",
+              "kafka/architecture",
+              "kafka/versions-and-lifecycle",
+              {
+                "group": "Operate",
+                "pages": [
+                  "kafka/rebalancing-and-scaling",
+                  "kafka/topics",
+                  "kafka/tiered-storage",
+                  "kafka/observability",
+                  "kafka/automation-and-apis"
+                ]
+              },
+              {
+                "group": "Integrate",
+                "pages": [
+                  "kafka/kafka-connect",
+                  "kafka/mqtt",
+                  "kafka/http-rest-proxy",
+                  "kafka/replication",
+                  "kafka/schema-registry",
+                  "kafka/ksqldb"
+                ]
+              },
+              {
+                "group": "Secure and manage",
+                "pages": [
+                  "kafka/security",
+                  "kafka/web-ui"
+                ]
+              }
             ]
           }
         ]
@@ -511,6 +558,16 @@
     }
   },
   "redirects": [
+    {
+      "source": "/runtime",
+      "destination": "/runtime/overview",
+      "permanent": false
+    },
+    {
+      "source": "/kafka",
+      "destination": "/kafka/overview",
+      "permanent": false
+    },
     {
       "source": "/condense/v3.0.0/get-started/home",
       "destination": "/runtime/get-started/what-is-condense-runtime",

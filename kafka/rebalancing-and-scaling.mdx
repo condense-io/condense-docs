@@ -1,0 +1,84 @@
+---
+title: "Rebalancing and scaling"
+description: "How Condense keeps load balanced, heals failures and adds or removes brokers without downtime."
+---
+
+Condense uses Cruise Control to keep partitions and load evenly spread across brokers. It runs beside the brokers, not inside them: a metrics reporter in each broker publishes load data, Cruise Control models the cluster, and it applies changes through Kafka's standard partition-reassignment APIs.
+
+## What Cruise Control balances
+
+**Metrics:** CPU, disk usage per log directory, network bytes in and out, replica counts, leader counts and leader bytes-in.
+
+**Goals:**
+
+- **Hard goals** must always hold: rack and zone awareness, and capacity limits for disk, CPU and network.
+- **Soft goals** are optimised: an even spread of replicas, leaders, disk, CPU and network load.
+
+For CPU and network imbalances, Cruise Control first tries moving leadership between existing replicas, which copies no data, before moving replicas.
+
+## Failures and self-healing
+
+When a broker fails, the KRaft controller moves leadership to the remaining in-sync replicas immediately. Preferred leaders are restored automatically once the broker returns.
+
+<Tabs>
+  <Tab title="Kubernetes">
+    - **Broker pod failure:** the pod is rescheduled with the same broker ID and storage, and its replicas catch up on their own.
+    - **Scaling:** rebalancing runs automatically when brokers are added or removed (Strimzi auto-rebalancing).
+    - **Load drift:** rebalancing proposals run automatically when auto-approval is enabled, which is the Condense baseline.
+    - **Needs an operator:** permanent loss of a node with local disks. A runbook removes the volume claim, Strimzi recreates the broker and a rebalance follows.
+  </Tab>
+  <Tab title="Virtual machines">
+    - **Broker container failure:** the container restart policy restarts it automatically.
+    - **Self-healing:** Cruise Control's anomaly detector is enabled in the Condense baseline. It handles broker failures, disk failures, goal violations and topic anomalies with no approval needed, and sends notifications. If a broker stays down longer than a threshold (30 minutes by default), its replicas move to healthy brokers.
+    - **Needs an operator:** replacing failed hardware. A new VM is provisioned and the broker is redeployed.
+  </Tab>
+</Tabs>
+
+## Protecting live traffic
+
+Moving partitions copies data between brokers. These controls stop that from slowing production traffic:
+
+- **Replication throttle:** a bandwidth limit applied only to replicas being moved.
+- **Concurrency limits:** caps on partition movements per broker, movements between disks, leadership movements and total movements.
+- **Adaptive slow-down:** Cruise Control lowers or pauses movement when request-queue time, produce latency or log-flush time rise, or when partitions reach their minimum in-sync replica count. It speeds up again when load drops.
+- **Stop at any time:** a running rebalance can be stopped immediately with the `strimzi.io/rebalance=stop` annotation or the `stop_proposal_execution` API.
+
+Starting values, such as the per-broker throttle, are tuned to the measured headroom of each environment.
+
+## Adding brokers
+
+<Tabs>
+  <Tab title="Kubernetes">
+    Increase the replica count of a node pool. Strimzi creates the new brokers and auto-rebalancing moves partitions onto them.
+  </Tab>
+  <Tab title="Virtual machines">
+    <Steps>
+      <Step title="Provision the VM">Prepare a new VM with a container runtime.</Step>
+      <Step title="Add the broker">Condense deployment tooling deploys the broker container and joins it to the cluster.</Step>
+      <Step title="Scale out">Trigger a scale-out rebalance so Cruise Control moves partitions onto the new broker.</Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+Existing brokers are not restarted. With replication factor 3 and at least 2 in-sync replicas, producers and consumers continue throughout.
+
+## Expanding storage
+
+- **Kubernetes:** increase the volume size in the node pool. Strimzi expands volumes online where the storage class allows it, or extra disks can be added.
+- **VMs:** extend the host filesystem online (for example with LVM), or add log directories.
+
+## Removing brokers
+
+<Tabs>
+  <Tab title="Kubernetes">
+    Strimzi refuses to remove a broker that still holds replicas. With auto-rebalancing, Cruise Control first moves all replicas and leadership off the brokers being removed. On Kafka 4.3 and later those brokers are cordoned so no new replicas land on them. The pod is deleted only once the broker is empty and no partitions are under-replicated.
+  </Tab>
+  <Tab title="Virtual machines">
+    <Steps>
+      <Step title="Scale in">A scale-in rebalance moves all partitions off the broker.</Step>
+      <Step title="Verify">Check that the broker is empty and no partitions are under-replicated.</Step>
+      <Step title="Remove">Condense deployment tooling stops the broker in a controlled way and removes it from the cluster.</Step>
+      <Step title="Retire">The VM can now be retired.</Step>
+    </Steps>
+  </Tab>
+</Tabs>
