@@ -6,49 +6,134 @@ mode: "custom"
 ---
 
 <div className="hub">
-  <div className="hub-head">
-    <h1>Condense documentation</h1>
-    <p>Choose the product you are working with.</p>
+  <div className="hub-hero">
+    <div className="hub-wrap hub-hero-grid">
+      <div>
+        <h1>Condense documentation</h1>
+        <p className="hub-lead">Guides and reference for building apps on Condense Runtime and running Condense Kafka.</p>
+        <button type="button" className="hub-search" data-hub="search">
+          <Icon icon="search" size={22} />
+          <span className="hub-search-label">Search the docs</span>
+          <span className="hub-key">⌘K</span>
+        </button>
+        <div className="hub-popular">
+          <a href="/runtime/get-started/build-your-first-pipeline">Build your first pipeline</a>
+          <a href="/runtime/ai/mcp/quickstart">Connect Claude or Cursor</a>
+          <a href="/kafka/architecture">Kafka architecture</a>
+        </div>
+      </div>
+      <div className="hub-ai" data-product="runtime">
+        <div className="hub-ai-head">
+          <h2>Set up with your AI tool</h2>
+          <button type="button" data-hub="copy" aria-live="polite">Copy</button>
+        </div>
+        <div className="hub-ai-tabs" role="group" aria-label="Product">
+          <button type="button" data-hub="runtime" aria-pressed="true">Runtime</button>
+          <button type="button" data-hub="kafka" aria-pressed="false">Kafka</button>
+        </div>
+        <p className="hub-prompt hub-prompt-runtime">Read https://docs.condense.io/llms.txt, then help me build my first pipeline on Condense Runtime. Ask me before you change anything.</p>
+        <p className="hub-prompt hub-prompt-kafka">Read https://docs.condense.io/llms.txt, then help me plan a Condense Kafka cluster on my own infrastructure. Ask me about my setup first.</p>
+      </div>
+    </div>
   </div>
 
-  <div className="hub-doors">
-    <div role="region" className="hub-door hub-runtime" aria-labelledby="hub-runtime">
-      <h2 id="hub-runtime">Condense Runtime</h2>
-      <p>Build, deploy and run apps, services and real-time pipelines with AI agents. Use our cloud or yours.</p>
-      <a className="hub-open" href="/runtime/overview">Open the Runtime docs</a>
-      <ul>
+  <div className="hub-wrap">
+  <div className="hub-cards">
+    <div className="hub-card hub-runtime">
+      <div className="hub-art">
+        <img className="hub-light" noZoom src="/images/home/runtime-light.svg" alt="" />
+        <img className="hub-dark" noZoom src="/images/home/runtime-dark.svg" alt="" />
+      </div>
+      <div className="hub-body">
+        <h2>Condense Runtime</h2>
+        <p>Build, deploy and run apps and real-time pipelines with AI agents.</p>
+        <ul>
         <li><a href="/runtime/get-started/what-is-condense-runtime">What is Condense Runtime</a></li>
         <li><a href="/runtime/get-started/first-hour">Your first hour</a></li>
+        <li><a href="/runtime/connectors/overview">Connectors</a></li>
         <li><a href="/runtime/ai/vapr/what-is-vapr">Vapr, the AI agent</a></li>
-        <li><a href="/runtime/ai/mcp/quickstart">Connect Claude or Cursor</a></li>
-      </ul>
+        </ul>
+        <a className="hub-btn" href="/runtime/overview">Open Runtime docs</a>
+      </div>
     </div>
-    <div role="region" className="hub-door hub-kafka" aria-labelledby="hub-kafka">
-      <h2 id="hub-kafka">Condense Kafka</h2>
-      <p>Run Apache Kafka in your own data centers, plants and clouds, with 24/7 support.</p>
-      <a className="hub-open" href="/kafka/overview">Open the Kafka docs</a>
-      <ul>
+    <div className="hub-card hub-kafka">
+      <div className="hub-art">
+        <img className="hub-light" noZoom src="/images/home/kafka-light.svg" alt="" />
+        <img className="hub-dark" noZoom src="/images/home/kafka-dark.svg" alt="" />
+      </div>
+      <div className="hub-body">
+        <h2>Condense Kafka</h2>
+        <p>Run Apache Kafka in your own data centers, plants and clouds.</p>
+        <ul>
         <li><a href="/kafka/overview">What is Condense Kafka</a></li>
         <li><a href="/kafka/architecture">Architecture</a></li>
-        <li><a href="/kafka/rebalancing-and-scaling">Rebalancing and scaling</a></li>
-        <li><a href="/kafka/security">Security</a></li>
-      </ul>
+        <li><a href="/kafka/kafka-connect">Kafka Connect</a></li>
+        <li><a href="/kafka/versions-and-lifecycle">Versions and lifecycle</a></li>
+        </ul>
+        <a className="hub-btn" href="/kafka/overview">Open Kafka docs</a>
+      </div>
     </div>
   </div>
 
-  <div role="region" className="hub-find" aria-labelledby="hub-find">
-    <h2 id="hub-find">Not sure which one you need?</h2>
+  <div className="hub-tasks">
+    <h2>Browse by task</h2>
+    <div className="hub-grid">
+      <div>
+        <Icon icon="hammer" size={24} />
+        <h3>Build</h3>
+        <ul>
+        <li><a href="/runtime/ai/vapr/build-a-draft-application">Describe an app to Vapr<span>Runtime</span></a></li>
+        <li><a href="/runtime/build/applications/browser-ide">Write code in the browser<span>Runtime</span></a></li>
+        <li><a href="/runtime/build/create-a-workspace">Create a workspace<span>Runtime</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <Icon icon="plug-connected" size={24} />
+        <h3>Connect</h3>
+        <ul>
+        <li><a href="/runtime/build/brokers/use-your-existing-kafka">Use your existing Kafka<span>Runtime</span></a></li>
+        <li><a href="/kafka/mqtt">Connect MQTT devices<span>Kafka</span></a></li>
+        <li><a href="/kafka/http-rest-proxy">Produce over HTTP<span>Kafka</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <Icon icon="activity" size={24} />
+        <h3>Run</h3>
+        <ul>
+        <li><a href="/runtime/build/monitor/monitor-a-pipeline">Monitor a pipeline<span>Runtime</span></a></li>
+        <li><a href="/runtime/build/autoscaling/overview">Set up autoscaling<span>Runtime</span></a></li>
+        <li><a href="/kafka/rebalancing-and-scaling">Rebalance a cluster<span>Kafka</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <Icon icon="shield-check" size={24} />
+        <h3>Secure</h3>
+        <ul>
+        <li><a href="/runtime/admin/roles-and-permissions">Roles and permissions<span>Runtime</span></a></li>
+        <li><a href="/runtime/admin/your-cloud/bring-your-own-cloud">Bring your own cloud<span>Runtime</span></a></li>
+        <li><a href="/kafka/security">Kafka access rules<span>Kafka</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div className="hub-news">
+    <div className="hub-news-head">
+      <h2>What's new</h2>
+      <a href="/changelog">See the changelog</a>
+    </div>
     <ul>
-      <li><strong>Build an app or a pipeline</strong><a href="/runtime/get-started/build-your-first-pipeline">Build your first pipeline</a><span>Runtime</span></li>
-      <li><strong>Use the Kafka you already run</strong><a href="/runtime/build/brokers/use-your-existing-kafka">Use your existing Kafka cluster</a><span>Runtime</span></li>
-      <li><strong>Run Kafka on your own servers or Kubernetes</strong><a href="/kafka/architecture">Condense Kafka architecture</a><span>Kafka</span></li>
-      <li><strong>Copy data between Kafka clusters</strong><a href="/kafka/replication">Replication</a><span>Kafka</span></li>
+      <li><span>29 December 2026</span><a href="/runtime/ai/mcp/overview">Condense MCP is out of beta, on every plan at no extra cost</a></li>
+      <li><span>29 December 2026</span><a href="/runtime/ai/mcp/connect-your-ai-tool">Condense is in Claude's directory</a></li>
+      <li><span>29 October 2026</span><a href="/changelog">Autoscaling Insights and Broker Registry</a></li>
     </ul>
   </div>
 
   <div className="hub-more" role="navigation" aria-label="More">
     <a href="/changelog">Changelog</a>
+    <a href="/runtime/tutorials/video-tutorials">Video tutorials</a>
     <a href="/runtime/admin/support/get-help">Get help</a>
     <a href="/llms.txt">llms.txt for AI agents</a>
+  </div>
   </div>
 </div>
