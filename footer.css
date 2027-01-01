@@ -1,29 +1,79 @@
-/* The footer from condense.io (built by footer.js) */
-#footer:has(.site-footer){max-width:none;container-type:inline-size;border-top:1px solid #DDDEDF}
-.dark #footer:has(.site-footer){border-top-color:#35383B}
-/* Mintlify's own logo and link columns make way for it */
-#footer:has(.site-footer)>div:not(.site-footer){max-width:1248px;padding:0 24px 32px}
+/* The condense.io footer (built by footer.js). Dark in both themes, like the website. */
+#footer:has(.site-footer){--sf-bg:#17191C;--sf-rule:#292B2E;--sf-hatch:repeating-linear-gradient(135deg,transparent 0 7px,#292B2E 7px 8px);max-width:none;container-type:inline-size;border:0;background:radial-gradient(80% 340px at 50% 100%,#292B2E 0%,var(--sf-bg) 100%);color:#fff}
+.site-footer{order:-1;width:100%;font-family:var(--cd-sans);font-size:16px;line-height:1.4;letter-spacing:-.01em;border-top:1px solid var(--sf-rule)}
+.site-footer p,.site-footer ul,.site-footer li{margin:0;padding:0;list-style:none}
+#footer .site-footer a{color:#fff!important;text-decoration:none}
+#footer .site-footer a:focus-visible{outline:3px solid #6BA9FF;outline-offset:3px;border-radius:4px}
+.sf-box{max-width:1440px;margin:0 auto;border:solid var(--sf-rule);border-width:0 1px}
+.site-footer>.sf-box,.sf-cta,.sf-hatch-row{width:calc(100% - 32px);margin:0 auto;max-width:1440px}
+.sf-cta{max-width:none;width:100%;padding:0 16px;border-bottom:1px solid var(--sf-rule)}
+.sf-hatch-row{max-width:none;width:100%;padding:0 16px;border-bottom:1px solid var(--sf-rule)}
+.sf-hatch-row div{height:80px;max-width:1440px;margin:0 auto;border:solid var(--sf-rule);border-width:0 1px;background:var(--sf-hatch)}
+.site-footer .sf-big{font-size:48px;font-weight:450;line-height:1.3;letter-spacing:-.025em;color:#F8F9F9}
+.sf-big span{color:#666A70}
+#footer .sf-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 21px;border-radius:4px;border:1px solid transparent;font-size:16px;line-height:1}
+#footer a.sf-white{background:#fff;color:#17191C!important}#footer a.sf-white:hover{background:#DDDEDF}
+#footer a.sf-line{border-color:#666A70;color:#DDDEDF!important}#footer a.sf-line:hover{background:#292B2E}
+#footer .sf-blue{margin-top:32px;background:#0066F0;border-color:#0043AF}#footer .sf-blue:hover{background:#0043AF}
+/* Call to action, home page only */
+.sf-cta .sf-box{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);overflow:hidden}
+.sf-cta-text{align-self:center;padding:96px 40px}
+.site-footer .sf-cta .sf-big{margin:0 0 38px}
+.sf-buttons{display:flex;flex-wrap:wrap;gap:16px}
+.sf-shot{position:relative;min-height:100%;overflow:hidden;mask-image:linear-gradient(#000,rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.4))}
+.sf-shot img{position:absolute;top:66px;left:3%;width:calc(97% + 2px);max-width:none;height:auto;margin:0;border:8px solid #292B2E;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+/* Links */
+.sf-main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(48px,11cqw,140px);padding:60px 40px 40px}
+.sf-brand{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.sf-logo{display:inline-flex;align-items:center;min-height:28px}
+.site-footer .sf-logo img{width:160px;height:28px;margin:0}
+.sf-icons{display:flex;gap:0;margin:20px 0 0 -10px}
+#footer .sf-icons a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:44px;color:#666A70!important;transition:color .15s ease}
+#footer .sf-icons a:hover,#footer .sf-icons a:focus-visible{color:#fff!important}
+.sf-news{padding:3px 3px 0;border-radius:6px;background:#292B2E}
+.sf-news>div{padding:10px;border-radius:4px;background:var(--sf-bg)}
+.sf-news-top{display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:20px}
+.sf-news-top svg{color:#4D5156;flex:none}
+#footer a.sf-news-go{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:12px;border-bottom:1px dashed #4D5156;font-size:13px;color:#C2C4C7!important}
+#footer a.sf-news-go:hover{color:#fff!important}
+.sf-news-go i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:3px;background:#0066F0;color:#fff}
+.sf-news>p{padding:10px 8px;font-family:var(--cd-mono);font-size:10px;line-height:14px;letter-spacing:0;color:#C2C4C7}
+.sf-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:72px 40px;align-content:space-between}
+.site-footer .sf-label{margin-bottom:4px;font-family:var(--cd-mono);font-size:14px;letter-spacing:-.03em;text-transform:uppercase;color:#8A8E94}
+#footer .sf-map li a{display:inline-flex;align-items:center;gap:6px;min-height:30px;font-size:14px;line-height:20px}
+#footer .sf-map li a:hover{color:#99C5FF!important}
+.sf-map li svg{color:#8A8E94}
+.sf-badges{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px}
+.site-footer .sf-badges img{width:64px;height:64px;margin:0}
+/* Discord */
+.sf-community{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:60px 40px 56px;border-top:1px solid var(--sf-rule)}
+.sf-faces{display:flex;flex-direction:column;gap:10px;flex:none;mask-image:radial-gradient(59% 61% at 50% 50%,#000,transparent);-webkit-mask-image:radial-gradient(59% 61% at 50% 50%,#000,transparent)}
+.sf-faces>div{display:flex;justify-content:center;gap:10px}
+.sf-tile{display:inline-flex;align-items:center;justify-content:center;flex:none;width:72px;height:72px;border:1px solid #4D5156;border-radius:12px;background:var(--sf-bg)}
+.site-footer .sf-tile img{width:44px;height:39px;margin:0}
+.sf-hatch{border-color:#292B2E;background:var(--sf-hatch)}
+.sf-discord-tile{border-color:#603BC9;background:#7861FF;color:#fff}
+/* Last row */
+.sf-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:44px 40px 40px;border-top:1px solid var(--sf-rule)}
+.sf-end .sf-icons{margin-top:0}
+.sf-legal{display:flex;flex-wrap:wrap;align-items:center;letter-spacing:0;color:#9FA3A8}
+#footer .sf-legal a{display:inline-flex;align-items:center;min-height:44px;color:#9FA3A8!important}
+#footer .sf-legal a:hover{color:#fff!important}
+.sf-legal a::before{content:"/";margin:0 24px;color:#4D5156}
+/* Mintlify's own logo and link columns make way for it; its last row stays */
+#footer:has(.site-footer)>div:not(.site-footer){max-width:1440px;padding:0 56px 28px;gap:0}
 #footer:has(.site-footer)>div:not(.site-footer)>div:first-child{display:none}
-.site-footer{order:-1;width:100%;max-width:1248px;margin:0 auto;padding:64px 24px 40px;font-family:var(--cd-sans);font-size:16px;line-height:1.45;color:var(--text-secondary)}
-.site-footer p{margin:0}
-.sf-top,.sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
-.sf-bottom{align-items:flex-end;margin-top:56px}
-.sf-logo{display:inline-flex;align-items:center;min-height:44px}
-.sf-logo img{width:160px;height:28px}
-.sf-dark,.dark .sf-light{display:none}
-.dark .sf-dark{display:block}
-.sf-brand p{margin-top:14px}
-.sf-social{display:flex;gap:4px;margin:20px 0 0 -11px}
-.sf-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
-.site-footer .sf-title{margin-bottom:8px;font-size:24px;letter-spacing:-.02em;line-height:1.3;color:var(--text-primary)}
-.sf-line{text-decoration:underline;text-underline-offset:4px}
-#footer .sf-subscribe{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:999px;background:#17191C;color:#fff!important;font-size:15px;font-weight:500}
-#footer .sf-subscribe:hover{background:#35383B}
-.dark #footer .sf-subscribe{background:#fff;color:#17191C!important}
-.dark #footer .sf-subscribe:hover{background:#DDDEDF}
-.sf-legal{display:flex;flex-wrap:wrap;gap:0 20px}
-.sf-legal a{display:inline-flex;align-items:center;min-height:44px}
-.site-footer a:focus-visible{outline:3px solid #0066F0;outline-offset:3px;border-radius:6px}
-.sf-badges{display:flex;flex-wrap:wrap;gap:16px}
-.sf-badges img{width:72px;height:72px}
-@container (max-width:640px){.sf-top,.sf-bottom{flex-direction:column;align-items:flex-start}.sf-bottom{margin-top:44px;gap:24px}.site-footer{padding-top:44px}.sf-badges{gap:12px}.sf-badges img{width:64px;height:64px}}
+#footer:has(.site-footer)>div:not(.site-footer)>div{border-color:#292B2E!important}
+#footer:has(.site-footer)>div:not(.site-footer)>div:empty{background:#292B2E!important}
+#footer:has(.site-footer)>div:not(.site-footer)>div:last-child{padding-top:20px}
+#footer:has(.site-footer)>div:not(.site-footer) :is(a,a *,span){color:#9FA3A8!important}
+#footer:has(.site-footer) [data-testid^="mode-switch"]{color:#9FA3A8!important}
+#footer:has(.site-footer) [data-testid^="mode-switch"][aria-pressed="true"]{background:#35383B!important;color:#fff!important}
+@container (max-width:1000px){.site-footer .sf-big{font-size:36px}.sf-main{grid-template-columns:minmax(0,1fr)}.sf-brand{flex-direction:row;align-items:flex-start}.sf-news{width:240px;flex:none}.sf-tile{width:56px;height:56px}.site-footer .sf-tile img{width:36px;height:32px}.sf-discord-tile svg{width:30px}}
+@container (max-width:640px){
+.site-footer .sf-big{font-size:28px;line-height:34px;letter-spacing:-.005em}
+.sf-cta .sf-box{grid-template-columns:minmax(0,1fr)}.sf-cta-text{padding:40px 20px;text-align:center}.sf-buttons .sf-btn{width:100%}.sf-shot{min-height:210px}.sf-shot img{top:0;left:20px;width:150%}.sf-hatch-row div{height:48px}
+.sf-main{padding:20px 20px;gap:44px}.sf-brand{flex-direction:column;gap:24px}.sf-news{width:100%}.sf-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.sf-badges{justify-content:flex-start;gap:12px}
+.sf-community{flex-direction:column;padding:28px 20px 24px;text-align:center;overflow:hidden}.sf-community>div:first-child,.sf-community .sf-btn{width:100%}
+.sf-end{flex-direction:column;padding:24px 20px;font-size:14px}.sf-end .sf-icons{margin-left:0}.sf-legal{justify-content:center;gap:0 24px}.sf-legal span{width:100%;text-align:center}.sf-legal a::before{display:none}
+#footer:has(.site-footer)>div:not(.site-footer){padding:0 36px 24px}}

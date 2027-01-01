@@ -51,6 +51,7 @@
 .hub .hub-btn:hover{background:var(--hub-soft)}
 /* Browse by task */
 .hub-tasks,.hub-news{margin-top:80px}
+.hub-news{padding-bottom:88px}
 .hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:32px}
 .hub .hub-grid h3{margin-top:12px!important}
 .hub .hub-grid ul{margin-top:10px!important}
