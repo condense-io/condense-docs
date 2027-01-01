@@ -1,0 +1,29 @@
+/* The footer from condense.io (built by footer.js) */
+#footer:has(.site-footer){max-width:none;container-type:inline-size;border-top:1px solid #DDDEDF}
+.dark #footer:has(.site-footer){border-top-color:#35383B}
+/* Mintlify's own logo and link columns make way for it */
+#footer:has(.site-footer)>div:not(.site-footer){max-width:1248px;padding:0 24px 32px}
+#footer:has(.site-footer)>div:not(.site-footer)>div:first-child{display:none}
+.site-footer{order:-1;width:100%;max-width:1248px;margin:0 auto;padding:64px 24px 40px;font-family:var(--cd-sans);font-size:16px;line-height:1.45;color:var(--text-secondary)}
+.site-footer p{margin:0}
+.sf-top,.sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
+.sf-bottom{align-items:flex-end;margin-top:56px}
+.sf-logo{display:inline-flex;align-items:center;min-height:44px}
+.sf-logo img{width:160px;height:28px}
+.sf-dark,.dark .sf-light{display:none}
+.dark .sf-dark{display:block}
+.sf-brand p{margin-top:14px}
+.sf-social{display:flex;gap:4px;margin:20px 0 0 -11px}
+.sf-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+.site-footer .sf-title{margin-bottom:8px;font-size:24px;letter-spacing:-.02em;line-height:1.3;color:var(--text-primary)}
+.sf-line{text-decoration:underline;text-underline-offset:4px}
+#footer .sf-subscribe{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:999px;background:#17191C;color:#fff!important;font-size:15px;font-weight:500}
+#footer .sf-subscribe:hover{background:#35383B}
+.dark #footer .sf-subscribe{background:#fff;color:#17191C!important}
+.dark #footer .sf-subscribe:hover{background:#DDDEDF}
+.sf-legal{display:flex;flex-wrap:wrap;gap:0 20px}
+.sf-legal a{display:inline-flex;align-items:center;min-height:44px}
+.site-footer a:focus-visible{outline:3px solid #0066F0;outline-offset:3px;border-radius:6px}
+.sf-badges{display:flex;flex-wrap:wrap;gap:16px}
+.sf-badges img{width:72px;height:72px}
+@container (max-width:640px){.sf-top,.sf-bottom{flex-direction:column;align-items:flex-start}.sf-bottom{margin-top:44px;gap:24px}.site-footer{padding-top:44px}.sf-badges{gap:12px}.sf-badges img{width:64px;height:64px}}
