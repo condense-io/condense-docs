@@ -7,7 +7,7 @@ description: "Enterprise Apache Kafka that you run in your own data centres, pla
 
 Condense Kafka is Apache Kafka for organisations that need to run it themselves: in a central data centre, at factories and edge sites, in air-gapped networks, or in their own cloud accounts. **Condense runs upstream Apache Kafka and open-source tooling, and adds what it takes to operate them in production**: qualified releases, production-ready configuration, self-healing, monitoring, a management UI and 24/7 support.
 
-There is no proprietary fork of Kafka, no licence key and no call home. Your applications use standard Kafka clients and APIs.
+There is no proprietary fork of Kafka and no call home, and your applications use standard Kafka clients and APIs. Condense Kafka is a commercial product, licensed with transparent pricing.
 
 ## At a glance
 
@@ -33,8 +33,8 @@ There is no proprietary fork of Kafka, no licence key and no call home. Your app
 ## What it is not
 
 - **Not a fork.** Condense runs official Apache Kafka binaries. Upgrades follow upstream releases.
-- **Not a SaaS.** Everything runs on your infrastructure. Nothing needs to reach Zeliot or the internet to operate.
-- **Not a black box.** Every component is open source or built on open standards, and every setting can be inspected and automated.
+- **Not a SaaS.** Everything runs on your infrastructure, under your control.
+- **Not a black box.** Apache Kafka and the core components are open source, and every setting can be inspected and automated.
 
 ## Read on
 
@@ -66,7 +66,10 @@ There is no proprietary fork of Kafka, no licence key and no call home. Your app
     No. Any Apache Kafka client works, including Java, librdkafka-based clients, .NET, Go and Python. Schema Registry clients built for the Confluent API work unchanged with Karapace.
   </Accordion>
   <Accordion title="Can it run without internet access?">
-    Yes. All container images and configuration can be mirrored to your internal registry, and no component needs a licence server, cloud control plane or telemetry connection.
+    Yes. All container images and configuration can be mirrored to your internal registry, and no component needs a cloud control plane or telemetry connection.
+  </Accordion>
+  <Accordion title="How is Condense Kafka licensed?">
+    Condense Kafka is a commercial product with a licence fee and transparent pricing. Contact us for pricing for your clusters and sites.
   </Accordion>
   <Accordion title="What does Zeliot provide on top of open source?">
     Qualified and tested releases, production baselines for security and self-healing, deployment manifests and tooling, dashboards and alert rules, the Web UI, Condense connectors, and enterprise support that owns every issue end to end.

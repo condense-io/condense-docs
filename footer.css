@@ -61,7 +61,7 @@
 #footer .sf-legal a:hover{color:#fff!important}
 .sf-legal a::before{content:"/";margin:0 24px;color:#4D5156}
 /* Mintlify's own logo and link columns make way for it; its last row stays */
-#footer:has(.site-footer)>div:not(.site-footer){max-width:1440px;padding:0 56px 28px;gap:0}
+#footer:has(.site-footer)>div:not(.site-footer){max-width:1472px;padding:0 56px 28px;gap:0}
 #footer:has(.site-footer)>div:not(.site-footer)>div:first-child{display:none}
 #footer:has(.site-footer)>div:not(.site-footer)>div{border-color:#292B2E!important}
 #footer:has(.site-footer)>div:not(.site-footer)>div:empty{background:#292B2E!important}
